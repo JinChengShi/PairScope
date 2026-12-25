@@ -116,3 +116,74 @@ export interface SinglePreview {
   lines: string[];
   totalLines: number;
 }
+
+/** 内置编辑器读取到的文件内容与格式信息。 */
+export interface EditableFile {
+  path: string;
+  text: string;
+  encoding: string;
+  newline: string;
+  size: number;
+}
+
+/** 同步方向。 */
+export type SyncDirection = "left_to_right" | "right_to_left";
+
+export interface SyncItemResult {
+  rel_path: string;
+  action: string;
+  status: "success" | "skipped" | "failed" | "cancelled";
+  message: string | null;
+}
+
+export interface SyncReport {
+  snapshot_id: string;
+  snapshot_dir: string;
+  results: SyncItemResult[];
+  succeeded: number;
+  skipped: number;
+  failed: number;
+  cancelled: number;
+  bytes_written: number;
+}
+
+export interface UndoItem {
+  rel_path: string;
+  action: string;
+  ok: boolean;
+  message: string | null;
+}
+
+export interface UndoReport {
+  restored: number;
+  removed: number;
+  failed: number;
+  items: UndoItem[];
+}
+
+/** 二进制对比概览信息。 */
+export interface BinaryDiffInfo {
+  totalRows: number;
+  rowSize: number;
+  diffRows: number[];
+  truncated: boolean;
+}
+
+export interface BinaryDiffRow {
+  offset: number;
+  left: number[];
+  right: number[];
+}
+
+export interface BinaryDiffPage {
+  rows: BinaryDiffRow[];
+}
+
+/** 单文件修改的可撤销记录。 */
+export interface FileUndoInfo {
+  id: string;
+  targetPath: string;
+  description: string;
+  hadBackup: boolean;
+  timestamp: number;
+}

@@ -84,6 +84,8 @@ export function StartView() {
   const loadDemo = useCompareStore((s) => s.loadDemo);
   const loadDemoDir = useCompareStore((s) => s.loadDemoDir);
   const retry = useCompareStore((s) => s.retry);
+  const scanProgress = useCompareStore((s) => s.scanProgress);
+  const cancelScan = useCompareStore((s) => s.cancelScan);
   const { isDragging, hoverSide } = useFileDrop((paths, side) => void dropPaths(paths, side));
 
   const loading = phase === "loading";
@@ -181,7 +183,11 @@ export function StartView() {
           <span>
             {loading ? (
               mode === "dir" ? (
-                "正在扫描目录…"
+                scanProgress
+                  ? scanProgress.total > 0
+                    ? `正在校验文件内容 ${scanProgress.processed} / ${scanProgress.total}…`
+                    : `正在扫描目录… 已发现 ${scanProgress.processed} 项`
+                  : "正在扫描目录…"
               ) : (
                 "正在对比…"
               )
@@ -195,6 +201,15 @@ export function StartView() {
               </>
             )}
           </span>
+          {loading && mode === "dir" && (
+            <button
+              type="button"
+              className="ps-btn ps-btn-sm ps-status-cancel"
+              onClick={() => void cancelScan()}
+            >
+              取消扫描
+            </button>
+          )}
         </div>
       </main>
 

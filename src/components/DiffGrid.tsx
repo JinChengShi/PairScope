@@ -31,6 +31,32 @@ function barClass(bg: CellBg): string {
   return bg === "added" || bg === "deleted" || bg === "modified" ? `dg-bar-${bg}` : "";
 }
 
+/** 修改行内的字符级差异高亮：去掉公共前后缀，只标记真正变化的中段。 */
+function renderInline(text: string, other: string) {
+  const a = Array.from(text);
+  const b = Array.from(other);
+  let prefix = 0;
+  const maxPrefix = Math.min(a.length, b.length);
+  while (prefix < maxPrefix && a[prefix] === b[prefix]) prefix += 1;
+  let suffix = 0;
+  while (
+    suffix < a.length - prefix &&
+    suffix < b.length - prefix &&
+    a[a.length - 1 - suffix] === b[b.length - 1 - suffix]
+  ) {
+    suffix += 1;
+  }
+  const mid = a.slice(prefix, a.length - suffix).join("");
+  if (!mid) return text;
+  return (
+    <>
+      {a.slice(0, prefix).join("")}
+      <mark className="dg-inline">{mid}</mark>
+      {a.slice(a.length - suffix).join("")}
+    </>
+  );
+}
+
 export function DiffGrid({
   summary,
   currentHunk,
@@ -152,7 +178,9 @@ export function DiffGrid({
                 <div className={`dg-cell dg-ln dg-bg-${leftBg}`}>{row.leftLine ?? ""}</div>
                 <div className={`dg-cell dg-mk dg-bg-${leftBg} dg-fg-${row.kind}`}>{leftMark}</div>
                 <div className={`dg-cell dg-tx dg-bg-${leftBg}`} title={row.left ?? undefined}>
-                  {row.left ?? ""}
+                  {row.kind === "modified" && row.left != null && row.right != null
+                    ? renderInline(row.left, row.right)
+                    : (row.left ?? "")}
                 </div>
                 <div
                   className={`dg-gutter${isCurrent ? " is-current" : ""}${row.kind !== "same" ? " is-diff" : ""}`}
@@ -161,7 +189,9 @@ export function DiffGrid({
                 <div className={`dg-cell dg-ln dg-bg-${rightBg}`}>{row.rightLine ?? ""}</div>
                 <div className={`dg-cell dg-mk dg-bg-${rightBg} dg-fg-${row.kind}`}>{rightMark}</div>
                 <div className={`dg-cell dg-tx dg-bg-${rightBg}`} title={row.right ?? undefined}>
-                  {row.right ?? ""}
+                  {row.kind === "modified" && row.left != null && row.right != null
+                    ? renderInline(row.right, row.left)
+                    : (row.right ?? "")}
                 </div>
               </div>
             );

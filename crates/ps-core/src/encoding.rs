@@ -26,6 +26,63 @@ impl EncodingId {
             EncodingId::Latin1 => "Latin-1",
         }
     }
+
+    /// 由界面展示的编码名称还原为编码枚举。
+    pub fn from_label(label: &str) -> Option<Self> {
+        match label {
+            "UTF-8" => Some(EncodingId::Utf8),
+            "UTF-8 BOM" => Some(EncodingId::Utf8Bom),
+            "UTF-16 LE" => Some(EncodingId::Utf16Le),
+            "UTF-16 BE" => Some(EncodingId::Utf16Be),
+            "GB18030" => Some(EncodingId::Gb18030),
+            "Latin-1" => Some(EncodingId::Latin1),
+            _ => None,
+        }
+    }
+}
+
+/// 按指定编码把文本编码为字节（保存编辑结果时使用，尽量保持原文件编码与 BOM）。
+pub fn encode_text(text: &str, encoding: EncodingId) -> Result<Vec<u8>, String> {
+    match encoding {
+        EncodingId::Utf8 => Ok(text.as_bytes().to_vec()),
+        EncodingId::Utf8Bom => {
+            let mut out = Vec::with_capacity(text.len() + 3);
+            out.extend_from_slice(&[0xEF, 0xBB, 0xBF]);
+            out.extend_from_slice(text.as_bytes());
+            Ok(out)
+        }
+        EncodingId::Utf16Le | EncodingId::Utf16Be => {
+            let le = encoding == EncodingId::Utf16Le;
+            let mut out = Vec::with_capacity(text.len() * 2 + 2);
+            out.extend_from_slice(if le { &[0xFF, 0xFE] } else { &[0xFE, 0xFF] });
+            for unit in text.encode_utf16() {
+                out.extend_from_slice(&if le {
+                    unit.to_le_bytes()
+                } else {
+                    unit.to_be_bytes()
+                });
+            }
+            Ok(out)
+        }
+        EncodingId::Gb18030 => {
+            let (bytes, _, had_errors) = GB18030.encode(text);
+            if had_errors {
+                return Err("文本包含 GB18030 无法表示的字符".into());
+            }
+            Ok(bytes.into_owned())
+        }
+        EncodingId::Latin1 => {
+            let mut out = Vec::with_capacity(text.len());
+            for ch in text.chars() {
+                if (ch as u32) <= 0xFF {
+                    out.push(ch as u8);
+                } else {
+                    return Err(format!("字符「{ch}」无法用 Latin-1 表示"));
+                }
+            }
+            Ok(out)
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -21,6 +21,7 @@ tauri-plugin-single-instance = "2"
 tauri-plugin-store = "2"
 ps-core = { path = "../crates/ps-core" }
 ps-fs = { path = "../crates/ps-fs" }
+ps-sync = { path = "../crates/ps-sync" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 log = "0.4"

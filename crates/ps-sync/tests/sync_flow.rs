@@ -17,6 +17,17 @@ fn write(root: &Path, rel: &str, content: &str) {
     fs::write(path, content).unwrap();
 }
 
+/// 把文件修改时间设为 N 秒前，避免同长度内容在快速写入时与另一侧时间戳完全相同。
+fn age_file(path: &Path, secs_ago: u64) {
+    let time = std::time::SystemTime::now() - std::time::Duration::from_secs(secs_ago);
+    fs::OpenOptions::new()
+        .write(true)
+        .open(path)
+        .unwrap()
+        .set_modified(time)
+        .unwrap();
+}
+
 fn tree(root: &Path) -> BTreeMap<String, String> {
     fn walk(root: &Path, dir: &Path, out: &mut BTreeMap<String, String>) {
         for entry in fs::read_dir(dir).unwrap() {
@@ -62,6 +73,7 @@ fn execute_copy_overwrite_and_undo_restores_original() {
     write(&right, "same.txt", "same");
     write(&left, "mod.txt", "new content");
     write(&right, "mod.txt", "old content");
+    age_file(&left.join("mod.txt"), 100);
     write(&left, "only_left.txt", "fresh file");
     write(&right, "only_right.txt", "keep me");
 
@@ -152,6 +164,7 @@ fn target_changed_after_plan_is_skipped_not_overwritten() {
     let (dir, left, right) = setup();
     write(&left, "mod.txt", "new");
     write(&right, "mod.txt", "old");
+    age_file(&left.join("mod.txt"), 100);
     write(&left, "copy.txt", "copy me");
 
     let entries = scan(&left, &right);
@@ -201,6 +214,7 @@ fn snapshot_failure_aborts_without_writing_anything() {
     let (dir, left, right) = setup();
     write(&left, "a.txt", "new a");
     write(&right, "a.txt", "old a");
+    age_file(&left.join("a.txt"), 100);
     write(&left, "b.txt", "b");
     write(&right, "keep.txt", "keep");
 

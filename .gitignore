@@ -3,6 +3,7 @@ node_modules/
 dist/
 target/
 src-tauri/gen/
+release/
 
 # logs / local env
 *.log

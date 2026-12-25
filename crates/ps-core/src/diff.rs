@@ -14,6 +14,8 @@ pub const HUNK_MERGE_GAP: usize = 2;
 pub struct DiffOptions {
     /// 忽略空白差异：忽略行首 / 行尾空白，并把连续空白视为单个空格。
     pub ignore_whitespace: bool,
+    /// 忽略大小写差异：比较时把英文字母统一转为小写（输出仍保留原始行文本）。
+    pub ignore_case: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -271,27 +273,43 @@ pub fn diff_lines(left: &[String], right: &[String]) -> DiffResult {
     diff_lines_with(left, right, DiffOptions::default())
 }
 
-/// 带选项的行级 diff；`ignore_whitespace` 只影响比较，返回的 row 文本始终是原始行。
-pub fn diff_lines_with(left: &[String], right: &[String], options: DiffOptions) -> DiffResult {
-    let left_norm: Vec<String> = if options.ignore_whitespace {
-        left.iter().map(|line| normalize_whitespace(line)).collect()
+fn normalize_for_compare(line: &str, options: DiffOptions) -> String {
+    let base = if options.ignore_whitespace {
+        normalize_whitespace(line)
     } else {
-        Vec::new()
+        line.to_string()
     };
-    let right_norm: Vec<String> = if options.ignore_whitespace {
-        right
-            .iter()
-            .map(|line| normalize_whitespace(line))
+    if options.ignore_case {
+        base.to_lowercase()
+    } else {
+        base
+    }
+}
+
+/// 带选项的行级 diff；`ignore_whitespace` / `ignore_case` 只影响比较，返回的 row 文本始终是原始行。
+pub fn diff_lines_with(left: &[String], right: &[String], options: DiffOptions) -> DiffResult {
+    let needs_norm = options.ignore_whitespace || options.ignore_case;
+    let left_norm: Vec<String> = if needs_norm {
+        left.iter()
+            .map(|line| normalize_for_compare(line, options))
             .collect()
     } else {
         Vec::new()
     };
-    let left_keys: Vec<&str> = if options.ignore_whitespace {
+    let right_norm: Vec<String> = if needs_norm {
+        right
+            .iter()
+            .map(|line| normalize_for_compare(line, options))
+            .collect()
+    } else {
+        Vec::new()
+    };
+    let left_keys: Vec<&str> = if needs_norm {
         left_norm.iter().map(String::as_str).collect()
     } else {
         left.iter().map(String::as_str).collect()
     };
-    let right_keys: Vec<&str> = if options.ignore_whitespace {
+    let right_keys: Vec<&str> = if needs_norm {
         right_norm.iter().map(String::as_str).collect()
     } else {
         right.iter().map(String::as_str).collect()
@@ -511,6 +529,7 @@ mod tests {
             &b,
             DiffOptions {
                 ignore_whitespace: true,
+                ignore_case: false,
             },
         );
         assert_eq!(loose.stats.modified, 0);
@@ -530,11 +549,32 @@ mod tests {
             &b,
             DiffOptions {
                 ignore_whitespace: true,
+                ignore_case: false,
             },
         );
         assert_eq!(r.stats.modified, 1);
         assert_eq!(r.stats.same, 2);
         assert_eq!(r.rows[1].left.as_deref(), Some("beta"));
         assert_eq!(r.rows[1].right.as_deref(), Some("beta changed"));
+    }
+
+    #[test]
+    fn ignore_case_makes_case_only_changes_same() {
+        let a = lines("Hello\nWORLD");
+        let b = lines("hello\nworld");
+        let strict = diff_lines_with(&a, &b, DiffOptions::default());
+        assert_eq!(strict.stats.modified, 2);
+        let loose = diff_lines_with(
+            &a,
+            &b,
+            DiffOptions {
+                ignore_whitespace: false,
+                ignore_case: true,
+            },
+        );
+        assert_eq!(loose.stats.modified, 0);
+        assert_eq!(loose.stats.same, 2);
+        assert_eq!(loose.rows[0].left.as_deref(), Some("Hello"));
+        assert_eq!(loose.rows[0].right.as_deref(), Some("hello"));
     }
 }

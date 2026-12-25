@@ -128,9 +128,14 @@ function flushBlock(rows: DiffRow[], del: Array<[number, string]>, ins: Array<[n
 }
 
 /** 浏览器预览用的 LCS diff（与 Rust 侧语义一致：相邻删除 + 新增配对为 modified）。 */
-function demoDiff(left: string[], right: string[], ignoreWhitespace: boolean): DiffRow[] {
-  const lk = ignoreWhitespace ? left.map(normalizeWhitespace) : left;
-  const rk = ignoreWhitespace ? right.map(normalizeWhitespace) : right;
+function demoDiff(left: string[], right: string[], ignoreWhitespace: boolean, ignoreCase = false): DiffRow[] {
+  const norm = (line: string) => {
+    let out = ignoreWhitespace ? normalizeWhitespace(line) : line;
+    if (ignoreCase) out = out.toLowerCase();
+    return out;
+  };
+  const lk = ignoreWhitespace || ignoreCase ? left.map(norm) : left;
+  const rk = ignoreWhitespace || ignoreCase ? right.map(norm) : right;
   const n = left.length;
   const m = right.length;
   const dp: Uint32Array[] = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
@@ -276,10 +281,11 @@ export async function compareDemo(
   _leftPath: string,
   _rightPath: string,
   ignoreWhitespace: boolean,
+  ignoreCase = false,
 ): Promise<CompareSummary> {
   const leftLines = LEFT_TEXT.split("\n");
   const rightLines = RIGHT_TEXT.split("\n");
-  const rows = demoDiff(leftLines, rightLines, ignoreWhitespace);
+  const rows = demoDiff(leftLines, rightLines, ignoreWhitespace, ignoreCase);
   const { hunks: baseHunks, stats } = computeHunks(rows);
   const encoder = new TextEncoder();
   base = {

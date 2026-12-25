@@ -11,7 +11,8 @@ pub use diff::{
     Hunk, RowKind,
 };
 pub use encoding::{
-    decode_with, detect_and_decode, is_binary, DecodedText, EncodingId, BINARY_SNIFF_LEN,
+    decode_with, detect_and_decode, encode_text, is_binary, DecodedText, EncodingId,
+    BINARY_SNIFF_LEN,
 };
 pub use fold::{build_view, find_fold_spans, remap_hunks, FoldSpan, ViewItem, FOLD_SAME_THRESHOLD};
 pub use newline::{detect_newline, normalize_newlines, split_lines, LineEnding};

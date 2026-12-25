@@ -97,8 +97,16 @@ fn same_by_metadata(size_a: u64, mtime_a: Option<i64>, size_b: u64, mtime_b: Opt
     if size_a != size_b {
         return false;
     }
+    let now_ns = std::time::SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_nanos() as i64)
+        .unwrap_or(0);
     match (mtime_a, mtime_b) {
         (Some(a), Some(b)) => {
+            // 刚写入的文件（2 秒内）时间戳可能落在同一时钟刻度内，必须按内容哈希判定。
+            if a.max(b) > now_ns.saturating_sub(MTIME_TOLERANCE_NS) {
+                return false;
+            }
             if a == b {
                 return true;
             }

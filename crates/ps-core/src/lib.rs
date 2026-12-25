@@ -6,5 +6,7 @@ pub mod encoding;
 pub mod newline;
 
 pub use diff::{diff_lines, DiffResult, DiffRow, DiffStats, Hunk, RowKind};
-pub use encoding::{decode_with, detect_and_decode, DecodedText, EncodingId};
+pub use encoding::{
+    decode_with, detect_and_decode, is_binary, DecodedText, EncodingId, BINARY_SNIFF_LEN,
+};
 pub use newline::{detect_newline, normalize_newlines, split_lines, LineEnding};

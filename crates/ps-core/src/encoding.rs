@@ -35,6 +35,31 @@ pub struct DecodedText {
     pub had_errors: bool,
 }
 
+/// 二进制嗅探只看文件头 8192 字节。
+pub const BINARY_SNIFF_LEN: usize = 8192;
+
+/// 二进制判定：带 BOM 的文本先排除；样本含 NUL 字节，或不可打印控制字符占比 > 1% 视为二进制。
+pub fn is_binary(bytes: &[u8]) -> bool {
+    if bytes.starts_with(&[0xEF, 0xBB, 0xBF])
+        || bytes.starts_with(&[0xFF, 0xFE])
+        || bytes.starts_with(&[0xFE, 0xFF])
+    {
+        return false;
+    }
+    let sample = &bytes[..bytes.len().min(BINARY_SNIFF_LEN)];
+    if sample.is_empty() {
+        return false;
+    }
+    if sample.contains(&0) {
+        return true;
+    }
+    let suspicious = sample
+        .iter()
+        .filter(|&&b| b < 0x20 && !matches!(b, b'\t' | b'\n' | b'\r' | 0x0C | 0x1B))
+        .count();
+    suspicious * 100 > sample.len()
+}
+
 /// 自动检测编码并解码为 UTF-8 字符串。
 pub fn detect_and_decode(bytes: &[u8]) -> DecodedText {
     if bytes.starts_with(&[0xEF, 0xBB, 0xBF]) {
@@ -201,5 +226,21 @@ mod tests {
         let d = decode_with(&encoded, EncodingId::Gb18030);
         assert_eq!(d.text, "对镜");
         assert!(!d.had_errors);
+    }
+
+    #[test]
+    fn binary_sniffing() {
+        assert!(!is_binary(b""));
+        assert!(!is_binary("普通文本 text\nline 2".as_bytes()));
+        assert!(is_binary(&[
+            0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00
+        ]));
+        assert!(is_binary(&[0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07]));
+        // 带 UTF-16 BOM 的文本不应被判为二进制
+        let mut utf16 = vec![0xFF, 0xFE];
+        for u in "abc".encode_utf16() {
+            utf16.extend_from_slice(&u.to_le_bytes());
+        }
+        assert!(!is_binary(&utf16));
     }
 }

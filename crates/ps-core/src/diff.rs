@@ -19,6 +19,7 @@ pub enum RowKind {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct DiffRow {
     pub kind: RowKind,
     /// 左侧 1-based 行号；新增行为 None。
@@ -30,6 +31,7 @@ pub struct DiffRow {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Hunk {
     /// 起始差异行在 rows 中的下标（含）。
     pub start: usize,
@@ -41,6 +43,7 @@ pub struct Hunk {
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct DiffStats {
     pub same: usize,
     pub added: usize,
@@ -49,6 +52,7 @@ pub struct DiffStats {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct DiffResult {
     pub rows: Vec<DiffRow>,
     pub hunks: Vec<Hunk>,

@@ -3,6 +3,8 @@
 > 版本 0.1.0 ｜ 适用平台：Windows 10 / 11、macOS 11+ ｜ 文档更新：2026-12-25
 
 > 本文以 Windows 版操作为例，macOS 版功能与流程一致。系统差异主要在文件管理器：Windows 调用资源管理器，macOS 调用访达（`open -R`）。
+>
+> 文中截图取自浏览器预览模式的内置示例数据（界面与桌面版一致），用于展示布局与交互效果。
 
 对镜是一款**本地优先**的文件与目录差异对比工具：把两份文件或两棵目录并排放在镜前，让每一处新增、删除与修改被精准照见。所有操作都在本机完成，不联网、不上传。
 
@@ -63,6 +65,8 @@ macOS    ~/Library/Application Support/app.pairscope.desktop/
 
 ## 2. 开始页：选择对比对象
 
+![开始页](images/01-start.png)
+
 开始页左右各有一张选择卡，分别代表**左侧**和**右侧**。每侧都可以选择**文件夹**或**文件**，两侧类型必须一致：
 
 - 左右都是文件夹 → 进入**目录对比**；
@@ -81,6 +85,8 @@ macOS    ~/Library/Application Support/app.pairscope.desktop/
 ---
 
 ## 3. 文件对比
+
+![文件对比](images/02-file-compare.png)
 
 进入文件对比后，窗口分为顶部标题栏、工具栏、双栏差异区和底部状态栏。
 
@@ -176,6 +182,8 @@ macOS    ~/Library/Application Support/app.pairscope.desktop/
 
 ## 6. 目录对比
 
+![目录对比（目录树视图）](images/03-dir-compare.png)
+
 左右两侧都是文件夹时进入目录对比。
 
 ### 6.1 路径栏与顶栏操作
@@ -207,6 +215,8 @@ macOS    ~/Library/Application Support/app.pairscope.desktop/
 
 - **目录树**：按文件夹层级展示，单击目录行展开 / 折叠，适合查看目录结构；
 - **差异清单**：平铺所有可见条目，适合快速浏览与筛选。
+
+![目录对比（差异清单视图）](images/06-dir-list.png)
 
 每个条目带状态徽标：
 
@@ -248,6 +258,8 @@ macOS    ~/Library/Application Support/app.pairscope.desktop/
 
 单侧预览页可直接查看仅一侧存在文件的文本内容；二进制或超大文件显示尺寸、路径等元信息；返回即可回到目录对比。
 
+![单侧文件预览](images/05-single-preview.png)
+
 ---
 
 ## 7. 多选、批量复制与同步
@@ -272,6 +284,8 @@ macOS    ~/Library/Application Support/app.pairscope.desktop/
 ### 7.3 同步（镜像 / 删除）
 
 工具栏的「同步…」按钮打开同步弹窗：
+
+![批量同步弹窗](images/04-dir-sync.png)
 
 1. 选择同步方向（左侧 → 右侧，或右侧 → 左侧）；
 2. 选择是否开启**镜像同步**：开启后会处理全部差异文件（包括删除目标侧多余的文件，使两侧完全一致）；关闭时处理已勾选条目，若勾选中包含目标侧独有的文件，会作为删除项处理（执行前会预览并确认）；

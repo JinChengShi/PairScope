@@ -108,3 +108,11 @@ export interface DirScanResult {
   stats: DirStats;
   warnings: string[];
 }
+
+export interface SinglePreview {
+  side: "left" | "right";
+  meta: FileMeta;
+  kind: "text" | "binary" | "too_large";
+  lines: string[];
+  totalLines: number;
+}

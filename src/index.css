@@ -1022,6 +1022,255 @@ button:focus-visible {
   white-space: nowrap;
 }
 
+/* ============================ 单栏预览 ============================ */
+.sp-head {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 10px 14px;
+  background: var(--ps-bg-panel);
+  border-bottom: 1px solid var(--ps-border-subtle);
+  flex-shrink: 0;
+}
+
+.sp-head.sp-side-left {
+  box-shadow: inset 3px 0 0 var(--ps-diff-del-bar);
+}
+
+.sp-head.sp-side-right {
+  box-shadow: inset 3px 0 0 var(--ps-diff-add-bar);
+}
+
+.sp-head-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sp-head-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ps-text-secondary);
+}
+
+.sp-file-name {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ps-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-file-path {
+  font-family: var(--ps-font-mono);
+  font-size: 11px;
+  color: var(--ps-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: 26px;
+}
+
+.sp-side-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-family: var(--ps-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sp-side-tag-left {
+  background: var(--ps-diff-del-bg);
+  color: var(--ps-diff-del-fg);
+}
+
+.sp-side-tag-right {
+  background: var(--ps-diff-add-bg);
+  color: var(--ps-diff-add-fg);
+}
+
+.sp-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--ps-border-subtle);
+  flex-shrink: 0;
+}
+
+.sp-banner-left {
+  background: var(--ps-diff-del-bg);
+  color: var(--ps-diff-del-fg);
+}
+
+.sp-banner-right {
+  background: var(--ps-diff-add-bg);
+  color: var(--ps-diff-add-fg);
+}
+
+.sp-body {
+  min-height: 0;
+}
+
+.sp-viewer {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--ps-bg-canvas);
+}
+
+.sp-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+
+.sp-virtual {
+  position: relative;
+  min-width: 100%;
+}
+
+.sp-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  font-family: var(--ps-font-mono);
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--ps-text-primary);
+  white-space: pre;
+}
+
+.sp-row:hover {
+  background: color-mix(in srgb, var(--ps-selection-bg) 55%, transparent);
+}
+
+.sp-ln {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 54px;
+  flex-shrink: 0;
+  padding-right: 10px;
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--ps-text-tertiary);
+  user-select: none;
+  background: var(--ps-bg-canvas);
+  border-right: 1px solid var(--ps-border-subtle);
+}
+
+.sp-code {
+  padding: 0 24px 0 14px;
+  font: inherit;
+  color: inherit;
+}
+
+.sp-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ps-text-secondary);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.sp-card-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: var(--ps-bg-panel);
+}
+
+.sp-card {
+  width: min(620px, 100%);
+  border: 1px solid var(--ps-border-subtle);
+  background: var(--ps-bg-canvas);
+  border-radius: var(--ps-radius-lg);
+  padding: 24px;
+}
+
+.sp-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+
+.sp-card-icon-binary {
+  background: var(--ps-diff-mod-bg);
+  color: var(--ps-diff-mod-fg);
+}
+
+.sp-card-icon-too_large {
+  background: var(--ps-selection-bg);
+  color: var(--ps-selection-bar);
+}
+
+.sp-card h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ps-text-primary);
+}
+
+.sp-card > p {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ps-text-secondary);
+}
+
+.sp-card-meta {
+  margin: 16px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sp-card-meta > div {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 8px;
+  min-width: 0;
+  align-items: baseline;
+}
+
+.sp-card-meta dt {
+  font-size: 11px;
+  color: var(--ps-text-tertiary);
+}
+
+.sp-card-meta dd {
+  margin: 0;
+  font-family: var(--ps-font-mono);
+  font-size: 11.5px;
+  color: var(--ps-text-secondary);
+  word-break: break-all;
+}
+
 /* ============================ 目录对比 ============================ */
 .ps-demo-row {
   display: flex;

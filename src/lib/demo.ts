@@ -8,6 +8,7 @@ import type {
   DirStats,
   FoldToggleResult,
   Hunk,
+  SinglePreview,
 } from "./types";
 
 export const DEMO_LEFT_PATH = "示例/compare.config.ts（基准）";
@@ -419,4 +420,90 @@ export function scanDemoDirectory(): DirScanResult {
     else stats.same++;
   }
   return { entries, stats, warnings: [] };
+}
+
+const DEMO_SINGLE_FILES: Record<string, string> = {
+  "src/components/DirCompareView.tsx": `import { useMemo, useRef } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import type { DirNode } from "../lib/types";
+import { useCompareStore } from "../store/compare";
+
+export function DirCompareView() {
+  const dirResult = useCompareStore((s) => s.dirResult);
+  const dirFilter = useCompareStore((s) => s.dirFilter);
+  const dirView = useCompareStore((s) => s.dirView);
+  const entries = dirResult?.entries ?? [];
+  // 目录树 / 差异清单共用的筛选逻辑……
+  return <div className="ps-compare">{/* ... */}</div>;
+}`,
+  "src/components/LegacyTable.tsx": `import type { DirNode } from "../lib/types";
+
+interface LegacyTableProps {
+  rows: DirNode[];
+  onPick: (relPath: string) => void;
+}
+
+/** 旧版表格视图（已在 v2 中移除，仅左侧存在）。 */
+export function LegacyTable({ rows, onPick }: LegacyTableProps) {
+  return (
+    <table className="legacy-table">
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.relPath} onClick={() => onPick(row.relPath)}>
+            <td>{row.status}</td>
+            <td>{row.relPath}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}`,
+  "scripts/legacy.mjs": `// v1 构建脚本（已由新的 release 工作流取代）
+import { readdirSync, writeFileSync } from "node:fs";
+
+const entries = readdirSync("dist", { withFileTypes: true });
+const files = entries.filter((e) => e.isFile()).map((e) => e.name);
+writeFileSync("dist/manifest.txt", files.join("\\n"));
+console.log(\`legacy check: \${files.length} files\`);`,
+  "tests/tree.spec.ts": `import { describe, expect, it } from "vitest";
+import { buildTreeRows } from "../src/components/DirCompareView";
+
+describe("目录对比树构建", () => {
+  it("仅保留差异节点的祖先目录", () => {
+    const rows = buildTreeRows({
+      entries: [{ relPath: "src/a.ts", status: "modified", parent: "src" }],
+      showDiffOnly: true,
+    });
+    expect(rows.map((r) => r.relPath)).toEqual(["src", "src/a.ts"]);
+  });
+});`,
+};
+
+/** 浏览器预览用的单栏文件内容；按相对路径后缀匹配示例片段。 */
+export function previewDemoFile(side: "left" | "right", path: string): SinglePreview {
+  const normalized = path.replace(/\\/g, "/");
+  const matchedKey = Object.keys(DEMO_SINGLE_FILES).find((key) => normalized.endsWith(key));
+  const content = matchedKey
+    ? DEMO_SINGLE_FILES[matchedKey]
+    : `// 示例文件：${path}\n// 浏览器预览模式下的单栏预览内容。`;
+  const lines = content.split("\n");
+  const name = normalized.split("/").pop() || normalized;
+  const size = new TextEncoder().encode(content).length;
+  return {
+    side,
+    meta: {
+      path,
+      name,
+      size,
+      modifiedUnix: side === "left" ? 1766520000 : 1766606400,
+      encoding: "UTF-8",
+      newline: "LF",
+      isBinary: false,
+      hadErrors: false,
+      lineCount: lines.length,
+    },
+    kind: "text",
+    lines,
+    totalLines: lines.length,
+  };
 }

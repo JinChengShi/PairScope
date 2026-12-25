@@ -5,17 +5,18 @@ import {
   isTauri,
   pickDirectory,
   pickFile,
+  previewFile,
   scanDirectory,
   toggleFold as toggleFoldApi,
 } from "../lib/backend";
 import { DEMO_DIR_LEFT_PATH, DEMO_DIR_RIGHT_PATH, DEMO_LEFT_PATH, DEMO_RIGHT_PATH } from "../lib/demo";
-import type { CompareSummary, DirNode, DirScanResult } from "../lib/types";
+import type { CompareSummary, DirNode, DirScanResult, SinglePreview } from "../lib/types";
 
 export type Side = "left" | "right";
 export type Phase = "idle" | "loading" | "ready" | "error";
 export type Theme = "light" | "dark";
 export type TargetKind = "file" | "directory";
-export type CompareMode = "file" | "dir" | null;
+export type CompareMode = "file" | "dir" | "single" | null;
 export type DirFilter = "all" | "added" | "deleted" | "modified" | "same";
 export type DirViewMode = "tree" | "list";
 export type DirSortBy = "path" | "status" | "size";
@@ -33,6 +34,7 @@ interface CompareState {
   ignoreWhitespace: boolean;
   viewVersion: number;
   dirResult: DirScanResult | null;
+  singlePreview: SinglePreview | null;
   dirFilter: DirFilter;
   dirShowDiffOnly: boolean;
   dirView: DirViewMode;
@@ -109,12 +111,13 @@ async function runFileCompare(
       currentHunk: summary.hunks.length > 0 ? 0 : -1,
       error: null,
       viewVersion: 0,
+      singlePreview: null,
       ...(keepDirResult ? {} : { dirResult: null, dirSelected: null }),
     }));
   } catch (err) {
     set((state) => {
       if (keepDirResult && state.dirResult) {
-        return { phase: "ready", mode: "dir", summary: null, error: normalizeError(err), currentHunk: -1 };
+        return { phase: "ready", mode: "dir", summary: null, singlePreview: null, error: normalizeError(err), currentHunk: -1 };
       }
       return { phase: "error", mode: null, summary: null, error: normalizeError(err), currentHunk: -1 };
     });
@@ -146,6 +149,7 @@ async function runDirScan(leftPath: string, rightPath: string, set: Setter): Pro
         dirSelected: selected,
         error: null,
         summary: null,
+        singlePreview: null,
         currentHunk: -1,
         viewVersion: 0,
       };
@@ -199,6 +203,7 @@ export const useCompareStore = create<CompareState>((set, get) => ({
   ignoreWhitespace: false,
   viewVersion: 0,
   dirResult: null,
+  singlePreview: null,
   dirFilter: "all",
   dirShowDiffOnly: true,
   dirView: "tree",
@@ -234,6 +239,7 @@ export const useCompareStore = create<CompareState>((set, get) => ({
         error: null,
         summary: null,
         dirResult: null,
+        singlePreview: null,
         mode: null,
         currentHunk: -1,
         viewVersion: 0,
@@ -302,6 +308,7 @@ export const useCompareStore = create<CompareState>((set, get) => ({
         phase: "idle",
         summary: null,
         dirResult: null,
+        singlePreview: null,
         mode: null,
         currentHunk: -1,
         viewVersion: 0,
@@ -320,6 +327,7 @@ export const useCompareStore = create<CompareState>((set, get) => ({
       error: null,
       summary: null,
       dirResult: null,
+      singlePreview: null,
       mode: null,
     });
     await runFileCompare(DEMO_LEFT_PATH, DEMO_RIGHT_PATH, ignoreWhitespace, set);
@@ -336,6 +344,7 @@ export const useCompareStore = create<CompareState>((set, get) => ({
       error: null,
       summary: null,
       dirResult: null,
+      singlePreview: null,
       dirExpanded: new Set<string>(),
       dirSelected: null,
       dirFilter: "all",
@@ -385,6 +394,7 @@ export const useCompareStore = create<CompareState>((set, get) => ({
       currentHunk: -1,
       viewVersion: 0,
       dirResult: null,
+      singlePreview: null,
       dirFilter: "all",
       dirShowDiffOnly: true,
       dirView: "tree",
@@ -499,24 +509,44 @@ export const useCompareStore = create<CompareState>((set, get) => ({
     const state = get();
     set({ dirSelected: node.relPath });
     if (node.kind === "directory") return;
-    if (node.status === "left_only" || node.status === "right_only") return;
     const { leftPath, rightPath, ignoreWhitespace } = state;
     if (!leftPath || !rightPath) return;
+
+    const singleSide = node.status === "left_only" ? "left" : node.status === "right_only" ? "right" : null;
+    set({ phase: "loading", error: null });
+    if (singleSide) {
+      const root = singleSide === "left" ? leftPath : rightPath;
+      try {
+        const preview = await previewFile(singleSide, joinPath(root, node.relPath));
+        set({
+          phase: "ready",
+          mode: "single",
+          singlePreview: preview,
+          summary: null,
+          error: null,
+          currentHunk: -1,
+        });
+      } catch (err) {
+        set({ phase: "ready", mode: "dir", summary: null, singlePreview: null, error: normalizeError(err) });
+      }
+      return;
+    }
+
     const leftAbs = joinPath(leftPath, node.relPath);
     const rightAbs = joinPath(rightPath, node.relPath);
-    set({ phase: "loading", error: null });
     try {
       const summary = await compareFiles(leftAbs, rightAbs, { ignoreWhitespace });
       set({
         phase: "ready",
         mode: "file",
         summary,
+        singlePreview: null,
         currentHunk: summary.hunks.length > 0 ? 0 : -1,
         error: null,
         viewVersion: 0,
       });
     } catch (err) {
-      set({ phase: "ready", mode: "dir", summary: null, error: normalizeError(err) });
+      set({ phase: "ready", mode: "dir", summary: null, singlePreview: null, error: normalizeError(err) });
     }
   },
 
@@ -526,6 +556,7 @@ export const useCompareStore = create<CompareState>((set, get) => ({
       phase: "ready",
       mode: "dir",
       summary: null,
+      singlePreview: null,
       error: null,
       currentHunk: -1,
       viewVersion: 0,

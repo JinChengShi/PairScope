@@ -1,7 +1,14 @@
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
-import type { CompareSummary, DiffPage, DirScanResult, FoldToggleResult, TargetInfo } from "./types";
-import { compareDemo, getDemoPage, scanDemoDirectory, toggleDemoFold } from "./demo";
+import type {
+  CompareSummary,
+  DiffPage,
+  DirScanResult,
+  FoldToggleResult,
+  SinglePreview,
+  TargetInfo,
+} from "./types";
+import { compareDemo, getDemoPage, previewDemoFile, scanDemoDirectory, toggleDemoFold } from "./demo";
 
 export interface CompareOptions {
   ignoreWhitespace: boolean;
@@ -40,6 +47,12 @@ export async function scanDirectory(
     rightPath,
     useIgnore: options.useIgnore ?? true,
   });
+}
+
+/** 单栏预览单侧独有文件；浏览器预览返回内置示例内容。 */
+export async function previewFile(side: "left" | "right", path: string): Promise<SinglePreview> {
+  if (!isTauri()) return previewDemoFile(side, path);
+  return invoke<SinglePreview>("preview_file", { side, path });
 }
 
 /** 读取单个路径的基础信息，用于拖拽时校验是文件还是目录。 */

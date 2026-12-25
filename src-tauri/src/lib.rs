@@ -104,6 +104,20 @@ struct TargetInfo {
     line_count: usize,
 }
 
+/// 单侧独有文件的单栏预览结果；`kind` 为 `text` / `binary` / `too_large`。
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct SinglePreview {
+    side: String,
+    meta: FileMeta,
+    kind: &'static str,
+    lines: Vec<String>,
+    total_lines: usize,
+}
+
+/// 单栏预览的大小上限：超过后只返回元信息（避免把超大文件读入内存）。
+const MAX_SINGLE_PREVIEW_BYTES: u64 = 2 * 1024 * 1024;
+
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct CompareSummary {
@@ -290,6 +304,55 @@ fn open_target(side: String, path: String) -> Result<TargetInfo, String> {
     })
 }
 
+/// 读取单侧独有文件用于单栏预览；二进制或超过上限的文件只返回元信息。
+#[tauri::command]
+fn preview_file(side: String, path: String) -> Result<SinglePreview, String> {
+    let p = Path::new(&path);
+    let meta = fs::metadata(p).map_err(|e| format!("文件无法访问：{e}"))?;
+    if !meta.is_file() {
+        return Err("单栏预览仅支持文件".to_string());
+    }
+    if meta.len() > MAX_SINGLE_PREVIEW_BYTES {
+        return Ok(SinglePreview {
+            side,
+            meta: FileMeta {
+                path: path.clone(),
+                name: file_name_of(p),
+                size: meta.len(),
+                modified_unix: modified_unix(&meta),
+                encoding: "未知".into(),
+                newline: "None".into(),
+                is_binary: false,
+                had_errors: false,
+                line_count: 0,
+            },
+            kind: "too_large",
+            lines: Vec::new(),
+            total_lines: 0,
+        });
+    }
+    let (file_meta, decoded) = read_file_meta(p, "预览")?;
+    if file_meta.is_binary {
+        return Ok(SinglePreview {
+            side,
+            meta: file_meta,
+            kind: "binary",
+            lines: Vec::new(),
+            total_lines: 0,
+        });
+    }
+    let text = decoded.map(|d| d.text).unwrap_or_default();
+    let lines = split_lines(&text);
+    let total_lines = lines.len();
+    Ok(SinglePreview {
+        side,
+        meta: file_meta,
+        kind: "text",
+        lines,
+        total_lines,
+    })
+}
+
 /// 对比两个文本文件：编码检测、行切分、行级 diff（可选忽略空白）、折叠视图构建，
 /// 结果存入会话缓存。返回的 hunks / totalRows 已处于初始折叠视图坐标。
 #[tauri::command]
@@ -466,7 +529,8 @@ pub fn run() {
             compare_files,
             get_diff_page,
             toggle_fold,
-            scan_directory
+            scan_directory,
+            preview_file
         ])
         .run(tauri::generate_context!())
         .expect("error while running PairScope");

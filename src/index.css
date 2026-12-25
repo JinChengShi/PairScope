@@ -525,12 +525,81 @@ button:focus-visible {
   flex-shrink: 0;
 }
 
+.cmp-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
 .cmp-chips {
   display: flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
   min-width: 0;
+}
+
+.cmp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--ps-border-default);
+  background: var(--ps-bg-surface);
+  color: var(--ps-text-secondary);
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cmp-toggle:hover:not(:disabled) {
+  border-color: var(--ps-indigo-500);
+  color: var(--ps-text-primary);
+}
+
+.cmp-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cmp-toggle-track {
+  width: 22px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ps-border-default);
+  position: relative;
+  flex-shrink: 0;
+  transition: background var(--ps-motion-fast) var(--ps-motion-easing);
+}
+
+.cmp-toggle-thumb {
+  position: absolute;
+  top: 1.5px;
+  left: 1.5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--ps-motion-fast) var(--ps-motion-easing);
+}
+
+.cmp-toggle.is-on {
+  border-color: transparent;
+  background: var(--ps-selection-bg);
+  color: var(--ps-selection-bar);
+}
+
+.cmp-toggle.is-on .cmp-toggle-track {
+  background: var(--ps-selection-bar);
+}
+
+.cmp-toggle.is-on .cmp-toggle-thumb {
+  transform: translateX(10px);
 }
 
 .cmp-chip {
@@ -809,6 +878,38 @@ button:focus-visible {
   font-size: 12px;
   line-height: var(--dg-row-h);
   color: var(--ps-text-tertiary);
+}
+
+/* 折叠相同行条 */
+.dg-row.dg-row-fold {
+  display: block;
+}
+
+.dg-fold-btn {
+  width: 100%;
+  height: 100%;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-top: 1px solid var(--ps-border-subtle);
+  border-bottom: 1px solid var(--ps-border-subtle);
+  background: var(--ps-bg-canvas);
+  color: var(--ps-text-secondary);
+  font-family: var(--ps-font-mono);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dg-fold-btn:hover {
+  background: var(--ps-selection-bg);
+  color: var(--ps-selection-bar);
 }
 
 .dg-empty {

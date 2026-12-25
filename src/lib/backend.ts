@@ -1,7 +1,11 @@
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
-import type { CompareSummary, DiffPage } from "./types";
-import { compareDemo, getDemoPage } from "./demo";
+import type { CompareSummary, DiffPage, FoldToggleResult } from "./types";
+import { compareDemo, getDemoPage, toggleDemoFold } from "./demo";
+
+export interface CompareOptions {
+  ignoreWhitespace: boolean;
+}
 
 export function isTauri(): boolean {
   return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -14,12 +18,25 @@ export async function pickFile(title: string): Promise<string | null> {
   return typeof selected === "string" ? selected : null;
 }
 
-export async function compareFiles(leftPath: string, rightPath: string): Promise<CompareSummary> {
-  if (!isTauri()) return compareDemo(leftPath, rightPath);
-  return invoke<CompareSummary>("compare_files", { leftPath, rightPath });
+export async function compareFiles(
+  leftPath: string,
+  rightPath: string,
+  options: CompareOptions = { ignoreWhitespace: false },
+): Promise<CompareSummary> {
+  if (!isTauri()) return compareDemo(leftPath, rightPath, options.ignoreWhitespace);
+  return invoke<CompareSummary>("compare_files", {
+    leftPath,
+    rightPath,
+    ignoreWhitespace: options.ignoreWhitespace,
+  });
 }
 
 export async function getDiffPage(diffId: string, offset: number, limit: number): Promise<DiffPage> {
   if (!isTauri()) return getDemoPage(diffId, offset, limit);
   return invoke<DiffPage>("get_diff_page", { diffId, offset, limit });
+}
+
+export async function toggleFold(diffId: string, foldId: number, expanded: boolean): Promise<FoldToggleResult> {
+  if (!isTauri()) return toggleDemoFold(diffId, foldId, expanded);
+  return invoke<FoldToggleResult>("toggle_fold", { diffId, foldId, expanded });
 }

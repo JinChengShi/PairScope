@@ -87,6 +87,10 @@ export function CompareView() {
   const prevHunk = useCompareStore((s) => s.prevHunk);
   const swap = useCompareStore((s) => s.swap);
   const reset = useCompareStore((s) => s.reset);
+  const ignoreWhitespace = useCompareStore((s) => s.ignoreWhitespace);
+  const setIgnoreWhitespace = useCompareStore((s) => s.setIgnoreWhitespace);
+  const toggleFold = useCompareStore((s) => s.toggleFold);
+  const viewVersion = useCompareStore((s) => s.viewVersion);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -133,29 +137,45 @@ export function CompareView() {
       </div>
 
       <div className="cmp-toolbar">
-        <div className="cmp-chips">
-          {binary ? (
-            <span className="cmp-chip">二进制文件</span>
-          ) : (
-            <>
-              <span className="cmp-chip cmp-chip-add">
-                <i>+</i>
-                {stats.added} 新增
-              </span>
-              <span className="cmp-chip cmp-chip-del">
-                <i>−</i>
-                {stats.deleted} 删除
-              </span>
-              <span className="cmp-chip cmp-chip-mod">
-                <i>~</i>
-                {stats.modified} 修改
-              </span>
-              <span className="cmp-chip cmp-chip-same">
-                <i>=</i>
-                {stats.same} 相同
-              </span>
-            </>
-          )}
+        <div className="cmp-toolbar-left">
+          <div className="cmp-chips">
+            {binary ? (
+              <span className="cmp-chip">二进制文件</span>
+            ) : (
+              <>
+                <span className="cmp-chip cmp-chip-add">
+                  <i>+</i>
+                  {stats.added} 新增
+                </span>
+                <span className="cmp-chip cmp-chip-del">
+                  <i>−</i>
+                  {stats.deleted} 删除
+                </span>
+                <span className="cmp-chip cmp-chip-mod">
+                  <i>~</i>
+                  {stats.modified} 修改
+                </span>
+                <span className="cmp-chip cmp-chip-same">
+                  <i>=</i>
+                  {stats.same} 相同
+                </span>
+              </>
+            )}
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={ignoreWhitespace}
+            className={`cmp-toggle${ignoreWhitespace ? " is-on" : ""}`}
+            disabled={binary || phase === "loading"}
+            onClick={() => void setIgnoreWhitespace(!ignoreWhitespace)}
+            title="忽略行首/行尾空白，并把连续空白视为一个空格"
+          >
+            <span className="cmp-toggle-track">
+              <span className="cmp-toggle-thumb" />
+            </span>
+            忽略空白
+          </button>
         </div>
         <div className="cmp-nav">
           <button
@@ -192,7 +212,12 @@ export function CompareView() {
           <BinaryCard summary={summary} />
         ) : (
           <div className="cmp-grid">
-            <DiffGrid key={summary.diffId} summary={summary} currentHunk={currentHunk} />
+            <DiffGrid
+              key={`${summary.diffId}-${viewVersion}`}
+              summary={summary}
+              currentHunk={currentHunk}
+              onToggleFold={(foldId, expanded) => void toggleFold(foldId, expanded)}
+            />
           </div>
         )}
       </div>
@@ -202,7 +227,7 @@ export function CompareView() {
         <span>
           {binary
             ? "二进制文件仅显示元信息"
-            : `共 ${totalRows} 行 · F7 / Shift+F7 跳转差异 · JetBrains Mono 13px`}
+            : `共 ${totalRows} 行${ignoreWhitespace ? " · 忽略空白：开" : ""} · F7 / Shift+F7 跳转差异`}
         </span>
       </footer>
     </div>

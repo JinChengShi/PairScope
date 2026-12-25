@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { compareFiles, isTauri, pickFile } from "../lib/backend";
+import { compareFiles, isTauri, pickFile, toggleFold as toggleFoldApi } from "../lib/backend";
 import { DEMO_LEFT_PATH, DEMO_RIGHT_PATH } from "../lib/demo";
 import type { CompareSummary } from "../lib/types";
 
@@ -14,6 +14,8 @@ interface CompareState {
   summary: CompareSummary | null;
   error: string | null;
   currentHunk: number;
+  ignoreWhitespace: boolean;
+  viewVersion: number;
   theme: Theme;
   pick: (side: Side) => Promise<void>;
   loadDemo: () => Promise<void>;
@@ -23,6 +25,8 @@ interface CompareState {
   setHunk: (index: number) => void;
   nextHunk: () => void;
   prevHunk: () => void;
+  setIgnoreWhitespace: (value: boolean) => Promise<void>;
+  toggleFold: (foldId: number, expanded: boolean) => Promise<void>;
   initTheme: () => void;
   toggleTheme: () => void;
 }
@@ -46,14 +50,20 @@ function applyTheme(theme: Theme) {
 
 type Setter = (partial: Partial<CompareState>) => void;
 
-async function runCompare(leftPath: string, rightPath: string, set: Setter): Promise<void> {
+async function runCompare(
+  leftPath: string,
+  rightPath: string,
+  ignoreWhitespace: boolean,
+  set: Setter,
+): Promise<void> {
   try {
-    const summary = await compareFiles(leftPath, rightPath);
+    const summary = await compareFiles(leftPath, rightPath, { ignoreWhitespace });
     set({
       phase: "ready",
       summary,
       currentHunk: summary.hunks.length > 0 ? 0 : -1,
       error: null,
+      viewVersion: 0,
     });
   } catch (err) {
     set({ phase: "error", summary: null, error: normalizeError(err), currentHunk: -1 });
@@ -67,6 +77,8 @@ export const useCompareStore = create<CompareState>((set, get) => ({
   summary: null,
   error: null,
   currentHunk: -1,
+  ignoreWhitespace: false,
+  viewVersion: 0,
   theme: "light",
 
   pick: async (side) => {
@@ -82,33 +94,42 @@ export const useCompareStore = create<CompareState>((set, get) => ({
       const leftPath = side === "left" ? path : state.leftPath;
       const rightPath = side === "right" ? path : state.rightPath;
       set({ leftPath, rightPath, error: null, summary: null, phase: leftPath && rightPath ? "loading" : "idle" });
-      if (leftPath && rightPath) await runCompare(leftPath, rightPath, set);
+      if (leftPath && rightPath) await runCompare(leftPath, rightPath, state.ignoreWhitespace, set);
     } catch (err) {
       set({ phase: "error", summary: null, error: normalizeError(err) });
     }
   },
 
   loadDemo: async () => {
+    const { ignoreWhitespace } = get();
     set({ leftPath: DEMO_LEFT_PATH, rightPath: DEMO_RIGHT_PATH, phase: "loading", error: null, summary: null });
-    await runCompare(DEMO_LEFT_PATH, DEMO_RIGHT_PATH, set);
+    await runCompare(DEMO_LEFT_PATH, DEMO_RIGHT_PATH, ignoreWhitespace, set);
   },
 
   swap: async () => {
-    const { leftPath, rightPath, summary } = get();
+    const { leftPath, rightPath, summary, ignoreWhitespace } = get();
     if (!leftPath || !rightPath) return;
     set({ leftPath: rightPath, rightPath: leftPath, phase: "loading", error: null });
     if (!summary) return;
-    await runCompare(rightPath, leftPath, set);
+    await runCompare(rightPath, leftPath, ignoreWhitespace, set);
   },
 
   reset: () =>
-    set({ phase: "idle", leftPath: "", rightPath: "", summary: null, error: null, currentHunk: -1 }),
+    set({
+      phase: "idle",
+      leftPath: "",
+      rightPath: "",
+      summary: null,
+      error: null,
+      currentHunk: -1,
+      viewVersion: 0,
+    }),
 
   retry: async () => {
-    const { leftPath, rightPath } = get();
+    const { leftPath, rightPath, ignoreWhitespace } = get();
     if (!leftPath || !rightPath) return;
     set({ phase: "loading", error: null });
-    await runCompare(leftPath, rightPath, set);
+    await runCompare(leftPath, rightPath, ignoreWhitespace, set);
   },
 
   setHunk: (index) => {
@@ -132,6 +153,31 @@ export const useCompareStore = create<CompareState>((set, get) => ({
     if (total === 0) return;
     const prev = currentHunk < 0 ? 0 : Math.max(0, currentHunk - 1);
     if (prev !== currentHunk) set({ currentHunk: prev });
+  },
+
+  setIgnoreWhitespace: async (value) => {
+    set({ ignoreWhitespace: value });
+    const { leftPath, rightPath, summary } = get();
+    if (!summary || !leftPath || !rightPath) return;
+    set({ phase: "loading", error: null });
+    await runCompare(leftPath, rightPath, value, set);
+  },
+
+  toggleFold: async (foldId, expanded) => {
+    const summary = get().summary;
+    if (!summary) return;
+    try {
+      const result = await toggleFoldApi(summary.diffId, foldId, expanded);
+      set((state) => {
+        if (!state.summary) return {};
+        return {
+          summary: { ...state.summary, totalRows: result.totalRows, hunks: result.hunks },
+          viewVersion: state.viewVersion + 1,
+        };
+      });
+    } catch (err) {
+      console.error("toggleFold failed", err);
+    }
   },
 
   initTheme: () => {

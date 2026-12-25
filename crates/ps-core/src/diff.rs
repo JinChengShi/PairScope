@@ -9,6 +9,13 @@ use similar::{ChangeTag, TextDiff};
 /// 相邻差异之间允许的相同行数：不超过该值时合并进同一个 hunk。
 pub const HUNK_MERGE_GAP: usize = 2;
 
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DiffOptions {
+    /// 忽略空白差异：忽略行首 / 行尾空白，并把连续空白视为单个空格。
+    pub ignore_whitespace: bool,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum RowKind {
@@ -57,6 +64,18 @@ pub struct DiffResult {
     pub rows: Vec<DiffRow>,
     pub hunks: Vec<Hunk>,
     pub stats: DiffStats,
+}
+
+/// 忽略空白模式下的行归一化：去除首尾空白，连续空白折叠为一个空格。
+pub fn normalize_whitespace(line: &str) -> String {
+    let mut out = String::with_capacity(line.len());
+    for word in line.split_whitespace() {
+        if !out.is_empty() {
+            out.push(' ');
+        }
+        out.push_str(word);
+    }
+    out
 }
 
 fn flush_block(
@@ -121,8 +140,8 @@ fn unique_index(hashes: &[u64]) -> HashMap<u64, isize> {
 
 /// Patience 锚点：左右两侧都只出现一次且内容相同的行，取右侧下标的最长递增子序列。
 fn find_anchors(
-    left: &[String],
-    right: &[String],
+    left_keys: &[&str],
+    right_keys: &[&str],
     left_hashes: &[u64],
     right_hashes: &[u64],
 ) -> Vec<(usize, usize)> {
@@ -138,7 +157,7 @@ fn find_anchors(
             if j >= 0 {
                 let j = j as usize;
                 // 校验真实内容，消除哈希碰撞影响
-                if left[i] == right[j] {
+                if left_keys[i] == right_keys[j] {
                     candidates.push((i, j));
                 }
             }
@@ -176,10 +195,14 @@ fn find_anchors(
 }
 
 /// 对一个无唯一锚点的区间使用 Myers diff（区间通常很小）。
+/// 比较使用 `left_keys` / `right_keys`（忽略空白模式下为归一化文本），输出保留原始行文本。
+#[allow(clippy::too_many_arguments)]
 fn diff_gap(
     rows: &mut Vec<DiffRow>,
     left: &[String],
     right: &[String],
+    left_keys: &[&str],
+    right_keys: &[&str],
     l_start: usize,
     l_end: usize,
     r_start: usize,
@@ -213,9 +236,7 @@ fn diff_gap(
         return;
     }
 
-    let left_sub: Vec<&str> = left[l_start..l_end].iter().map(String::as_str).collect();
-    let right_sub: Vec<&str> = right[r_start..r_end].iter().map(String::as_str).collect();
-    let diff = TextDiff::from_slices(&left_sub, &right_sub);
+    let diff = TextDiff::from_slices(&left_keys[l_start..l_end], &right_keys[r_start..r_end]);
     let mut deleted: Vec<(usize, String)> = Vec::new();
     let mut inserted: Vec<(usize, String)> = Vec::new();
     for change in diff.iter_all_changes() {
@@ -224,40 +245,84 @@ fn diff_gap(
                 flush_block(rows, &mut deleted, &mut inserted);
                 let li = l_start + change.old_index().unwrap_or(0);
                 let ri = r_start + change.new_index().unwrap_or(0);
-                let text = change.value().to_string();
                 rows.push(DiffRow {
                     kind: RowKind::Same,
                     left_line: Some(li + 1),
                     right_line: Some(ri + 1),
-                    left: Some(text.clone()),
-                    right: Some(text),
+                    left: Some(left[li].clone()),
+                    right: Some(right[ri].clone()),
                 });
             }
             ChangeTag::Delete => {
                 let li = l_start + change.old_index().unwrap_or(0);
-                deleted.push((li, change.value().to_string()));
+                deleted.push((li, left[li].clone()));
             }
             ChangeTag::Insert => {
                 let ri = r_start + change.new_index().unwrap_or(0);
-                inserted.push((ri, change.value().to_string()));
+                inserted.push((ri, right[ri].clone()));
             }
         }
     }
     flush_block(rows, &mut deleted, &mut inserted);
 }
 
-/// 对两段已切分的文本行做行级 diff。
+/// 对两段已切分的文本行做严格（逐字符）行级 diff。
 pub fn diff_lines(left: &[String], right: &[String]) -> DiffResult {
-    let left_hashes: Vec<u64> = left.iter().map(|line| fnv1a(line.as_bytes())).collect();
-    let right_hashes: Vec<u64> = right.iter().map(|line| fnv1a(line.as_bytes())).collect();
-    let anchors = find_anchors(left, right, &left_hashes, &right_hashes);
+    diff_lines_with(left, right, DiffOptions::default())
+}
+
+/// 带选项的行级 diff；`ignore_whitespace` 只影响比较，返回的 row 文本始终是原始行。
+pub fn diff_lines_with(left: &[String], right: &[String], options: DiffOptions) -> DiffResult {
+    let left_norm: Vec<String> = if options.ignore_whitespace {
+        left.iter().map(|line| normalize_whitespace(line)).collect()
+    } else {
+        Vec::new()
+    };
+    let right_norm: Vec<String> = if options.ignore_whitespace {
+        right
+            .iter()
+            .map(|line| normalize_whitespace(line))
+            .collect()
+    } else {
+        Vec::new()
+    };
+    let left_keys: Vec<&str> = if options.ignore_whitespace {
+        left_norm.iter().map(String::as_str).collect()
+    } else {
+        left.iter().map(String::as_str).collect()
+    };
+    let right_keys: Vec<&str> = if options.ignore_whitespace {
+        right_norm.iter().map(String::as_str).collect()
+    } else {
+        right.iter().map(String::as_str).collect()
+    };
+
+    let left_hashes: Vec<u64> = left_keys
+        .iter()
+        .map(|line| fnv1a(line.as_bytes()))
+        .collect();
+    let right_hashes: Vec<u64> = right_keys
+        .iter()
+        .map(|line| fnv1a(line.as_bytes()))
+        .collect();
+    let anchors = find_anchors(&left_keys, &right_keys, &left_hashes, &right_hashes);
 
     let mut rows: Vec<DiffRow> = Vec::with_capacity(left.len().max(right.len()) + 8);
     let mut l_cursor = 0usize;
     let mut r_cursor = 0usize;
 
     for (ai, aj) in anchors {
-        diff_gap(&mut rows, left, right, l_cursor, ai, r_cursor, aj);
+        diff_gap(
+            &mut rows,
+            left,
+            right,
+            &left_keys,
+            &right_keys,
+            l_cursor,
+            ai,
+            r_cursor,
+            aj,
+        );
         rows.push(DiffRow {
             kind: RowKind::Same,
             left_line: Some(ai + 1),
@@ -272,6 +337,8 @@ pub fn diff_lines(left: &[String], right: &[String]) -> DiffResult {
         &mut rows,
         left,
         right,
+        &left_keys,
+        &right_keys,
         l_cursor,
         left.len(),
         r_cursor,
@@ -420,5 +487,54 @@ mod tests {
             r.rows.len(),
             r.stats.same + r.stats.added + r.stats.deleted + r.stats.modified
         );
+    }
+
+    #[test]
+    fn normalize_whitespace_collapses_and_trims() {
+        assert_eq!(normalize_whitespace("  let\t x = 1;  "), "let x = 1;");
+        assert_eq!(normalize_whitespace("   \t "), "");
+        assert_eq!(normalize_whitespace("no-change"), "no-change");
+    }
+
+    #[test]
+    fn ignore_whitespace_makes_whitespace_only_changes_same() {
+        let a = lines("fn main() {\n    let x = 1;\n    println!(\"hi\");\n}");
+        let b = lines("fn main() {\n  let   x = 1;  \n    println!(\"hi\");\n}");
+
+        let strict = diff_lines(&a, &b);
+        assert_eq!(strict.stats.modified, 1);
+        assert_eq!(strict.stats.same, 3);
+        assert_eq!(strict.hunks.len(), 1);
+
+        let loose = diff_lines_with(
+            &a,
+            &b,
+            DiffOptions {
+                ignore_whitespace: true,
+            },
+        );
+        assert_eq!(loose.stats.modified, 0);
+        assert_eq!(loose.stats.same, 4);
+        assert!(loose.hunks.is_empty());
+        // 输出仍是原始行文本（保留空白差异）
+        assert_eq!(loose.rows[1].left.as_deref(), Some("    let x = 1;"));
+        assert_eq!(loose.rows[1].right.as_deref(), Some("  let   x = 1;  "));
+    }
+
+    #[test]
+    fn ignore_whitespace_still_detects_real_changes() {
+        let a = lines("alpha\nbeta\ngamma");
+        let b = lines("alpha\nbeta changed\ngamma");
+        let r = diff_lines_with(
+            &a,
+            &b,
+            DiffOptions {
+                ignore_whitespace: true,
+            },
+        );
+        assert_eq!(r.stats.modified, 1);
+        assert_eq!(r.stats.same, 2);
+        assert_eq!(r.rows[1].left.as_deref(), Some("beta"));
+        assert_eq!(r.rows[1].right.as_deref(), Some("beta changed"));
     }
 }

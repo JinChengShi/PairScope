@@ -11,7 +11,7 @@
 ![Rust](https://img.shields.io/badge/Rust-2021-DEA584)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-> 状态：**M1 文本文件对比（进行中）**。已实现 `open_target` / `compare_files` / `get_diff_page` 三个 IPC 命令与双栏虚拟滚动差异视图（四态高亮、差异导航、浅/深主题、编码识别、二进制提示）。界面与功能按 [MVP PRD](docs/prd-mvp.md) 推进。
+> 状态：**M1 文本文件对比（进行中）**。已实现 `open_target` / `compare_files` / `get_diff_page` / `toggle_fold` 四个 IPC 命令与双栏虚拟滚动差异视图（四态高亮、差异导航、折叠相同行、忽略空白开关、浅/深主题、编码识别、二进制提示）。界面与功能按 [MVP PRD](docs/prd-mvp.md) 推进。
 >
 > 仓库：<https://github.com/JinChengShi/PairScope> · 发布：推送 `v*` tag 或手动运行 Release 工作流（Windows NSIS / MSI / 便携 exe + macOS universal dmg）。
 

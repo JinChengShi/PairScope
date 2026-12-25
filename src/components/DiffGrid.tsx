@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useReducer, useRef } from "react";
+import { ChevronsUpDown } from "lucide-react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { getDiffPage } from "../lib/backend";
 import type { CompareSummary, DiffRow } from "../lib/types";
@@ -30,7 +31,15 @@ function barClass(bg: CellBg): string {
   return bg === "added" || bg === "deleted" || bg === "modified" ? `dg-bar-${bg}` : "";
 }
 
-export function DiffGrid({ summary, currentHunk }: { summary: CompareSummary; currentHunk: number }) {
+export function DiffGrid({
+  summary,
+  currentHunk,
+  onToggleFold,
+}: {
+  summary: CompareSummary;
+  currentHunk: number;
+  onToggleFold: (foldId: number, expanded: boolean) => void;
+}) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const pagesRef = useRef<Map<number, DiffRow[]>>(new Map());
   const loadingRef = useRef<Set<number>>(new Set());
@@ -106,6 +115,27 @@ export function DiffGrid({ summary, currentHunk }: { summary: CompareSummary; cu
               return (
                 <div key={vi.index} className="dg-row dg-row-placeholder" style={style}>
                   <div className="dg-placeholder">{failed ? "该分页加载失败，请重新对比" : "正在加载…"}</div>
+                </div>
+              );
+            }
+            if (row.kind === "fold") {
+              const foldId = row.foldId ?? 0;
+              const expanded = Boolean(row.foldExpanded);
+              return (
+                <div key={vi.index} className="dg-row dg-row-fold" style={style} data-kind="fold">
+                  <button
+                    type="button"
+                    className="dg-fold-btn"
+                    onClick={() => onToggleFold(foldId, !expanded)}
+                    title={expanded ? "收起相同行" : "展开相同行"}
+                  >
+                    <ChevronsUpDown size={13} />
+                    <span>
+                      {expanded
+                        ? `已展开 ${row.hiddenCount ?? 0} 行相同内容 · 点击收起`
+                        : `已折叠 ${row.hiddenCount ?? 0} 行相同内容 · 点击展开`}
+                    </span>
+                  </button>
                 </div>
               );
             }

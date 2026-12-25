@@ -1,4 +1,4 @@
-export type RowKind = "same" | "added" | "deleted" | "modified";
+export type RowKind = "same" | "added" | "deleted" | "modified" | "fold";
 
 export interface DiffRow {
   kind: RowKind;
@@ -6,6 +6,10 @@ export interface DiffRow {
   rightLine: number | null;
   left: string | null;
   right: string | null;
+  /** 折叠条专用字段（普通行省略） */
+  foldId?: number | null;
+  hiddenCount?: number | null;
+  foldExpanded?: boolean | null;
 }
 
 export interface Hunk {
@@ -50,4 +54,11 @@ export interface DiffPage {
   offset: number;
   rows: DiffRow[];
   totalRows: number;
+}
+
+export interface FoldToggleResult {
+  foldId: number;
+  expanded: boolean;
+  totalRows: number;
+  hunks: Hunk[];
 }

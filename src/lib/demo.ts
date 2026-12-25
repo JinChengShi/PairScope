@@ -1,4 +1,4 @@
-import type { CompareSummary, DiffPage, DiffRow, DiffStats, Hunk } from "./types";
+import type { CompareSummary, DiffPage, DiffRow, DiffStats, FoldToggleResult, Hunk } from "./types";
 
 export const DEMO_LEFT_PATH = "示例/compare.config.ts（基准）";
 export const DEMO_RIGHT_PATH = "示例/compare.config.ts（修改后）";
@@ -47,11 +47,12 @@ export const shortcuts = {
   legacyOpen: "Ctrl+L",
 };`;
 
+// 注意 product 行多了一个空格：用于演示「忽略空白」开关的效果
 const RIGHT_TEXT = `import { defineConfig } from "pairscope/config";
 import { theme } from "./theme";
 
 export default defineConfig({
-  product: "PairScope",
+  product:  "PairScope",
   locale: "zh-CN",
   compare: {
     engine: "patience + myers",
@@ -92,6 +93,11 @@ export const shortcuts = {
 };`;
 
 const HUNK_MERGE_GAP = 2;
+const FOLD_THRESHOLD = 6;
+
+function normalizeWhitespace(line: string): string {
+  return line.trim().split(/\s+/).filter(Boolean).join(" ");
+}
 
 function flushBlock(rows: DiffRow[], del: Array<[number, string]>, ins: Array<[number, string]>) {
   const pairs = Math.min(del.length, ins.length);
@@ -109,13 +115,15 @@ function flushBlock(rows: DiffRow[], del: Array<[number, string]>, ins: Array<[n
 }
 
 /** 浏览器预览用的 LCS diff（与 Rust 侧语义一致：相邻删除 + 新增配对为 modified）。 */
-function demoDiff(left: string[], right: string[]): DiffRow[] {
+function demoDiff(left: string[], right: string[], ignoreWhitespace: boolean): DiffRow[] {
+  const lk = ignoreWhitespace ? left.map(normalizeWhitespace) : left;
+  const rk = ignoreWhitespace ? right.map(normalizeWhitespace) : right;
   const n = left.length;
   const m = right.length;
   const dp: Uint32Array[] = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
-      dp[i][j] = left[i] === right[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      dp[i][j] = lk[i] === rk[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
     }
   }
   const rows: DiffRow[] = [];
@@ -124,7 +132,7 @@ function demoDiff(left: string[], right: string[]): DiffRow[] {
   let i = 0;
   let j = 0;
   while (i < n && j < m) {
-    if (left[i] === right[j]) {
+    if (lk[i] === rk[j]) {
       flushBlock(rows, del, ins);
       rows.push({ kind: "same", leftLine: i + 1, rightLine: j + 1, left: left[i], right: right[j] });
       i++;
@@ -154,8 +162,13 @@ function computeHunks(rows: DiffRow[]): { hunks: Hunk[]; stats: DiffStats } {
   const hunks: Hunk[] = [];
   let lastDiff = -1;
   rows.forEach((row, idx) => {
-    stats[row.kind]++;
-    if (row.kind === "same") return;
+    if (row.kind === "same") {
+      stats.same++;
+      return;
+    }
+    if (row.kind === "added") stats.added++;
+    else if (row.kind === "deleted") stats.deleted++;
+    else stats.modified++;
     const isNewHunk = lastDiff < 0 || idx - lastDiff - 1 > HUNK_MERGE_GAP;
     if (isNewHunk) hunks.push({ start: idx, end: idx, added: 0, deleted: 0, modified: 0 });
     const hunk = hunks[hunks.length - 1];
@@ -168,59 +181,161 @@ function computeHunks(rows: DiffRow[]): { hunks: Hunk[]; stats: DiffStats } {
   return { hunks, stats };
 }
 
-interface DemoData {
-  summary: CompareSummary;
-  rows: DiffRow[];
+interface FoldSpan {
+  start: number;
+  len: number;
 }
 
-let cached: DemoData | null = null;
+function findFolds(rows: DiffRow[]): FoldSpan[] {
+  const spans: FoldSpan[] = [];
+  let i = 0;
+  while (i < rows.length) {
+    if (rows[i].kind !== "same") {
+      i++;
+      continue;
+    }
+    const start = i;
+    while (i < rows.length && rows[i].kind === "same") i++;
+    const len = i - start;
+    if (len > FOLD_THRESHOLD) spans.push({ start, len });
+  }
+  return spans;
+}
 
-function buildDemo(): DemoData {
-  if (cached) return cached;
+function buildView(rows: DiffRow[], folds: FoldSpan[], expanded: Set<number>) {
+  const displayRows: DiffRow[] = [];
+  const origToView: Array<number | null> = new Array(rows.length).fill(null);
+  let fi = 0;
+  let r = 0;
+  while (r < rows.length) {
+    if (fi < folds.length && r === folds[fi].start) {
+      const span = folds[fi];
+      const isExpanded = expanded.has(fi);
+      displayRows.push({
+        kind: "fold",
+        leftLine: null,
+        rightLine: null,
+        left: null,
+        right: null,
+        foldId: fi,
+        hiddenCount: span.len,
+        foldExpanded: isExpanded,
+      });
+      if (isExpanded) {
+        for (let k = span.start; k < span.start + span.len; k++) {
+          origToView[k] = displayRows.length;
+          displayRows.push(rows[k]);
+        }
+      }
+      r += span.len;
+      fi++;
+    } else {
+      origToView[r] = displayRows.length;
+      displayRows.push(rows[r]);
+      r++;
+    }
+  }
+  return { displayRows, origToView };
+}
+
+function remapHunks(hunks: Hunk[], origToView: Array<number | null>): Hunk[] {
+  return hunks.map((hunk) => ({
+    ...hunk,
+    start: origToView[hunk.start] ?? hunk.start,
+    end: origToView[hunk.end] ?? hunk.end,
+  }));
+}
+
+interface DemoBase {
+  rows: DiffRow[];
+  baseHunks: Hunk[];
+  folds: FoldSpan[];
+  leftLineCount: number;
+  rightLineCount: number;
+  leftSize: number;
+  rightSize: number;
+}
+
+let base: DemoBase | null = null;
+let expandedFolds = new Set<number>();
+
+export async function compareDemo(
+  _leftPath: string,
+  _rightPath: string,
+  ignoreWhitespace: boolean,
+): Promise<CompareSummary> {
   const leftLines = LEFT_TEXT.split("\n");
   const rightLines = RIGHT_TEXT.split("\n");
-  const rows = demoDiff(leftLines, rightLines);
-  const { hunks, stats } = computeHunks(rows);
+  const rows = demoDiff(leftLines, rightLines, ignoreWhitespace);
+  const { hunks: baseHunks, stats } = computeHunks(rows);
   const encoder = new TextEncoder();
-  const summary: CompareSummary = {
+  base = {
+    rows,
+    baseHunks,
+    folds: findFolds(rows),
+    leftLineCount: leftLines.length,
+    rightLineCount: rightLines.length,
+    leftSize: encoder.encode(LEFT_TEXT).length,
+    rightSize: encoder.encode(RIGHT_TEXT).length,
+  };
+  expandedFolds = new Set<number>();
+  const { displayRows, origToView } = buildView(base.rows, base.folds, expandedFolds);
+  return {
     diffId: DEMO_DIFF_ID,
     left: {
       path: DEMO_LEFT_PATH,
       name: "compare.config.ts",
-      size: encoder.encode(LEFT_TEXT).length,
+      size: base.leftSize,
       modifiedUnix: 1766520000,
       encoding: "UTF-8",
       newline: "LF",
       isBinary: false,
       hadErrors: false,
-      lineCount: leftLines.length,
+      lineCount: base.leftLineCount,
     },
     right: {
       path: DEMO_RIGHT_PATH,
       name: "compare.config.ts",
-      size: encoder.encode(RIGHT_TEXT).length,
+      size: base.rightSize,
       modifiedUnix: 1766606400,
       encoding: "UTF-8",
       newline: "LF",
       isBinary: false,
       hadErrors: false,
-      lineCount: rightLines.length,
+      lineCount: base.rightLineCount,
     },
     stats,
-    hunks,
-    totalRows: rows.length,
+    hunks: remapHunks(baseHunks, origToView),
+    totalRows: displayRows.length,
     binary: false,
   };
-  cached = { summary, rows };
-  return cached;
-}
-
-export async function compareDemo(_leftPath: string, _rightPath: string): Promise<CompareSummary> {
-  return buildDemo().summary;
 }
 
 export async function getDemoPage(diffId: string, offset: number, limit: number): Promise<DiffPage> {
-  const data = buildDemo();
-  const rows = data.rows.slice(offset, offset + limit);
-  return { diffId, offset, rows, totalRows: data.rows.length };
+  if (!base) throw new Error("示例对比尚未生成");
+  const { displayRows } = buildView(base.rows, base.folds, expandedFolds);
+  return {
+    diffId,
+    offset,
+    rows: displayRows.slice(offset, offset + limit),
+    totalRows: displayRows.length,
+  };
+}
+
+export async function toggleDemoFold(
+  _diffId: string,
+  foldId: number,
+  expanded: boolean,
+): Promise<FoldToggleResult> {
+  if (!base) throw new Error("示例对比尚未生成");
+  if (foldId < 0 || foldId >= base.folds.length) throw new Error("折叠区不存在");
+  if (expanded) expandedFolds.add(foldId);
+  else expandedFolds.delete(foldId);
+  const { displayRows, origToView } = buildView(base.rows, base.folds, expandedFolds);
+  return {
+    foldId,
+    expanded,
+    totalRows: displayRows.length,
+    hunks: remapHunks(base.baseHunks, origToView),
+  };
 }

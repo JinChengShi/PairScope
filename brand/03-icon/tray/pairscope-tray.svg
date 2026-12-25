@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="ps-title">
+  <title id="ps-title">PairScope 对镜 — 托盘 / 单色图标</title>
+  <!-- 使用 currentColor：深色任务栏设白色，浅色任务栏设 #0E1116 -->
+  <g fill="currentColor">
+    <rect x="2.5" y="4" width="7.5" height="16" rx="2.2"/>
+    <rect x="14" y="4" width="7.5" height="16" rx="2.2"/>
+    <rect x="11.25" y="2" width="1.5" height="20" rx=".75"/>
+    <rect x="10.55" y="10.55" width="2.9" height="2.9" rx=".5" transform="rotate(45 12 12)"/>
+  </g>
+</svg>

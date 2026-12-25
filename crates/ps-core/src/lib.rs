@@ -1,0 +1,10 @@
+//! PairScope 核心纯函数库：编码、换行、行切分、行级 diff 与 hunk。
+//! 不进行任何文件系统 IO，便于单元测试与跨平台复用。
+
+pub mod diff;
+pub mod encoding;
+pub mod newline;
+
+pub use diff::{diff_lines, DiffResult, DiffRow, DiffStats, Hunk, RowKind};
+pub use encoding::{decode_with, detect_and_decode, DecodedText, EncodingId};
+pub use newline::{detect_newline, normalize_newlines, split_lines, LineEnding};

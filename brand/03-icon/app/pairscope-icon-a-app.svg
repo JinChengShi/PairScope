@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="ps-title">
+  <title id="ps-title">PairScope 对镜 — 图标 A 双栏镜窗</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22347F"/>
+      <stop offset="1" stop-color="#2C44A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <!-- 左右双栏 -->
+  <rect x="44" y="58" width="72" height="140" rx="14" fill="#F7F9FE"/>
+  <rect x="140" y="58" width="72" height="140" rx="14" fill="#F7F9FE"/>
+  <!-- 左侧文件行 -->
+  <g fill="#2A3F99">
+    <rect x="55" y="82" width="50" height="8" rx="4"/>
+    <rect x="55" y="106" width="38" height="8" rx="4"/>
+    <rect x="55" y="130" width="50" height="8" rx="4"/>
+    <rect x="55" y="154" width="32" height="8" rx="4"/>
+  </g>
+  <!-- 右侧文件行（下移错位：1 条修改 + 1 条新增） -->
+  <g>
+    <rect x="151" y="70" width="50" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="151" y="94" width="50" height="8" rx="4" fill="#E08A12"/>
+    <rect x="151" y="118" width="38" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="151" y="142" width="50" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="151" y="166" width="44" height="8" rx="4" fill="#12A594"/>
+  </g>
+  <!-- 中轴扫描线与菱形游标 -->
+  <rect x="126.5" y="36" width="3" height="184" rx="1.5" fill="#FFFFFF" opacity=".92"/>
+  <rect x="120.5" y="120.5" width="15" height="15" rx="2.5" fill="#F0A63A" transform="rotate(45 128 128)"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="ps-title">
+  <title id="ps-title">PairScope 对镜 — 图标 B 镜菱裂隙</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22347F"/>
+      <stop offset="1" stop-color="#2C44A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <!-- 菱形镜片：左实右虚 -->
+  <polygon points="128,38 128,218 62,128" fill="#F7F9FE"/>
+  <polygon points="128,38 194,128 128,218" fill="none" stroke="#F7F9FE" stroke-width="12" stroke-linejoin="round"/>
+  <!-- 差异短横线 -->
+  <rect x="141" y="124" width="30" height="7" rx="3.5" fill="#12A594"/>
+  <!-- 中心游标 -->
+  <rect x="117" y="117" width="22" height="22" rx="3" fill="#F0A63A" transform="rotate(45 128 128)"/>
+</svg>

@@ -1,0 +1,18 @@
+# dependencies / build
+node_modules/
+dist/
+target/
+src-tauri/gen/
+
+# logs / local env
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.local
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea/

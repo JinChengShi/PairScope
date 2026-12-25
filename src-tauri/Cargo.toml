@@ -1,0 +1,27 @@
+[package]
+name = "pairscope"
+description = "PairScope 对镜 — 文件与目录差异对比桌面工具"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["PairScope contributors"]
+
+[lib]
+name = "pairscope_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-log = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-store = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+
+# src-tauri 作为独立 workspace：Tauri 产物输出到 src-tauri/target，与 TrailBook 的发布流程保持一致
+[workspace]

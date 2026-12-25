@@ -1,0 +1,200 @@
+/* ============================================================
+   PairScope 对镜 — 设计令牌（CSS Custom Properties）
+   与 04-color/tokens.json 保持 1:1 对应 · v1.0
+   使用：引入本文件，默认浅色；在 <html data-theme="dark"> 或系统深色下自动切换
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  /* ---------- 主色 · 深靛蓝 Indigo ---------- */
+  --ps-indigo-950: #0A1233;
+  --ps-indigo-900: #101B45;
+  --ps-indigo-800: #18265C;
+  --ps-indigo-700: #22347F;
+  --ps-indigo-600: #2C44A8;
+  --ps-indigo-500: #3D5BD0;
+  --ps-indigo-200: #B9C6F0;
+  --ps-indigo-100: #E3E9FA;
+  --ps-indigo-50: #F1F4FD;
+
+  /* ---------- 辅助色 · 青绿 Teal（新增 / 成功 / 同步） ---------- */
+  --ps-teal-700: #0B7468;
+  --ps-teal-600: #0E8F7E;
+  --ps-teal-500: #12A594;
+  --ps-teal-400: #2BBFAD;
+  --ps-teal-100: #D5F2EC;
+  --ps-teal-50: #ECFAF7;
+
+  /* ---------- 警示色 · 暖橙 Amber（修改 / 待处理） ---------- */
+  --ps-amber-700: #9A5A08;
+  --ps-amber-600: #C2700A;
+  --ps-amber-500: #E08A12;
+  --ps-amber-400: #F0A63A;
+  --ps-amber-100: #FBE9CC;
+  --ps-amber-50: #FEF5E7;
+
+  /* ---------- 删除色 · 珊瑚红 Coral（删除 / 缺失） ---------- */
+  --ps-coral-700: #A63C3C;
+  --ps-coral-600: #C24A4A;
+  --ps-coral-500: #D95757;
+  --ps-coral-400: #E67C7C;
+  --ps-coral-100: #F9DCDC;
+  --ps-coral-50: #FDF0F0;
+
+  /* ---------- 中性色 · Ink ---------- */
+  --ps-ink-950: #0E1116;
+  --ps-ink-900: #151A22;
+  --ps-ink-800: #1E2530;
+  --ps-ink-700: #2A3342;
+  --ps-ink-600: #3D4859;
+  --ps-ink-500: #5B6678;
+  --ps-ink-400: #7C8799;
+  --ps-ink-300: #A7B0BF;
+  --ps-ink-200: #CDD4DF;
+  --ps-ink-100: #E4E8EF;
+  --ps-ink-50: #F2F4F8;
+  --ps-white: #FFFFFF;
+
+  /* ---------- 品牌语义色 ---------- */
+  --ps-brand-primary: #2C44A8;
+  --ps-brand-auxiliary: #12A594;
+  --ps-brand-warning: #E08A12;
+  --ps-brand-danger: #D95757;
+
+  /* ---------- 语义 Token · 浅色主题 ---------- */
+  --ps-bg-canvas: #F2F4F8;
+  --ps-bg-panel: #FFFFFF;
+  --ps-bg-surface: #FFFFFF;
+  --ps-bg-hover: #F1F4FD;
+  --ps-border-subtle: #E4E8EF;
+  --ps-border-default: #CDD4DF;
+  --ps-text-primary: #151A22;
+  --ps-text-secondary: #5B6678;
+  --ps-text-tertiary: #7C8799;
+  --ps-diff-add-fg: #0B7468;
+  --ps-diff-add-bg: #ECFAF7;
+  --ps-diff-add-bar: #12A594;
+  --ps-diff-del-fg: #A63C3C;
+  --ps-diff-del-bg: #FDF0F0;
+  --ps-diff-del-bar: #D95757;
+  --ps-diff-mod-fg: #9A5A08;
+  --ps-diff-mod-bg: #FEF5E7;
+  --ps-diff-mod-bar: #E08A12;
+  --ps-diff-same-fg: #5B6678;
+  --ps-selection-bg: #E3E9FA;
+  --ps-selection-bar: #2C44A8;
+  --ps-focus-ring: #3D5BD0;
+
+  /* ---------- 字体 ---------- */
+  --ps-font-sans: Inter, "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --ps-font-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, "Microsoft YaHei", monospace;
+  --ps-font-logo-en: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --ps-font-logo-zh: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* ---------- 排版层级（font-weight size/line-height family） ---------- */
+  --ps-text-display: 700 32px/40px var(--ps-font-sans);
+  --ps-text-h1: 650 24px/32px var(--ps-font-sans);
+  --ps-text-h2: 600 18px/26px var(--ps-font-sans);
+  --ps-text-h3: 600 15px/22px var(--ps-font-sans);
+  --ps-text-body: 450 13px/20px var(--ps-font-sans);
+  --ps-text-body-2: 450 14px/22px var(--ps-font-sans);
+  --ps-text-secondary: 450 12px/18px var(--ps-font-sans);
+  --ps-text-caption: 500 11px/16px var(--ps-font-sans);
+  --ps-text-overline: 600 11px/16px var(--ps-font-sans);
+  --ps-text-code: 450 13px/20px var(--ps-font-mono);
+  --ps-text-code-dense: 450 12.5px/20px var(--ps-font-mono);
+  --ps-tracking-display: -0.02em;
+  --ps-tracking-h1: -0.01em;
+  --ps-tracking-caption: 0.01em;
+  --ps-tracking-overline: 0.08em;
+  --ps-tracking-logo-en: -0.02em;
+  --ps-tracking-logo-zh: 0.18em;
+
+  /* ---------- 圆角 / 间距 ---------- */
+  --ps-radius-xs: 4px;
+  --ps-radius-sm: 6px;
+  --ps-radius-md: 8px;
+  --ps-radius-lg: 10px;
+  --ps-radius-icon: 22%;
+  --ps-space-1: 4px;
+  --ps-space-2: 8px;
+  --ps-space-3: 12px;
+  --ps-space-4: 16px;
+  --ps-space-5: 24px;
+
+  /* ---------- 桌面布局 ---------- */
+  --ps-titlebar-h: 36px;
+  --ps-toolbar-h: 44px;
+  --ps-tabbar-h: 34px;
+  --ps-statusbar-h: 26px;
+  --ps-tree-w-min: 240px;
+  --ps-tree-w-max: 280px;
+  --ps-gutter-w: 36px;
+  --ps-summary-w: 280px;
+  --ps-row-h-dense: 22px;
+  --ps-row-h-comfortable: 24px;
+
+  /* ---------- 动效 / 阴影 ---------- */
+  --ps-motion-fast: 120ms;
+  --ps-motion-base: 160ms;
+  --ps-motion-flash: 200ms;
+  --ps-motion-easing: ease-out;
+  --ps-shadow-float: 0 1px 2px rgba(14, 17, 22, .06), 0 8px 24px rgba(14, 17, 22, .08);
+  --ps-shadow-hero: 0 24px 80px rgba(0, 0, 0, .45);
+}
+
+/* ---------- 语义 Token · 深色主题（显式切换） ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ps-bg-canvas: #0E1116;
+  --ps-bg-panel: #151A22;
+  --ps-bg-surface: #1E2530;
+  --ps-bg-hover: #222B3A;
+  --ps-border-subtle: #232B38;
+  --ps-border-default: #2D3646;
+  --ps-text-primary: #E4E8EF;
+  --ps-text-secondary: #A7B0BF;
+  --ps-text-tertiary: #7C8799;
+  --ps-diff-add-fg: #5CD6C4;
+  --ps-diff-add-bg: #12332F;
+  --ps-diff-add-bar: #2BBFAD;
+  --ps-diff-del-fg: #F08C8C;
+  --ps-diff-del-bg: #3A2022;
+  --ps-diff-del-bar: #E67C7C;
+  --ps-diff-mod-fg: #F2B45A;
+  --ps-diff-mod-bg: #3A2B16;
+  --ps-diff-mod-bar: #F0A63A;
+  --ps-diff-same-fg: #A7B0BF;
+  --ps-selection-bg: #1F2B57;
+  --ps-selection-bar: #5C7BFF;
+  --ps-focus-ring: #5C7BFF;
+}
+
+/* ---------- 语义 Token · 深色主题（跟随系统，未被 data-theme="light" 覆盖时生效） ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ps-bg-canvas: #0E1116;
+    --ps-bg-panel: #151A22;
+    --ps-bg-surface: #1E2530;
+    --ps-bg-hover: #222B3A;
+    --ps-border-subtle: #232B38;
+    --ps-border-default: #2D3646;
+    --ps-text-primary: #E4E8EF;
+    --ps-text-secondary: #A7B0BF;
+    --ps-text-tertiary: #7C8799;
+    --ps-diff-add-fg: #5CD6C4;
+    --ps-diff-add-bg: #12332F;
+    --ps-diff-add-bar: #2BBFAD;
+    --ps-diff-del-fg: #F08C8C;
+    --ps-diff-del-bg: #3A2022;
+    --ps-diff-del-bar: #E67C7C;
+    --ps-diff-mod-fg: #F2B45A;
+    --ps-diff-mod-bg: #3A2B16;
+    --ps-diff-mod-bar: #F0A63A;
+    --ps-diff-same-fg: #A7B0BF;
+    --ps-selection-bg: #1F2B57;
+    --ps-selection-bar: #5C7BFF;
+    --ps-focus-ring: #5C7BFF;
+  }
+}

@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PairScope 对镜 · 品牌视觉手册</title>
+<meta name="description" content="PairScope 对镜 — 文件与目录对比软件品牌视觉手册：定位、图标、Logo、配色、字体、界面、主视觉与 AI 提示词。">
+<style>
+/* ============================================================
+   PairScope / 对镜 — 品牌手册样式
+   ============================================================ */
+:root {
+  --ind-950: #0A1233; --ind-900: #101B45; --ind-800: #18265C; --ind-700: #22347F;
+  --ind-600: #2C44A8; --ind-500: #3D5BD0; --ind-200: #B9C6F0; --ind-100: #E3E9FA; --ind-50: #F1F4FD;
+  --teal-700: #0B7468; --teal-600: #0E8F7E; --teal-500: #12A594; --teal-400: #2BBFAD; --teal-100: #D5F2EC; --teal-50: #ECFAF7;
+  --amber-700: #9A5A08; --amber-600: #C2700A; --amber-500: #E08A12; --amber-400: #F0A63A; --amber-100: #FBE9CC; --amber-50: #FEF5E7;
+  --coral-700: #A63C3C; --coral-600: #C24A4A; --coral-500: #D95757; --coral-400: #E67C7C; --coral-100: #F9DCDC; --coral-50: #FDF0F0;
+  --ink-950: #0E1116; --ink-900: #151A22; --ink-800: #1E2530; --ink-700: #2A3342; --ink-600: #3D4859;
+  --ink-500: #5B6678; --ink-400: #7C8799; --ink-300: #A7B0BF; --ink-200: #CDD4DF; --ink-100: #E4E8EF; --ink-50: #F2F4F8;
+
+  --bg: #F2F4F8; --bg-soft: #E9EDF4; --panel: #FFFFFF; --panel-2: #F7F9FC;
+  --ink: #151A22; --ink-2: #3D4859; --muted: #5B6678; --dim: #7C8799;
+  --line: #E4E8EF; --line-2: #CDD4DF;
+  --accent: #2C44A8; --accent-2: #3D5BD0;
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, "Microsoft YaHei", monospace;
+  --topbar-h: 58px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0C1016; --bg-soft: #111721; --panel: #151A22; --panel-2: #1A212C;
+  --ink: #E4E8EF; --ink-2: #C3CBD8; --muted: #A7B0BF; --dim: #7C8799;
+  --line: #232B38; --line-2: #2D3646;
+  --accent: #7B95FF; --accent-2: #5C7BFF;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 16px); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans); font-size: 15px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background .25s ease, color .25s ease;
+}
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; letter-spacing: -0.01em; }
+p { margin: 0; }
+code { font-family: var(--font-mono); }
+button { font-family: inherit; color: inherit; }
+a { color: var(--accent); }
+
+/* ---------- Topbar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50; height: var(--topbar-h);
+  display: flex; align-items: center; gap: 20px; padding: 0 24px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid var(--line);
+}
+.tb-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 16px; letter-spacing: -0.02em; white-space: nowrap; }
+.tb-brand svg { width: 24px; height: 24px; flex: none; }
+.tb-brand small { font-weight: 600; font-size: 11px; color: var(--muted); letter-spacing: .18em; margin-left: 2px; }
+.tb-nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.tb-nav::-webkit-scrollbar { display: none; }
+.tb-nav a { padding: 6px 11px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
+.tb-nav a:hover { background: var(--bg-soft); color: var(--ink); }
+.tb-nav a.active { background: var(--ind-600); color: #fff; }
+.tb-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn {
+  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px;
+  border: 1px solid var(--line-2); background: var(--panel); cursor: pointer; font-size: 15px;
+  transition: border-color .15s, transform .1s;
+}
+.icon-btn:hover { border-color: var(--accent); }
+.icon-btn:active { transform: scale(.95); }
+
+/* ---------- Layout ---------- */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+section.sec { padding: 72px 0 8px; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 26px; flex-wrap: wrap; }
+.sec-kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; color: var(--accent); font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+.sec-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 750; letter-spacing: -0.025em; }
+.sec-head p.lead { color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 640px; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--font-mono); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; background: radial-gradient(1200px 620px at 78% -10%, #1E3A9E 0%, rgba(16,27,69,0) 62%), linear-gradient(180deg, #0A1233 0%, #101B45 58%, #0C1538 100%);
+  color: #E4E8EF; border-bottom: 1px solid #18265C;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 48px 48px; mask-image: radial-gradient(900px 520px at 70% 40%, #000 10%, transparent 78%);
+}
+.hero::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 58%; width: 2px;
+  background: linear-gradient(180deg, transparent, rgba(43,191,173,.55) 30%, rgba(92,123,255,.65) 70%, transparent);
+}
+.hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr .92fr; gap: 36px; align-items: center; padding: 76px 0 68px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .14em; color: #A7B0BF; border: 1px solid rgba(255,255,255,.16); padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.04); }
+.hero-badge i { width: 6px; height: 6px; border-radius: 50%; background: #2BBFAD; box-shadow: 0 0 0 3px rgba(43,191,173,.2); }
+.hero h1 { font-size: clamp(42px, 6vw, 68px); font-weight: 780; letter-spacing: -0.035em; margin: 22px 0 6px; color: #fff; line-height: 1.06; }
+.hero h1 .cn { font-size: .62em; font-weight: 700; letter-spacing: .14em; color: #B9C6F0; margin-left: 10px; vertical-align: .12em; }
+.hero .slogan { font-size: clamp(18px, 2.2vw, 24px); font-weight: 600; color: #E3E9FA; margin-top: 18px; letter-spacing: 0.01em; }
+.hero .desc { color: #A7B0BF; font-size: 14.5px; margin-top: 12px; max-width: 500px; line-height: 1.8; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.hero-chips span { font-size: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: #CDD4DF; }
+.hero-meta { display: flex; gap: 22px; margin-top: 30px; flex-wrap: wrap; }
+.hero-meta div { font-size: 12px; color: #7C8799; }
+.hero-meta b { display: block; font-family: var(--font-mono); font-size: 13px; color: #E3E9FA; font-weight: 600; margin-bottom: 2px; }
+
+/* Hero visual */
+.hero-visual { position: relative; display: grid; place-items: center; min-height: 330px; }
+.hero-icon-wrap { position: relative; }
+.hero-icon-wrap svg.big { width: min(300px, 62vw); height: auto; display: block; filter: drop-shadow(0 30px 60px rgba(0,0,0,.5)); border-radius: 22%; }
+.hero-icon-wrap::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -34px; height: 40px; background: radial-gradient(ellipse at center, rgba(92,123,255,.4), transparent 70%); filter: blur(12px); }
+.orbit { position: absolute; inset: -46px; border-radius: 50%; border: 1px dashed rgba(255,255,255,.1); animation: spin 40s linear infinite; pointer-events: none; }
+.orbit::before { content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: #2BBFAD; }
+.orbit.o2 { inset: -84px; animation-duration: 65s; animation-direction: reverse; border-color: rgba(255,255,255,.07); }
+.orbit.o2::before { background: #F0A63A; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbit { animation: none; } html { scroll-behavior: auto; } }
+
+/* ---------- Cards / generic ---------- */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.pad { padding: 22px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+  border-radius: 7px; border: 1px solid var(--line-2); background: var(--panel);
+  font-size: 12.5px; font-weight: 550; cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--ind-600); border-color: var(--ind-600); color: #fff; }
+.btn.primary:hover { background: var(--ind-500); border-color: var(--ind-500); color: #fff; }
+.seg { display: inline-flex; padding: 3px; border-radius: 9px; background: var(--bg-soft); border: 1px solid var(--line); gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 550; color: var(--muted); cursor: pointer; transition: all .15s; white-space: nowrap; }
+.seg button.on { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgba(14,17,22,.12); }
+:root[data-theme="dark"] .seg button.on { background: var(--ind-600); color: #fff; box-shadow: none; }
+.toolbar-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.spacer { flex: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Positioning / keywords ---------- */
+.pos-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 20px; }
+.pos-quote { font-size: clamp(20px, 2.4vw, 27px); font-weight: 700; line-height: 1.5; letter-spacing: -0.015em; }
+.pos-quote em { font-style: normal; color: var(--accent); }
+.pos-formula { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; font-family: var(--font-mono); font-size: 12.5px; }
+.pos-formula span { padding: 6px 12px; border-radius: 8px; background: var(--bg-soft); border: 1px solid var(--line); }
+.pos-formula b { color: var(--dim); font-weight: 400; }
+.kw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pos-kw { padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); }
+.pos-kw strong { display: block; font-size: 14px; margin-bottom: 2px; }
+.pos-kw span { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.donts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.donts span { font-size: 12px; padding: 4px 10px; border-radius: 6px; background: var(--coral-50); color: var(--coral-700); border: 1px solid var(--coral-100); }
+:root[data-theme="dark"] .donts span { background: #3A2022; color: #F08C8C; border-color: #5A3034; }
+
+/* ---------- Tabs ---------- */
+.tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 11px; flex-wrap: wrap; }
+.tabs button { border: 0; background: transparent; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all .15s; }
+.tabs button .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+.tabs button.on { background: var(--panel); color: var(--ink); box-shadow: 0 1px 4px rgba(14,17,22,.1); }
+:root[data-theme="dark"] .tabs button.on { background: var(--ind-600); color: #fff; }
+.tabs button.on .dot { background: var(--teal-400); }
+.tab-panel { display: none; }
+.tab-panel.on { display: block; animation: fade .22s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Icon section ---------- */
+.icon-layout { display: grid; grid-template-columns: 380px 1fr; gap: 22px; align-items: start; }
+.icon-stage {
+  position: relative; display: grid; place-items: center; min-height: 420px; border-radius: 14px;
+  border: 1px solid var(--line); overflow: hidden; transition: background .25s;
+  background-color: #EDF0F6;
+  background-image: radial-gradient(circle at 1px 1px, rgba(14,17,22,.08) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+.icon-stage[data-bg="dark"] { background-color: #0E1116; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0); }
+.icon-stage svg { display: block; border-radius: 22%; transition: width .18s ease, height .18s ease; filter: drop-shadow(0 12px 26px rgba(14,17,22,.22)); }
+.icon-stage .size-tag { position: absolute; left: 14px; top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-500); background: color-mix(in srgb, var(--panel) 80%, transparent); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); }
+.icon-stage .stage-note { position: absolute; right: 14px; bottom: 12px; font-size: 11px; color: var(--dim); }
+.icon-stage[data-bg="dark"] .size-tag { background: rgba(30,37,48,.8); color: #A7B0BF; border-color: #2D3646; }
+.icon-stage[data-bg="dark"] .stage-note { color: #7C8799; }
+.icon-info h3 { font-size: 22px; font-weight: 720; letter-spacing: -0.02em; }
+.icon-info .concept { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.spec-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 9px; }
+.spec-list li { display: grid; grid-template-columns: 78px 1fr; gap: 12px; font-size: 13px; line-height: 1.6; }
+.spec-list li b { color: var(--dim); font-weight: 550; font-size: 12px; padding-top: 2px; }
+.spec-list li.good b { color: var(--teal-600); }
+.spec-list li.bad b { color: var(--coral-600); }
+:root[data-theme="dark"] .spec-list li.good b { color: #5CD6C4; }
+:root[data-theme="dark"] .spec-list li.bad b { color: #F08C8C; }
+.size-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+.size-box { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--panel-2); }
+.size-box b { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); margin-bottom: 5px; }
+.size-box span { font-size: 11.5px; color: var(--muted); line-height: 1.55; display: block; }
+
+/* ---------- Logo section ---------- */
+.logo-grid { display: grid; gap: 18px; }
+.logo-stage {
+  border-radius: 14px; border: 1px solid var(--line); padding: 46px 30px; display: grid; place-items: center;
+  transition: background .25s; min-height: 170px; position: relative;
+  background:
+    linear-gradient(45deg, rgba(14,17,22,.025) 25%, transparent 25%, transparent 75%, rgba(14,17,22,.025) 75%) 0 0/16px 16px,
+    linear-gradient(45deg, rgba(14,17,22,.025) 25%, transparent 25%, transparent 75%, rgba(14,17,22,.025) 75%) 8px 8px/16px 16px,
+    #fff;
+}
+.logo-stage[data-mode="dark"] { background: #101B45; border-color: #1B2A66; }
+.logo-stage[data-mode="mono"] { background: #fff; }
+.logo-stage .safe-line { position: absolute; inset: 16px; border: 1px dashed rgba(124,135,153,.35); border-radius: 8px; pointer-events: none; }
+.logo-stage .safe-tag { position: absolute; right: 16px; bottom: 8px; font-size: 10px; color: #A7B0BF; letter-spacing: .08em; }
+
+/* logo lockups */
+.logo { display: inline-flex; align-items: center; color: #0E1116; }
+.logo .en { font-weight: 600; letter-spacing: -0.022em; line-height: 1; white-space: nowrap; }
+.logo .cn { font-weight: 700; line-height: 1; white-space: nowrap; }
+.logo svg.mark { flex: none; display: block; }
+.logo-a { gap: 14px; }
+.logo-a svg.mark { width: 68px; height: 68px; color: #2C44A8; }
+.logo-a .logo-text { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+.logo-a .en { font-size: 42px; color: #0E1116; }
+.logo-a .cn { font-size: 19px; letter-spacing: .2em; color: #5B6678; font-weight: 700; }
+.logo-stage[data-mode="dark"] .logo-a svg.mark { color: #F2F4F8; }
+.logo-stage[data-mode="dark"] .logo-a .en { color: #F2F4F8; }
+.logo-stage[data-mode="dark"] .logo-a .cn { color: #A7B0BF; }
+.logo-stage[data-mode="mono"] .logo-a .en, .logo-stage[data-mode="mono"] .logo-a .cn { color: #0E1116; }
+.logo-stage[data-mode="mono"] .logo-c svg.mark, .logo-stage[data-mode="mono"] .logo-stacked svg.mark, .logo-stage[data-mode="mono"] .logo-a svg.mark { filter: brightness(0); }
+
+.logo-b { gap: 12px; }
+.logo-b svg.mark { width: 26px; height: 44px; color: #22347F; }
+.logo-b .en { font-size: 34px; color: #0E1116; }
+.logo-b .divider { width: 1px; height: 30px; background: #CDD4DF; margin: 0 3px; }
+.logo-b .cn { font-size: 21px; font-weight: 600; letter-spacing: .14em; color: #3D4859; }
+.logo-stage[data-mode="dark"] .logo-b svg.mark { color: #F2F4F8; }
+.logo-stage[data-mode="dark"] .logo-b .en { color: #F2F4F8; }
+.logo-stage[data-mode="dark"] .logo-b .cn { color: #A7B0BF; }
+.logo-stage[data-mode="dark"] .logo-b .divider { background: #2A3342; }
+.logo-stage[data-mode="mono"] .logo-b svg.mark, .logo-stage[data-mode="mono"] .logo-b .en, .logo-stage[data-mode="mono"] .logo-b .cn { color: #0E1116; }
+.logo-stage[data-mode="mono"] .logo-b .divider { background: #0E1116; opacity: .35; }
+
+.logo-c { gap: 12px; }
+.logo-c svg.mark { width: 36px; height: 56px; color: #22347F; }
+.logo-c .en { font-size: 34px; color: #0E1116; }
+.logo-c .tag { font-size: 17px; font-weight: 700; letter-spacing: .16em; color: #2C44A8; background: #E3E9FA; border: 1px solid #B9C6F0; padding: 6px 10px 6px 13px; border-radius: 6px; line-height: 1; }
+.logo-stage[data-mode="dark"] .logo-c svg.mark { color: #F2F4F8; }
+.logo-stage[data-mode="dark"] .logo-c .en { color: #F2F4F8; }
+.logo-stage[data-mode="dark"] .logo-c .tag { color: #E3E9FA; background: rgba(44,68,168,.35); border-color: #3D5BD0; }
+.logo-stage[data-mode="mono"] .logo-c .en { color: #0E1116; }
+.logo-stage[data-mode="mono"] .logo-c .tag { color: #0E1116; background: transparent; border-color: #0E1116; }
+
+.logo-stacked { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.logo-stacked svg.mark { width: 46px; height: 72px; color: #22347F; }
+.logo-stacked .en { font-size: 36px; font-weight: 600; letter-spacing: -0.022em; line-height: 1; color: #0E1116; }
+.logo-stacked .cn-row { display: flex; align-items: center; gap: 12px; color: #5B6678; }
+.logo-stacked .cn-row i { width: 26px; height: 1px; background: currentColor; opacity: .5; }
+.logo-stacked .cn-row span { font-size: 17px; font-weight: 700; letter-spacing: .22em; }
+.logo-stage[data-mode="dark"] .logo-stacked svg.mark { color: #F2F4F8; }
+.logo-stage[data-mode="dark"] .logo-stacked .en { color: #F2F4F8; }
+.logo-stage[data-mode="dark"] .logo-stacked .cn-row { color: #A7B0BF; }
+.logo-stage[data-mode="mono"] .logo-stacked .en, .logo-stage[data-mode="mono"] .logo-stacked .cn-row { color: #0E1116; }
+.logo-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.logo-split > div + div { border-left: 1px dashed var(--line); }
+.logo-explain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+.logo-explain div { padding: 13px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
+.logo-explain b { display: block; font-size: 12px; color: var(--dim); font-weight: 550; margin-bottom: 4px; }
+.logo-explain span { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+/* ---------- Palette ---------- */
+.pal-group { margin-bottom: 22px; }
+.pal-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.pal-head h4 { font-size: 15px; font-weight: 700; }
+.pal-head span { font-size: 12px; color: var(--muted); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
+.swatch {
+  border-radius: 11px; border: 1px solid var(--line); overflow: hidden; background: var(--panel);
+  cursor: pointer; text-align: left; padding: 0; transition: transform .12s ease, box-shadow .15s ease; position: relative;
+}
+.swatch:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(14,17,22,.12); }
+.swatch:active { transform: scale(.98); }
+.swatch .chip { height: 62px; display: flex; align-items: flex-end; justify-content: space-between; padding: 8px 10px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+.swatch .chip .main { font-size: 14px; letter-spacing: .02em; }
+.swatch .meta { padding: 8px 10px 10px; }
+.swatch .meta b { display: block; font-size: 12.5px; font-weight: 650; margin-bottom: 2px; }
+.swatch .meta span { display: block; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.swatch .rgb { font-family: var(--font-mono); font-size: 10.5px; color: var(--dim); margin-top: 3px; }
+.swatch.copied::after { content: "已复制"; position: absolute; top: 8px; right: 8px; font-size: 10px; background: rgba(14,17,22,.72); color: #fff; padding: 2px 7px; border-radius: 5px; }
+.sem-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 8px; }
+.sem { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); cursor: pointer; transition: border-color .15s; }
+.sem:hover { border-color: var(--accent); }
+.sem .duo { display: flex; flex: none; }
+.sem .duo i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(124,135,153,.3); }
+.sem .duo i:first-child { margin-right: -6px; }
+.sem .tok { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--ink); }
+.sem .vals { font-family: var(--font-mono); font-size: 10px; color: var(--dim); margin-top: 1px; }
+.rule-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+.rule-notes div { padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+.rule-notes b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 3px; }
+.rule-notes .ok b { color: var(--teal-600); }
+.rule-notes .no b { color: var(--coral-600); }
+:root[data-theme="dark"] .rule-notes .ok b { color: #5CD6C4; }
+:root[data-theme="dark"] .rule-notes .no b { color: #F08C8C; }
+
+/* ---------- Typography ---------- */
+.type-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; align-items: start; }
+.specimen { padding: 26px; }
+.specimen .big-en { font-size: 56px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+.specimen .big-cn { font-size: 40px; font-weight: 700; letter-spacing: .16em; margin-top: 10px; }
+.specimen .big-mono { font-family: var(--font-mono); font-size: 18px; margin-top: 18px; color: var(--ink-2); word-break: break-all; }
+.specimen hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+.type-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.type-table th { text-align: left; font-size: 11px; color: var(--dim); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.type-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.type-table tr:last-child td { border-bottom: 0; }
+.type-table td:first-child { font-weight: 600; white-space: nowrap; }
+.type-table .num { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
+.font-role { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+.font-role div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--panel-2); }
+.font-role b { display: block; font-size: 11.5px; color: var(--dim); font-weight: 600; margin-bottom: 4px; }
+.font-role span { font-size: 13.5px; font-weight: 600; }
+.font-role small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; font-weight: 400; }
+.scale-demo p { margin: 0; line-height: 1.4; }
+.tok-pill { display: inline-block; font-family: var(--font-mono); font-size: 11px; padding: 2px 7px; border-radius: 5px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink-2); }
+
+/* ---------- App mock (UI section) ---------- */
+.mock-frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(14,17,22,.15); }
+.app-mock {
+  --m-canvas: #0E1116; --m-panel: #151A22; --m-surface: #1E2530; --m-line: #1F2734; --m-border: #2D3646;
+  --m-text: #E4E8EF; --m-muted: #A7B0BF; --m-dim: #7C8799; --m-accent: #5C7BFF;
+  --m-add: #5CD6C4; --m-add-bg: #12332F; --m-add-bar: #2BBFAD;
+  --m-del: #F08C8C; --m-del-bg: #3A2022; --m-del-bar: #E67C7C;
+  --m-mod: #F2B45A; --m-mod-bg: #3A2B16; --m-mod-bar: #F0A63A;
+  --m-sel: #1F2B57; --m-sel-bar: #5C7BFF; --m-hover: #1C2431;
+  background: var(--m-canvas); color: var(--m-text); font-size: 12px; line-height: 1.5;
+  font-family: var(--font-sans); user-select: none; transition: background .25s, color .25s;
+}
+.app-mock[data-theme="light"] {
+  --m-canvas: #F2F4F8; --m-panel: #FFFFFF; --m-surface: #FFFFFF; --m-line: #EDF0F5; --m-border: #CDD4DF;
+  --m-text: #151A22; --m-muted: #5B6678; --m-dim: #7C8799; --m-accent: #2C44A8;
+  --m-add: #0B7468; --m-add-bg: #ECFAF7; --m-add-bar: #12A594;
+  --m-del: #A63C3C; --m-del-bg: #FDF0F0; --m-del-bar: #D95757;
+  --m-mod: #9A5A08; --m-mod-bg: #FEF5E7; --m-mod-bar: #E08A12;
+  --m-sel: #E3E9FA; --m-sel-bar: #2C44A8; --m-hover: #F1F4FD;
+}
+.m-titlebar { display: flex; align-items: center; gap: 14px; height: 34px; padding: 0 12px; background: var(--m-panel); border-bottom: 1px solid var(--m-border); font-size: 11.5px; }
+.m-titlebar .brandmini { display: flex; align-items: center; gap: 6px; font-weight: 650; letter-spacing: -0.01em; }
+.m-titlebar .brandmini svg { width: 16px; height: 16px; border-radius: 4px; }
+.m-menu { display: flex; gap: 13px; color: var(--m-muted); font-size: 11.5px; }
+.m-menu span:first-child { color: var(--m-text); font-weight: 550; }
+.m-titlebar .win-dots { margin-left: auto; display: flex; gap: 6px; align-items: center; color: var(--m-dim); font-size: 11px; font-family: var(--font-mono); }
+.m-winctl { display: flex; gap: 0; margin-left: 4px; }
+.m-winctl i { width: 26px; height: 22px; display: grid; place-items: center; color: var(--m-dim); font-style: normal; font-size: 10px; }
+.m-toolbar { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px; background: var(--m-panel); border-bottom: 1px solid var(--m-border); }
+.m-btn { display: inline-flex; align-items: center; gap: 5px; height: 25px; padding: 0 9px; border-radius: 6px; border: 1px solid var(--m-border); background: var(--m-surface); color: var(--m-text); font-size: 11px; font-weight: 550; white-space: nowrap; }
+.m-btn.primary { background: #2C44A8; border-color: #2C44A8; color: #fff; }
+.app-mock[data-theme="dark"] .m-btn.primary { background: #2C44A8; }
+.m-btn.ghost { background: transparent; border-color: transparent; color: var(--m-muted); }
+.m-btn .ic { font-family: var(--font-mono); font-size: 12px; line-height: 1; }
+.m-sep { width: 1px; height: 18px; background: var(--m-border); margin: 0 4px; }
+.m-count { font-family: var(--font-mono); font-size: 11px; color: var(--m-muted); padding: 0 5px; }
+.m-count b { color: var(--m-text); }
+.m-body { display: grid; grid-template-columns: 200px 1fr 208px; min-height: 392px; }
+.m-tree { background: var(--m-panel); border-right: 1px solid var(--m-border); padding: 8px 6px; font-size: 11.5px; overflow: hidden; }
+.m-panel-title { font-size: 10px; font-weight: 650; letter-spacing: .08em; color: var(--m-dim); text-transform: uppercase; padding: 3px 8px 7px; display: flex; justify-content: space-between; align-items: center; }
+.m-panel-title em { font-style: normal; letter-spacing: 0; text-transform: none; font-weight: 500; }
+.tree-row { display: flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 5px; color: var(--m-text); white-space: nowrap; }
+.tree-row.d1 { padding-left: 18px; } .tree-row.d2 { padding-left: 30px; }
+.tree-row.sel { background: var(--m-sel); box-shadow: inset 2px 0 0 var(--m-sel-bar); }
+.tree-row .tw { color: var(--m-dim); font-size: 9px; width: 9px; text-align: center; flex: none; }
+.tree-row .fi { width: 13px; height: 13px; flex: none; border-radius: 3px; display: inline-grid; place-items: center; font-size: 8px; font-family: var(--font-mono); color: var(--m-muted); background: var(--m-surface); border: 1px solid var(--m-border); }
+.tree-row .fi.dir { background: transparent; border: 0; color: var(--m-dim); }
+.tree-row .nm { overflow: hidden; text-overflow: ellipsis; }
+.tree-row .bd { margin-left: auto; font-family: var(--font-mono); font-size: 9.5px; padding: 0 4px; border-radius: 3px; line-height: 15px; }
+.bd.a { color: var(--m-add); background: color-mix(in srgb, var(--m-add-bar) 18%, transparent); }
+.bd.d { color: var(--m-del); background: color-mix(in srgb, var(--m-del-bar) 18%, transparent); }
+.bd.m { color: var(--m-mod); background: color-mix(in srgb, var(--m-mod-bar) 18%, transparent); }
+.m-diff { display: flex; flex-direction: column; min-width: 0; background: var(--m-canvas); }
+.m-tabs { display: flex; align-items: flex-end; height: 31px; background: var(--m-panel); border-bottom: 1px solid var(--m-border); padding: 0 6px; gap: 2px; font-size: 11px; }
+.m-tab { padding: 5px 10px; border-radius: 5px 5px 0 0; color: var(--m-muted); border: 1px solid transparent; border-bottom: 0; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.m-tab.on { background: var(--m-canvas); color: var(--m-text); border-color: var(--m-border); position: relative; top: 1px; box-shadow: inset 0 2px 0 #2C44A8; }
+.m-tab .mdot { width: 6px; height: 6px; border-radius: 50%; background: var(--m-mod-bar); }
+.m-pathbar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; font-family: var(--font-mono); font-size: 10.5px; color: var(--m-muted); border-bottom: 1px solid var(--m-line); white-space: nowrap; overflow: hidden; }
+.m-pathbar b { color: var(--m-text); font-weight: 550; }
+.m-pathbar .pill { margin-left: auto; font-family: var(--font-sans); font-size: 10px; padding: 1px 6px; border-radius: 4px; background: var(--m-surface); border: 1px solid var(--m-border); color: var(--m-muted); }
+.m-colheads { display: grid; grid-template-columns: 1fr 34px 1fr; background: var(--m-panel); border-bottom: 1px solid var(--m-border); font-size: 10.5px; color: var(--m-muted); height: 25px; align-items: center; }
+.m-colheads > div { padding: 0 10px; display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
+.m-colheads .tag { font-family: var(--font-mono); font-size: 9px; padding: 1px 5px; border-radius: 3px; background: var(--m-surface); border: 1px solid var(--m-border); color: var(--m-dim); }
+.m-rows { flex: 1; overflow: hidden; position: relative; font-family: var(--font-mono); font-size: 11.5px; line-height: 1; }
+.drow { display: grid; grid-template-columns: 1fr 34px 1fr; height: 23px; transition: background .2s; }
+.drow .side { display: flex; align-items: center; min-width: 0; white-space: pre; overflow: hidden; border-left: 3px solid transparent; }
+.drow .side.left { padding-right: 6px; }
+.drow .side.right { padding-right: 6px; }
+.drow .ln { width: 34px; flex: none; text-align: right; padding-right: 8px; color: var(--m-dim); font-size: 10.5px; }
+.drow .mk { width: 15px; flex: none; text-align: center; font-weight: 700; font-size: 11.5px; color: var(--m-dim); }
+.drow code { font-family: inherit; color: var(--m-text); }
+.drow .gut { position: relative; display: grid; place-items: center; }
+.drow .gut i { display: block; }
+.drow.same .gut i { width: 1px; height: 100%; background: color-mix(in srgb, var(--m-border) 55%, transparent); }
+.drow.diff .gut i { width: 100%; height: 2px; background: var(--m-dim); opacity: .55; }
+.drow.mod .gut i { background: var(--m-mod-bar); opacity: .8; }
+.drow.add .gut i { background: var(--m-add-bar); opacity: .8; }
+.drow.del .gut i { background: var(--m-del-bar); opacity: .8; }
+.drow.mod .side.left, .drow.mod .side.right { background: var(--m-mod-bg); }
+.drow.mod .side.left { border-left-color: var(--m-mod-bar); }
+.drow.mod .mk { color: var(--m-mod); }
+.drow.add .side.right { background: var(--m-add-bg); border-left-color: var(--m-add-bar); }
+.drow.add .mk { color: var(--m-add); }
+.drow.del .side.left { background: var(--m-del-bg); border-left-color: var(--m-del-bar); }
+.drow.del .mk { color: var(--m-del); }
+.drow .side.empty { background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--m-border) 40%, transparent) 5px 6px); }
+.drow .side .hl-add { background: color-mix(in srgb, var(--m-add-bar) 32%, transparent); border-radius: 2px; }
+.drow .side .hl-mod { background: color-mix(in srgb, var(--m-mod-bar) 32%, transparent); border-radius: 2px; }
+.drow .side .hl-del { background: color-mix(in srgb, var(--m-del-bar) 32%, transparent); border-radius: 2px; }
+.drow .side .cm { color: var(--m-dim); }
+.drow .side .kw { color: #C4B5FD; }
+.app-mock[data-theme="light"] .drow .side .kw { color: #6D4AC4; }
+.drow.current .side { background: var(--m-sel) !important; }
+.drow.current .side.left, .drow.current .side.right { border-left-color: var(--m-sel-bar) !important; }
+.drow.current .gut i { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); background: var(--m-sel-bar); opacity: 1; }
+.m-summary { background: var(--m-panel); border-left: 1px solid var(--m-border); padding: 10px 10px 12px; overflow: hidden; font-size: 11.5px; }
+.sum-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 10px; }
+.sum-cards div { border: 1px solid var(--m-border); border-radius: 7px; padding: 6px 7px; background: var(--m-surface); }
+.sum-cards b { display: block; font-family: var(--font-mono); font-size: 15px; font-weight: 700; line-height: 1.2; }
+.sum-cards span { font-size: 9.5px; color: var(--m-muted); }
+.sum-cards .a b { color: var(--m-add); } .sum-cards .d b { color: var(--m-del); } .sum-cards .m b { color: var(--m-mod); }
+.sum-list { display: grid; gap: 2px; }
+.sum-item { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 6px; color: var(--m-text); white-space: nowrap; }
+.sum-item.on { background: var(--m-sel); }
+.sum-item .cb { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--m-border); flex: none; display: grid; place-items: center; font-size: 8px; color: transparent; background: var(--m-surface); }
+.sum-item .cb.ck { background: #2C44A8; border-color: #2C44A8; color: #fff; }
+.sum-item .fn { overflow: hidden; text-overflow: ellipsis; font-family: var(--font-mono); font-size: 10.5px; }
+.sum-item .acts { margin-left: auto; display: flex; gap: 4px; }
+.sum-item .acts i { font-style: normal; font-family: var(--font-mono); font-size: 9.5px; width: 16px; height: 16px; display: grid; place-items: center; border-radius: 4px; }
+.sum-item .acts i.y { color: var(--m-add); background: color-mix(in srgb, var(--m-add-bar) 18%, transparent); }
+.sum-item .acts i.n { color: var(--m-dim); background: var(--m-surface); border: 1px solid var(--m-border); }
+.sum-sync { margin-top: 10px; display: grid; gap: 6px; }
+.sum-sync .m-btn { justify-content: center; height: 27px; }
+.m-status { display: flex; align-items: center; gap: 12px; height: 24px; padding: 0 10px; background: var(--m-panel); border-top: 1px solid var(--m-border); font-size: 10.5px; color: var(--m-muted); font-family: var(--font-mono); }
+.m-status .r { margin-left: auto; display: flex; gap: 12px; }
+.m-status .st-a { color: var(--m-add); } .m-status .st-d { color: var(--m-del); } .m-status .st-m { color: var(--m-mod); }
+@keyframes flashRow { 0% { filter: brightness(1.35); } 100% { filter: none; } }
+.drow.flash { animation: flashRow .5s ease; }
+
+/* ---------- Hero banner (web section) ---------- */
+.hero-banner {
+  position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid #1B2A66;
+  background: #101B45; color: #fff; display: grid; grid-template-columns: 42% 58%;
+}
+.hero-banner::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 40px 40px; mask-image: linear-gradient(110deg, rgba(0,0,0,.25), #000 55%, transparent 100%); pointer-events: none; }
+.hb-left { position: relative; z-index: 2; padding: clamp(16px, 3.4vw, 46px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(6px, 1.1vw, 14px); }
+.hb-kicker { font-family: var(--font-mono); font-size: clamp(8px, .82vw, 12px); letter-spacing: .18em; color: #2BBFAD; }
+.hb-left h3 { font-size: clamp(20px, 3vw, 44px); font-weight: 780; line-height: 1.14; letter-spacing: -0.03em; color: #fff; }
+.hb-left p { font-size: clamp(9px, 1vw, 14px); color: #A7B0BF; line-height: 1.7; max-width: 92%; }
+.hb-btns { display: flex; gap: 8px; margin-top: clamp(2px, .6vw, 8px); flex-wrap: wrap; }
+.hb-btns span { font-size: clamp(8px, .9vw, 13px); padding: clamp(4px, .55vw, 9px) clamp(8px, 1.1vw, 16px); border-radius: 6px; font-weight: 600; }
+.hb-btns span:first-child { background: #2C44A8; color: #fff; box-shadow: 0 6px 18px rgba(44,68,168,.5); }
+.hb-btns span:last-child { border: 1px solid rgba(255,255,255,.22); color: #E3E9FA; }
+.hb-right { position: relative; display: flex; align-items: center; padding: 5% 5% 5% 0; }
+.hb-win { width: 100%; background: #151A22; border: 1px solid #2D3646; border-radius: 10px; box-shadow: 0 26px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(92,123,255,.08); overflow: hidden; position: relative; z-index: 1; transform: perspective(1400px) rotateY(-7deg) rotateX(1.5deg); transform-origin: left center; }
+.hb-win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 60%, rgba(92,123,255,.07)); pointer-events: none; }
+.hb-scan { position: absolute; top: 4%; bottom: 4%; left: 58%; width: 2px; background: linear-gradient(180deg, transparent, rgba(43,191,173,.7), rgba(92,123,255,.8), transparent); z-index: 2; box-shadow: 0 0 18px rgba(92,123,255,.5); }
+.hb-refl { position: absolute; left: 5%; right: 10%; bottom: -26%; height: 30%; background: linear-gradient(180deg, rgba(21,26,34,.85), transparent 85%); transform: scaleY(-1); filter: blur(6px); opacity: .55; z-index: 0; border-radius: 10px; }
+.hb-win .w-bar { display: flex; align-items: center; gap: 5px; height: clamp(16px, 1.9vw, 28px); padding: 0 8px; background: #1A212C; border-bottom: 1px solid #2D3646; font-size: clamp(7px, .72vw, 10.5px); color: #A7B0BF; }
+.hb-win .w-bar b { color: #E4E8EF; font-weight: 600; margin-left: 4px; }
+.hb-win .w-body { display: grid; grid-template-columns: 1fr 18px 1fr; }
+.hb-win .w-pane { padding: clamp(4px, .7vw, 10px) 0; font-family: var(--font-mono); font-size: clamp(6px, .66vw, 9.5px); line-height: 1; }
+.hb-win .w-line { display: flex; align-items: center; gap: 6px; height: clamp(11px, 1.5vw, 22px); padding: 0 clamp(5px, .8vw, 11px); border-left: 2px solid transparent; white-space: nowrap; overflow: hidden; }
+.hb-win .w-line i { font-style: normal; color: #5B6678; width: 14px; text-align: right; flex: none; font-size: .85em; }
+.hb-win .w-line b { font-weight: 400; height: 5px; border-radius: 3px; background: #3A4658; display: inline-block; }
+.hb-win .w-line.add { background: #12332F; border-left-color: #2BBFAD; }
+.hb-win .w-line.add b { background: #2BBFAD; opacity: .7; }
+.hb-win .w-line.mod { background: #3A2B16; border-left-color: #F0A63A; }
+.hb-win .w-line.mod b { background: #F0A63A; opacity: .7; }
+.hb-win .w-line.del { background: #3A2022; border-left-color: #E67C7C; }
+.hb-win .w-line.del b { background: #E67C7C; opacity: .7; }
+.hb-win .w-gut { position: relative; }
+.hb-win .w-gut::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #232B38; }
+.hb-win .w-gut i { position: absolute; left: 50%; top: 42%; width: 7px; height: 7px; background: #5C7BFF; transform: translate(-50%,-50%) rotate(45deg); border-radius: 1.5px; box-shadow: 0 0 0 3px rgba(92,123,255,.22); }
+@media (max-width: 720px) { .hero-banner { aspect-ratio: auto; grid-template-columns: 1fr; } .hb-left { padding: 26px 22px 10px; } .hb-left h3 { font-size: 26px; } .hb-left p { font-size: 12px; } .hb-kicker { font-size: 10px; } .hb-btns span { font-size: 11px; padding: 6px 12px; } .hb-right { padding: 10px 18px 28px; } .hb-win .w-bar { height: 20px; font-size: 9px; } .hb-win .w-line { height: 15px; font-size: 7.5px; } }
+
+/* ---------- Prompts ---------- */
+.prompt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.prompt-card { display: flex; flex-direction: column; overflow: hidden; }
+.prompt-card.wide { grid-column: 1 / -1; }
+.prompt-head { display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: var(--panel-2); flex-wrap: wrap; }
+.prompt-head b { font-size: 13px; font-weight: 650; }
+.prompt-head .code-id { font-family: var(--font-mono); font-size: 10.5px; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); padding: 2px 6px; border-radius: 4px; }
+.prompt-head .copy { margin-left: auto; }
+.prompt-card pre { margin: 0; padding: 14px; font-family: var(--font-mono); font-size: 11.8px; line-height: 1.68; color: var(--ink-2); white-space: pre-wrap; word-break: break-word; flex: 1; background: var(--panel); max-height: 230px; overflow: auto; }
+.prompt-card.wide pre { max-height: 250px; }
+.copy-state { color: var(--teal-600); }
+
+/* ---------- Landing / checklist / tree ---------- */
+.land-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.land-card { padding: 18px 20px; }
+.land-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 7px; }
+.land-card h4 i { width: 22px; height: 22px; border-radius: 6px; background: var(--ind-100); color: var(--ind-600); display: grid; place-items: center; font-style: normal; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; flex: none; }
+:root[data-theme="dark"] .land-card h4 i { background: rgba(92,123,255,.18); color: #A9BCFF; }
+.land-card ul { margin: 0; padding-left: 17px; display: grid; gap: 5px; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+.land-card ul li::marker { color: var(--accent); }
+.tree { font-family: var(--font-mono); font-size: 11.8px; line-height: 1.75; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; white-space: pre; color: var(--ink-2); }
+.tree .c { color: var(--dim); }
+.tree .d { color: var(--accent); font-weight: 600; }
+.check-table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+.check-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.6; }
+.check-table tr:last-child td { border-bottom: 0; }
+.check-table td:first-child { width: 42%; font-weight: 600; color: var(--ink); }
+.check-table .yes { color: var(--teal-600); font-weight: 700; margin-right: 4px; }
+:root[data-theme="dark"] .check-table .yes { color: #5CD6C4; }
+
+/* ---------- Footer / toast ---------- */
+footer { margin-top: 84px; border-top: 1px solid var(--line); padding: 30px 0 44px; color: var(--muted); font-size: 12.5px; }
+.foot-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+.foot-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); }
+.foot-brand svg { width: 20px; height: 20px; border-radius: 5px; }
+.toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  background: #151A22; color: #F2F4F8; padding: 9px 16px; border-radius: 9px; font-size: 12.5px; font-weight: 550;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3); z-index: 100; transition: opacity .2s, transform .2s; border: 1px solid #2D3646;
+  display: flex; align-items: center; gap: 8px;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast i { width: 7px; height: 7px; border-radius: 50%; background: #2BBFAD; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .hero-inner { grid-template-columns: 1fr; padding: 52px 0 48px; gap: 26px; }
+  .hero-visual { min-height: 240px; order: -1; }
+  .hero-icon-wrap svg.big { width: 180px; }
+  .orbit { inset: -26px; } .orbit.o2 { inset: -48px; }
+  .hero::after { display: none; }
+  .pos-grid, .type-grid, .icon-layout, .land-grid, .prompt-grid { grid-template-columns: 1fr; }
+  .icon-layout { gap: 16px; }
+  .icon-stage { min-height: 330px; }
+  .m-body { grid-template-columns: 1fr; }
+  .m-tree, .m-summary { display: none; }
+  .logo-explain { grid-template-columns: 1fr 1fr; }
+  .rule-notes { grid-template-columns: 1fr; }
+  .prompt-card.wide { grid-column: auto; }
+  .tb-nav { display: none; }
+  .topbar { justify-content: space-between; }
+  .logo-split { grid-template-columns: 1fr; }
+  .logo-split > div + div { border-left: 0; border-top: 1px dashed var(--line); }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  section.sec { padding: 52px 0 4px; }
+  .logo-a svg.mark { width: 46px; height: 46px; } .logo-a .en { font-size: 28px; } .logo-a .cn { font-size: 13px; }
+  .logo-b .en { font-size: 24px; } .logo-b .cn { font-size: 15px; } .logo-b svg.mark { width: 18px; height: 32px; }
+  .logo-c .en { font-size: 24px; } .logo-c .tag { font-size: 12px; } .logo-c svg.mark { width: 26px; height: 42px; }
+  .logo-stage { padding: 34px 14px; }
+  .size-grid { grid-template-columns: 1fr 1fr; }
+  .kw-grid { grid-template-columns: 1fr; }
+  .font-role { grid-template-columns: 1fr; }
+  .specimen .big-en { font-size: 40px; } .specimen .big-cn { font-size: 30px; }
+  .spec-list li { grid-template-columns: 64px 1fr; }
+}
+
+/* ---------- 10 应用场景规范 ---------- */
+.scene-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.scene { display: flex; flex-direction: column; overflow: hidden; }
+.scene-stage { height: 176px; position: relative; display: grid; place-items: center; overflow: hidden; }
+.scene-cap { padding: 11px 14px 13px; border-top: 1px solid var(--line); }
+.scene-cap b { display: block; font-size: 12.5px; font-weight: 650; margin-bottom: 3px; }
+.scene-cap span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+.scene .ic { display: block; border-radius: 22%; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .3)); }
+/* 场景背景 */
+.st-wall { background: radial-gradient(600px 300px at 20% 0%, #2B46A8 0%, transparent 60%), linear-gradient(135deg, #101B45, #1E2F6E 55%, #0E1638); }
+.st-wall2 { background: linear-gradient(135deg, #18265C, #3D5BD0); align-items: end; }
+.st-dock-bg { background: linear-gradient(160deg, #0F1A3D, #1E3A9E 70%, #2C44A8); }
+.st-panel { background: linear-gradient(180deg, #E9EDF4, #F7F9FC); }
+.st-splash { background: radial-gradient(300px 180px at 50% 20%, #2C44A8 0%, transparent 70%), #101B45; }
+.st-navlight { background: #FFFFFF; align-items: center; padding: 0 14px; }
+.st-navdark { background: #101B45; align-items: center; padding: 0 14px; }
+.st-doc { background: #E9EDF4; align-items: end; padding: 0 12px; }
+.st-install { background: linear-gradient(180deg, #E9EDF4, #F7F9FC); }
+.st-social { background: linear-gradient(135deg, #E3E9FA, #F1F4FD 55%, #D5F2EC); }
+/* 桌面快捷方式 */
+.sc-shortcut { display: flex; flex-direction: column; align-items: center; gap: 7px; position: relative; }
+.sc-shortcut .sc-arrow { position: absolute; left: 1px; top: 38px; width: 16px; height: 16px; border-radius: 4px; background: #FFFFFF; color: #0E1116; font-size: 10px; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+.sc-name { font-size: 11px; color: #FFFFFF; font-weight: 500; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+/* Windows 任务栏 */
+.win-taskbar { width: 100%; height: 40px; background: rgba(14, 17, 22, .78); display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #E4E8EF; font-size: 12px; }
+.win-taskbar .wstart { font-size: 14px; opacity: .85; margin-right: 4px; }
+.wtask { width: 32px; height: 32px; border-radius: 6px; display: grid; place-items: center; position: relative; }
+.wtask.active { background: rgba(255, 255, 255, .12); }
+.wtask.active i { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 14px; height: 2px; border-radius: 2px; background: #2BBFAD; }
+.wtask .wfolder { opacity: .5; font-size: 13px; }
+.wclock { margin-left: auto; font-family: var(--font-mono); font-size: 10px; opacity: .8; }
+/* macOS Dock */
+.mac-dock { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 16px; background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .18); }
+.mac-dock .ic { filter: none; }
+.dock-ic { width: 44px; height: 44px; border-radius: 11px; background: rgba(255, 255, 255, .14); }
+/* 关于页 */
+.about-mock { width: 84%; background: #FFFFFF; border: 1px solid #CDD4DF; border-radius: 10px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 10px 24px rgba(14, 17, 22, .1); }
+.about-mock svg { border-radius: 22%; flex: none; }
+.about-t b { display: block; font-size: 15px; font-weight: 700; color: #0E1116; letter-spacing: -0.02em; }
+.about-t b span { font-size: 11px; letter-spacing: .18em; color: #5B6678; margin-left: 6px; font-weight: 700; }
+.about-t em { font-style: normal; font-size: 10.5px; color: #5B6678; display: block; margin-top: 2px; }
+/* 启动画面 */
+.splash-in { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #FFFFFF; }
+.splash-in svg { border-radius: 22%; filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .45)); }
+.splash-in b { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-top: 3px; }
+.splash-in span { font-size: 10px; letter-spacing: .34em; color: #A7B0BF; padding-left: .34em; }
+.splash-bar { width: 96px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .14); margin-top: 7px; overflow: hidden; }
+.splash-bar i { display: block; width: 62%; height: 100%; background: linear-gradient(90deg, #2BBFAD, #5C7BFF); border-radius: 2px; }
+/* 浏览器标签 */
+.browser-tab { display: flex; align-items: center; gap: 7px; background: #FFFFFF; border: 1px solid #CDD4DF; border-radius: 9px 9px 0 0; padding: 9px 12px; font-size: 11.5px; color: #151A22; max-width: 88%; box-shadow: 0 2px 8px rgba(14, 17, 22, .06); }
+.browser-tab svg { border-radius: 22%; flex: none; }
+.browser-tab i { margin-left: auto; font-style: normal; color: #7C8799; font-size: 10px; }
+/* Logo 场景缩小版 */
+.scene .logo-a { gap: 8px; }
+.scene .logo-a svg.mark { width: 42px; height: 42px; }
+.scene .logo-a .logo-text { gap: 4px; }
+.scene .logo-a .en { font-size: 25px; }
+.scene .logo-a .cn { font-size: 11.5px; letter-spacing: .2em; }
+.scene .logo-b { gap: 7px; }
+.scene .logo-b svg.mark { width: 15px; height: 26px; }
+.scene .logo-b .en { font-size: 20px; }
+.scene .logo-b .divider { height: 18px; margin: 0 1px; }
+.scene .logo-b .cn { font-size: 12.5px; letter-spacing: .12em; }
+.scene .logo-c { gap: 8px; }
+.scene .logo-c svg.mark { width: 23px; height: 36px; }
+.scene .logo-c .en { font-size: 20px; }
+.scene .logo-c .tag { font-size: 11px; padding: 4px 7px 4px 9px; letter-spacing: .14em; }
+.scene .logo-stacked { gap: 6px; }
+.scene .logo-stacked svg.mark { width: 30px; height: 47px; }
+.scene .logo-stacked .en { font-size: 24px; }
+.scene .logo-stacked .cn-row { gap: 8px; }
+.scene .logo-stacked .cn-row i { width: 18px; }
+.scene .logo-stacked .cn-row span { font-size: 11px; }
+/* 场景中的深色适配 */
+.on-dark .logo-a svg.mark, .on-dark .logo-b svg.mark, .on-dark .logo-c svg.mark, .on-dark .logo-stacked svg.mark { color: #F2F4F8; }
+.on-dark .logo-a .en, .on-dark .logo-b .en, .on-dark .logo-c .en, .on-dark .logo-stacked .en { color: #F2F4F8; }
+.on-dark .logo-a .cn, .on-dark .logo-b .cn, .on-dark .logo-stacked .cn-row { color: #A7B0BF; }
+.on-dark .logo-b .divider { background: #2A3342; }
+/* 导航条 mock */
+.nav-mock, .nav-mock-dark { width: 100%; display: flex; align-items: center; gap: 10px; }
+.nav-links { display: flex; gap: 9px; margin-left: auto; font-size: 10px; color: #5B6678; white-space: nowrap; }
+.nav-links b { color: #151A22; font-weight: 600; }
+.nav-dark .nav-links { color: #A7B0BF; }
+.nav-dark .nav-links b { color: #E4E8EF; }
+.nav-btn { font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 5px; background: #2C44A8; color: #FFFFFF; white-space: nowrap; }
+/* 文档页眉 mock */
+.doc-paper { width: 100%; background: #FFFFFF; border: 1px solid #CDD4DF; border-bottom: 0; border-radius: 8px 8px 0 0; padding: 12px 14px 10px; box-shadow: 0 -4px 18px rgba(14, 17, 22, .06); }
+.doc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 9px; border-bottom: 1px solid #E4E8EF; }
+.doc-top em { font-style: normal; font-size: 9.5px; color: #7C8799; letter-spacing: .06em; white-space: nowrap; }
+.doc-lines { display: grid; gap: 5px; margin-top: 9px; }
+.doc-lines i { display: block; height: 4px; border-radius: 2px; background: #E4E8EF; }
+/* 安装向导 mock */
+.install-win { width: 86%; background: #FFFFFF; border: 1px solid #CDD4DF; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 26px rgba(14, 17, 22, .12); }
+.install-top { display: flex; align-items: center; gap: 9px; padding: 11px 13px; border-bottom: 1px solid #E4E8EF; }
+.install-top svg { border-radius: 22%; flex: none; }
+.install-top b { display: block; font-size: 12px; color: #151A22; font-weight: 650; }
+.install-top em { display: block; font-style: normal; font-size: 9.5px; color: #7C8799; }
+.install-body { padding: 10px 13px 12px; display: grid; gap: 8px; }
+.install-body span { display: block; height: 4px; border-radius: 2px; background: #E4E8EF; width: 72%; }
+.install-prog { height: 5px; border-radius: 3px; background: #E3E9FA; overflow: hidden; }
+.install-prog i { display: block; width: 68%; height: 100%; background: #2C44A8; border-radius: 3px; }
+/* 社交账号 */
+.social-card { display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #CDD4DF; border-radius: 12px; padding: 12px 16px 12px 12px; box-shadow: 0 10px 24px rgba(14, 17, 22, .1); }
+.social-card svg { border-radius: 22%; flex: none; }
+.social-card b { display: block; font-size: 14px; color: #0E1116; font-weight: 700; letter-spacing: -0.01em; }
+.social-card b span { font-size: 11px; color: #5B6678; letter-spacing: .14em; margin-left: 4px; font-weight: 700; }
+.social-card em { display: block; font-style: normal; font-size: 10.5px; color: #7C8799; font-family: var(--font-mono); margin-top: 1px; }
+/* Don'ts */
+.dont-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.dont-item { position: relative; padding: 12px 14px 12px 38px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.dont-item::before { content: "✕"; position: absolute; left: 12px; top: 13px; width: 17px; height: 17px; border-radius: 50%; background: var(--coral-100); color: var(--coral-700); font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+:root[data-theme="dark"] .dont-item::before { background: #3A2022; color: #F08C8C; }
+.dont-item b { color: var(--ink); font-weight: 650; }
+/* 资产清单 */
+.asset-snippets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.asset-snippets .prompt-card pre { max-height: 190px; }
+.asset-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.path-pill { font-family: var(--font-mono); font-size: 11px; padding: 2px 7px; border-radius: 5px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink-2); word-break: break-all; }
+.version-table td:first-child { white-space: nowrap; font-family: var(--font-mono); color: var(--accent); }
+@media (max-width: 980px) {
+  .scene-grid { grid-template-columns: 1fr 1fr; }
+  .dont-grid { grid-template-columns: 1fr 1fr; }
+  .asset-snippets { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .scene-grid, .dont-grid { grid-template-columns: 1fr; }
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- ============ SVG 符号库 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22347F"/><stop offset="1" stop-color="#2C44A8"/></linearGradient>
+    <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22347F"/><stop offset="1" stop-color="#2C44A8"/></linearGradient>
+  </defs>
+
+  <!-- 图标 A · 双栏镜窗 -->
+  <symbol id="icon-a" viewBox="0 0 256 256">
+    <rect width="256" height="256" rx="56" fill="url(#ga)"/>
+    <rect x="44" y="58" width="72" height="140" rx="14" fill="#F7F9FE"/>
+    <rect x="140" y="58" width="72" height="140" rx="14" fill="#F7F9FE"/>
+    <rect x="55" y="82" width="50" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="55" y="106" width="38" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="55" y="130" width="50" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="55" y="154" width="32" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="151" y="70" width="50" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="151" y="94" width="50" height="8" rx="4" fill="#E08A12"/>
+    <rect x="151" y="118" width="38" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="151" y="142" width="50" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="151" y="166" width="44" height="8" rx="4" fill="#12A594"/>
+    <rect x="126.5" y="36" width="3" height="184" rx="1.5" fill="#FFFFFF" opacity=".92"/>
+    <rect x="120.5" y="120.5" width="15" height="15" rx="2.5" fill="#F0A63A" transform="rotate(45 128 128)"/>
+  </symbol>
+
+  <!-- 图标 B · 镜菱裂隙 -->
+  <symbol id="icon-b" viewBox="0 0 256 256">
+    <rect width="256" height="256" rx="56" fill="url(#gb)"/>
+    <polygon points="128,38 128,218 62,128" fill="#F7F9FE"/>
+    <polygon points="128,38 194,128 128,218" fill="none" stroke="#F7F9FE" stroke-width="12" stroke-linejoin="round"/>
+    <rect x="141" y="124" width="30" height="7" rx="3.5" fill="#12A594"/>
+    <rect x="117" y="117" width="22" height="22" rx="3" fill="#F0A63A" transform="rotate(45 128 128)"/>
+  </symbol>
+
+  <!-- 图标 C · 双树对镜 -->
+  <symbol id="icon-c" viewBox="0 0 256 256">
+    <rect width="256" height="256" rx="56" fill="url(#ga)"/>
+    <g fill="none" stroke="#F7F9FE" stroke-width="5" stroke-linecap="round">
+      <path d="M65 80 V100 H39 V126"/><path d="M65 100 H91 V112"/><path d="M91 100 V114"/>
+      <path d="M191 80 V100 H165 V114"/><path d="M191 100 H217 V126"/><path d="M191 100 V112"/>
+    </g>
+    <rect x="54" y="56" width="22" height="22" rx="5" fill="#F7F9FE"/>
+    <rect x="180" y="56" width="22" height="22" rx="5" fill="#F7F9FE"/>
+    <rect x="28" y="124" width="22" height="22" rx="5" fill="#F7F9FE"/>
+    <rect x="78" y="114" width="22" height="22" rx="5" fill="none" stroke="#E67C7C" stroke-width="6"/>
+    <rect x="154" y="114" width="22" height="22" rx="5" fill="#2BBFAD"/>
+    <rect x="204" y="124" width="22" height="22" rx="5" fill="none" stroke="#F0A63A" stroke-width="6"/>
+    <rect x="126.5" y="38" width="3" height="180" rx="1.5" fill="#FFFFFF" opacity=".92"/>
+    <rect x="120.5" y="120.5" width="15" height="15" rx="2.5" fill="#F0A63A" transform="rotate(45 128 128)"/>
+  </symbol>
+
+  <!-- Logo 图形 A（无底容器） -->
+  <symbol id="mark-a" viewBox="0 0 128 128">
+    <rect x="8" y="16" width="42" height="96" rx="9" fill="none" stroke="currentColor" stroke-width="7"/>
+    <rect x="78" y="16" width="42" height="96" rx="9" fill="none" stroke="currentColor" stroke-width="7"/>
+    <rect x="18" y="40" width="22" height="6" rx="3" fill="currentColor"/>
+    <rect x="18" y="58" width="16" height="6" rx="3" fill="currentColor"/>
+    <rect x="18" y="76" width="22" height="6" rx="3" fill="currentColor"/>
+    <rect x="88" y="40" width="22" height="6" rx="3" fill="currentColor"/>
+    <rect x="88" y="58" width="22" height="6" rx="3" fill="#E08A12" class="tint"/>
+    <rect x="88" y="76" width="16" height="6" rx="3" fill="currentColor"/>
+    <rect x="62" y="6" width="4" height="116" rx="2" fill="currentColor"/>
+    <rect x="58" y="58" width="12" height="12" rx="2" fill="#F0A63A" transform="rotate(45 64 64)" class="tint"/>
+  </symbol>
+
+  <!-- Logo 图形 B · 镜菱 -->
+  <symbol id="mark-b" viewBox="0 0 64 104">
+    <polygon points="32,5 32,99 6,52" fill="currentColor"/>
+    <polygon points="32,5 58,52 32,99" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/>
+    <rect x="38" y="49.5" width="11" height="4" rx="2" fill="currentColor" opacity=".55"/>
+  </symbol>
+
+  <!-- Logo 图形 C · 双树简化 -->
+  <symbol id="mark-c" viewBox="0 0 64 100">
+    <rect x="31" y="4" width="2.4" height="92" rx="1.2" fill="currentColor" opacity=".9"/>
+    <rect x="8" y="11" width="14" height="14" rx="4" fill="currentColor"/>
+    <rect x="8" y="43" width="14" height="14" rx="4" fill="currentColor"/>
+    <rect x="9.8" y="76.8" width="10.4" height="10.4" rx="2.6" fill="none" stroke="#D95757" stroke-width="3.4" class="tint-stroke"/>
+    <rect x="42" y="11" width="14" height="14" rx="4" fill="currentColor"/>
+    <rect x="42" y="43" width="14" height="14" rx="4" fill="#12A594" class="tint"/>
+    <rect x="43.8" y="76.8" width="10.4" height="10.4" rx="2.6" fill="none" stroke="#E08A12" stroke-width="3.4" class="tint-stroke"/>
+  </symbol>
+</svg>
+
+<!-- ============ 顶栏 ============ -->
+<header class="topbar">
+  <a class="tb-brand" href="#top" aria-label="PairScope 对镜 品牌手册">
+    <svg viewBox="0 0 256 256"><use href="#icon-a"/></svg>
+    PairScope <small>对镜</small>
+  </a>
+  <nav class="tb-nav" aria-label="章节导航">
+    <a href="#positioning">定位</a>
+    <a href="#icons">图标</a>
+    <a href="#logos">Logo</a>
+    <a href="#palette">配色</a>
+    <a href="#type">字体</a>
+    <a href="#ui">界面</a>
+    <a href="#hero">主视觉</a>
+    <a href="#prompts">提示词</a>
+    <a href="#landing">落地</a>
+    <a href="#applications">应用</a>
+    <a href="#assets">资产</a>
+  </nav>
+  <div class="tb-actions">
+    <button class="icon-btn" id="themeToggle" title="深色模式">☾</button>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<div class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="hero-badge"><i></i>BRAND VISUAL GUIDELINES · v1.3</span>
+      <h1>PairScope<span class="cn">对镜</span></h1>
+      <p class="slogan">两面镜子，照见每一处差异。</p>
+      <p class="desc">面向开发者与技术文档核对者的双栏差异检视工具。专业、冷静、可信、高效——现代开发者工具感，简洁、克制、信息清晰。</p>
+      <div class="hero-chips">
+        <span>双栏镜像</span><span>差异扫描线</span><span>新增 / 删除 / 修改</span><span>深靛蓝 × 青绿 × 暖橙 × 珊瑚红</span><span>等宽代码排版</span>
+      </div>
+      <div class="hero-meta">
+        <div><b>PairScope</b>英文品牌名（一个词）</div>
+        <div><b>对镜</b>中文品牌名</div>
+        <div><b>2026 · v1.3</b>品牌手册</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit"></div>
+      <div class="orbit o2"></div>
+      <div class="hero-icon-wrap">
+        <svg class="big" viewBox="0 0 256 256" role="img" aria-label="PairScope 图标：双栏镜窗"><use href="#icon-a"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- ============ 01 定位 ============ -->
+<section class="sec" id="positioning">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">01 · Positioning</div>
+        <h2>品牌定位与视觉关键词</h2>
+      </div>
+    </div>
+    <div class="pos-grid">
+      <div class="card pad">
+        <p class="pos-quote">PairScope 对镜，是面向开发者与技术文档核对者的<em>双栏差异检视工具</em>：把两份文件、两棵目录并排放在镜前，让每一处新增、删除与修改被精准照见。</p>
+        <div class="pos-formula">
+          <span>Pair 成对</span><b>+</b><span>Scope 检视</span><b>=</b><span>对镜 · 照见差异，也照见变化</span>
+        </div>
+        <div class="donts">
+          <span>不卡通：无吉祥物、无表情</span>
+          <span>不科幻：无霓虹、无光晕、无 HUD</span>
+          <span>不彩虹：状态色仅 3 种</span>
+          <span>无廉价渐变、无大面积紫色</span>
+        </div>
+      </div>
+      <div class="card pad">
+        <div class="kw-grid">
+          <div class="pos-kw"><strong>双栏镜像</strong><span>左右等宽面板、中轴对称、中线贯穿</span></div>
+          <div class="pos-kw"><strong>扫描准线</strong><span>一条垂直扫描线，定位每一处差异</span></div>
+          <div class="pos-kw"><strong>差异分层</strong><span>新增青绿 · 删除珊瑚 · 修改暖橙 · 相同中性灰</span></div>
+          <div class="pos-kw"><strong>冷静精密</strong><span>深靛蓝主色、低饱和状态色、细网格</span></div>
+          <div class="pos-kw"><strong>克制几何</strong><span>圆角几何、1px 描边、扁平矢量轻层次</span></div>
+          <div class="pos-kw"><strong>高密度清晰</strong><span>等宽字体、行号对齐、信息密集但不拥挤</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 图标 ============ -->
+<section class="sec" id="icons">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">02 · App Icon</div>
+        <h2>图标方案 A / B / C</h2>
+        <p class="lead">统一规格：1:1 圆角方形（圆角 22%），主体居中，安全边距 ≥ 14%，扁平矢量、底形不透明。切换尺寸与底色查看真实像素下的识别效果。</p>
+      </div>
+    </div>
+
+    <div data-tabgroup="icons">
+      <div class="tabs" style="margin-bottom:18px" role="tablist">
+        <button class="on" data-tab="a"><span class="dot"></span>方案 A · 双栏镜窗</button>
+        <button data-tab="b"><span class="dot"></span>方案 B · 镜菱裂隙</button>
+        <button data-tab="c"><span class="dot"></span>方案 C · 双树对镜</button>
+      </div>
+
+      <!-- Icon A -->
+      <div class="tab-panel on" data-panel="a">
+        <div class="icon-layout" data-icon-panel data-sizes-default="128">
+          <div>
+            <div class="icon-stage" data-bg="light">
+              <span class="size-tag">128 × 128</span>
+              <svg class="icon-preview" viewBox="0 0 256 256"><use href="#icon-a"/></svg>
+              <span class="stage-note">圆角 22% · 安全边距 14% · 推荐主图标</span>
+            </div>
+            <div class="toolbar-row" style="margin-top:12px">
+              <div class="seg" aria-label="预览尺寸">
+                <button data-size="32">32</button><button data-size="64">64</button><button data-size="128">128</button><button data-size="256">256</button>
+              </div>
+              <div class="seg" aria-label="预览底色">
+                <button data-bg-btn="light" class="on">浅底</button><button data-bg-btn="dark">深底</button>
+              </div>
+              <span class="spacer"></span>
+              <button class="btn" data-copy-from="p-icon-a">复制提示词</button>
+            </div>
+          </div>
+          <div class="icon-info">
+            <h3>方案 A · 双栏镜窗 <span class="tok-pill">主图标推荐</span></h3>
+            <p class="concept">两台并排的“镜子窗口”照见同一份文件的左右版本，中轴扫描线就是对照线。</p>
+            <ul class="spec-list">
+              <li><b>图形构成</b><span>深靛蓝圆角底 → 左右等宽圆角白色面板 → 各 4 条横向文件行（右栏行位下移制造错位）→ 右栏 1 条暖橙行、1 条青绿行 → 中轴白色竖线贯穿，中心嵌暖橙菱形游标。</span></li>
+              <li><b>适用场景</b><span>主应用图标、安装包、关于页、桌面快捷方式、官网 favicon。</span></li>
+              <li class="good"><b>优点</b><span>语义零门槛，第一眼即“双栏文件对比”；左右对称稳定；行列与窗口同时可读。</span></li>
+              <li class="bad"><b>缺点</b><span>形态偏“通用分栏”，需靠“错位行 + 菱形游标”建立识别记忆点。</span></li>
+            </ul>
+            <div class="size-grid">
+              <div class="size-box"><b>256 / 128</b><span>完整形态：双栏 + 文件行 + 橙/绿行 + 菱形游标。</span></div>
+              <div class="size-box"><b>64</b><span>删除行内细节，保留双栏、底部青绿短条、中线 + 菱形。</span></div>
+              <div class="size-box"><b>32</b><span>中线 2px、菱形简化为 4px 圆点，橙绿信息可舍弃。</span></div>
+              <div class="size-box"><b>16</b><span>单独像素对齐绘制：双白栏 + 中线，禁用 256 直接缩放。</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Icon B -->
+      <div class="tab-panel" data-panel="b">
+        <div class="icon-layout" data-icon-panel data-sizes-default="128">
+          <div>
+            <div class="icon-stage" data-bg="light">
+              <span class="size-tag">128 × 128</span>
+              <svg class="icon-preview" viewBox="0 0 256 256"><use href="#icon-b"/></svg>
+              <span class="stage-note">圆角 22% · 安全边距 14% · 品牌符号</span>
+            </div>
+            <div class="toolbar-row" style="margin-top:12px">
+              <div class="seg" aria-label="预览尺寸">
+                <button data-size="32">32</button><button data-size="64">64</button><button data-size="128">128</button><button data-size="256">256</button>
+              </div>
+              <div class="seg" aria-label="预览底色">
+                <button data-bg-btn="light" class="on">浅底</button><button data-bg-btn="dark">深底</button>
+              </div>
+              <span class="spacer"></span>
+              <button class="btn" data-copy-from="p-icon-b">复制提示词</button>
+            </div>
+          </div>
+          <div class="icon-info">
+            <h3>方案 B · 镜菱裂隙 <span class="tok-pill">品牌符号</span></h3>
+            <p class="concept">把“对镜”抽象成一面从中间裂开的菱形镜片，裂隙即扫描线；左实右虚，隐喻“原始文件 vs 对照文件”。</p>
+            <ul class="spec-list">
+              <li><b>图形构成</b><span>深靛蓝圆角底 → 竖长菱形 → 左半实心白、右半白色描边 → 中心暖橙菱形落在中轴裂隙上 → 右半内一条青绿短横线暗示差异行。</span></li>
+              <li><b>适用场景</b><span>品牌符号、启动画面、官网水印、周边、只放图形不放字的场合。</span></li>
+              <li class="good"><b>优点</b><span>辨识度最高、几何极简、最品牌化，与文件名/字母无关，缩放稳定。</span></li>
+              <li class="bad"><b>缺点</b><span>单独看像“镜片”，不直接说明是文件对比，需配合字标或色点补语义。</span></li>
+            </ul>
+            <div class="size-grid">
+              <div class="size-box"><b>256 / 128</b><span>完整形态：实心/描边对比 + 橙菱形 + 青绿短线。</span></div>
+              <div class="size-box"><b>64</b><span>去掉青绿短线，保留实心/描边对比与橙菱形。</span></div>
+              <div class="size-box"><b>32</b><span>橙菱形并入中线成为加粗节点；实心/描边对比必须保留。</span></div>
+              <div class="size-box"><b>16</b><span>仅保留“半实半虚菱形”；不建议单独作 16px 主图标。</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Icon C -->
+      <div class="tab-panel" data-panel="c">
+        <div class="icon-layout" data-icon-panel data-sizes-default="128">
+          <div>
+            <div class="icon-stage" data-bg="light">
+              <span class="size-tag">128 × 128</span>
+              <svg class="icon-preview" viewBox="0 0 256 256"><use href="#icon-c"/></svg>
+              <span class="stage-note">圆角 22% · 安全边距 14% · 目录对比入口</span>
+            </div>
+            <div class="toolbar-row" style="margin-top:12px">
+              <div class="seg" aria-label="预览尺寸">
+                <button data-size="32">32</button><button data-size="64">64</button><button data-size="128">128</button><button data-size="256">256</button>
+              </div>
+              <div class="seg" aria-label="预览底色">
+                <button data-bg-btn="light" class="on">浅底</button><button data-bg-btn="dark">深底</button>
+              </div>
+              <span class="spacer"></span>
+              <button class="btn" data-copy-from="p-icon-c">复制提示词</button>
+            </div>
+          </div>
+          <div class="icon-info">
+            <h3>方案 C · 双树对镜 <span class="tok-pill">功能图标</span></h3>
+            <p class="concept">两棵镜像目录树面对面：左边少一个节点（珊瑚空心），右边多一个节点（青绿实心）、改一个节点（暖橙描边）。</p>
+            <ul class="spec-list">
+              <li><b>图形构成</b><span>深靛蓝圆角底 → 左右两棵各 3 节点的目录树（根 + 2 子节点 + 连接线）→ 左树 1 个空心珊瑚节点（删除），右树 1 个实心青绿节点（新增）与 1 个暖橙描边节点（修改）→ 中间白色扫描线 + 暖橙菱形。</span></li>
+              <li><b>适用场景</b><span>产品内“目录对比”模式入口、安装向导、更新日志头图，与 A 组成图标家族。</span></li>
+              <li class="good"><b>优点</b><span>唯一直接表达“目录树对比 + 三种差异状态”的方案，信息量最丰富。</span></li>
+              <li class="bad"><b>缺点</b><span>节点多，小尺寸最易糊；不适合作为 16 / 32px 的唯一主图标。</span></li>
+            </ul>
+            <div class="size-grid">
+              <div class="size-box"><b>256 / 128</b><span>完整双树：根 + 子节点 + 连接线 + 三色节点 + 中线。</span></div>
+              <div class="size-box"><b>64</b><span>删除连接线，仅留两列各 3 节点；空心红与实心绿必须 ≥ 6px。</span></div>
+              <div class="size-box"><b>32</b><span>退化为“两列各 2 点 + 中线”，或直接换用方案 A。</span></div>
+              <div class="size-box"><b>16</b><span>不使用本方案，改用方案 A 的 16px 像素版。</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 Logo ============ -->
+<section class="sec" id="logos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">03 · Logo System</div>
+        <h2>横版 Logo 方案 A / B / C</h2>
+        <p class="lead">英文始终为一个词 <b>PairScope</b>（P、S 大写，无空格），中文始终为 <b>对镜</b>。图形高度记为 H：图文间距 0.36H，四周安全空白 ≥ 0.5H。点击切换浅底 / 深底 / 单色版本。</p>
+      </div>
+    </div>
+
+    <div class="logo-grid">
+      <!-- Logo A -->
+      <div class="card logo-card">
+        <div class="pad" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)">
+          <b style="font-size:15px">Logo A · 镜窗横版</b><span class="tok-pill">主 Logo · 左图右文上下叠排</span>
+          <span class="spacer"></span>
+          <div class="seg" aria-label="切换配色版本">
+            <button data-logo-mode="light" class="on">浅底</button><button data-logo-mode="dark">深底</button><button data-logo-mode="mono">单色</button>
+          </div>
+        </div>
+        <div style="padding:16px">
+          <div class="logo-stage" data-mode="light">
+            <span class="safe-line"></span>
+            <div class="logo logo-a" aria-label="PairScope 对镜 横版 Logo">
+              <svg class="mark" viewBox="0 0 128 128"><use href="#mark-a"/></svg>
+              <div class="logo-text"><span class="en">PairScope</span><span class="cn">对镜</span></div>
+            </div>
+            <span class="safe-tag">虚线为安全空白 0.5H</span>
+          </div>
+          <div class="logo-explain">
+            <div><b>图形标志</b><span>方案 A 无底容器版：左右描边面板 + 中轴扫描线 + 暖橙菱形；各留 1 条短行暗示文件行。浅底靛蓝描边，深底白色描边。</span></div>
+            <div><b>中英组合</b><span>图形在左；右侧第一行 PairScope（Inter Display SemiBold，−0.02em），第二行“对镜”左对齐于 P，字距 0.18em。</span></div>
+            <div><b>排版结构</b><span>横向比例约 4.2:1；最小使用宽度：数字端 112px，印刷 ≥ 24mm；适合关于页、启动画面、文档封面。</span></div>
+            <div><b>配色版本</b><span>浅底：靛蓝描边 + 橙菱形，英文 #0E1116，中文 #5B6678。深底：白描边 + 橙菱形，英文 #F2F4F8，中文 #A7B0BF。单色：全墨色，菱形改实心圆点。</span></div>
+          </div>
+          <div class="toolbar-row" style="margin-top:12px"><button class="btn" data-copy-from="p-logo-a">复制 Logo A 提示词</button></div>
+        </div>
+      </div>
+
+      <!-- Logo B -->
+      <div class="card logo-card">
+        <div class="pad" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)">
+          <b style="font-size:15px">Logo B · 单行并排横版</b><span class="tok-pill">导航栏 / 工具栏专用</span>
+          <span class="spacer"></span>
+          <div class="seg" aria-label="切换配色版本">
+            <button data-logo-mode="light" class="on">浅底</button><button data-logo-mode="dark">深底</button><button data-logo-mode="mono">单色</button>
+          </div>
+        </div>
+        <div style="padding:16px">
+          <div class="logo-stage" data-mode="light">
+            <span class="safe-line"></span>
+            <div class="logo logo-b" aria-label="PairScope 对镜 单行 Logo">
+              <svg class="mark" viewBox="0 0 64 104"><use href="#mark-b"/></svg>
+              <span class="en">PairScope</span>
+              <span class="divider"></span>
+              <span class="cn">对镜</span>
+            </div>
+            <span class="safe-tag">整体比例约 5.4 : 1</span>
+          </div>
+          <div class="logo-explain">
+            <div><b>图形标志</b><span>镜菱标：左半实填、右半描边，中轴即扫描线；单行场景省略橙色细节，保持紧凑。</span></div>
+            <div><b>中英组合</b><span>图形 → PairScope → 1px 竖分隔线 → 对镜，同一基线单行排列；中文取英文 0.62×，字重 500–600，字距 0.12em。</span></div>
+            <div><b>排版结构</b><span>高度 24–32px 的导航条、软件菜单栏、文档页眉；最小宽度 96px。</span></div>
+            <div><b>配色版本</b><span>浅底：英文 #0E1116，中文 #3D4859，分隔线 #CDD4DF。深底：英文 #F2F4F8，中文 #A7B0BF，分隔线 #2A3342。单色：全白或全墨色，靠“实心 vs 描边”区分左右半。</span></div>
+          </div>
+          <div class="toolbar-row" style="margin-top:12px"><button class="btn" data-copy-from="p-logo-b">复制 Logo B 提示词</button></div>
+        </div>
+      </div>
+
+      <!-- Logo C -->
+      <div class="card logo-card">
+        <div class="pad" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)">
+          <b style="font-size:15px">Logo C · 标签横版 + 竖版组合</b><span class="tok-pill">文档页眉 / 关于页</span>
+          <span class="spacer"></span>
+          <div class="seg" aria-label="切换配色版本">
+            <button data-logo-mode="light" class="on">浅底</button><button data-logo-mode="dark">深底</button><button data-logo-mode="mono">单色</button>
+          </div>
+        </div>
+        <div style="padding:16px">
+          <div class="logo-split">
+            <div class="logo-stage" data-mode="light" style="border:0;border-radius:10px;border-bottom-right-radius:0;border-top-right-radius:0">
+              <div class="logo logo-c" aria-label="PairScope 对镜 标签横版 Logo">
+                <svg class="mark" viewBox="0 0 64 100"><use href="#mark-c"/></svg>
+                <span class="en">PairScope</span>
+                <span class="tag">对镜</span>
+              </div>
+              <span class="safe-tag">横版 · 比例约 5 : 1</span>
+            </div>
+            <div class="logo-stage" data-mode="light" style="border:0;border-radius:10px;border-bottom-left-radius:0;border-top-left-radius:0">
+              <div class="logo-stacked" aria-label="PairScope 对镜 竖版 Logo">
+                <svg class="mark" viewBox="0 0 64 100"><use href="#mark-c"/></svg>
+                <span class="en">PairScope</span>
+                <div class="cn-row"><i></i><span>对镜</span><i></i></div>
+              </div>
+              <span class="safe-tag">竖版 · 比例约 3.4 : 1</span>
+            </div>
+          </div>
+          <div class="logo-explain">
+            <div><b>图形标志</b><span>双树简化符：左列 3 节点含 1 空心珊瑚，右列含 1 实心青绿与 1 暖橙描边，竖线分隔。</span></div>
+            <div><b>中英组合</b><span>横版：图形 + PairScope + “对镜”圆角描边标签（Indigo 600 底 / 靛蓝字），形成版本徽章感；竖版：符号在上、英文居中、“对镜”两侧夹细横线。</span></div>
+            <div><b>排版结构</b><span>横版约 5:1；竖版约 3.4:1，适合卡片、启动画面左上角、文档封面、社交头像旁署名。</span></div>
+            <div><b>配色版本</b><span>浅底：靛蓝线条 + 三色节点，标签 #2C44A8 / #E3E9FA。深底：白色线条，英文 #F2F4F8，标签反白靛蓝底。单色：标签改细线方框，节点靠实心/空心区分。</span></div>
+          </div>
+          <div class="toolbar-row" style="margin-top:12px"><button class="btn" data-copy-from="p-logo-c">复制 Logo C 提示词</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 配色 ============ -->
+<section class="sec" id="palette">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">04 · Color System</div>
+        <h2>完整配色表</h2>
+        <p class="lead">主色深靛蓝（专业、可信）· 辅助青绿（新增、成功、同步）· 警示暖橙（修改、待处理）· 删除珊瑚红（克制不刺眼）。点击任意色块复制 HEX，语义 Token 点击复制 CSS 变量。</p>
+      </div>
+    </div>
+    <div class="card pad" style="margin-bottom:18px">
+      <div id="paletteHost"></div>
+    </div>
+    <div class="card pad">
+      <div class="pal-head"><h4>语义化主题色板</h4><span>每格左色 = 浅色主题 · 右色 = 深色主题（悬停查看用途）</span></div>
+      <div class="sem-grid" id="semanticHost"></div>
+      <div class="rule-notes">
+        <div class="ok"><b>✓ 状态色纪律</b>任何一处差异必须同时具备：色条 + 底色 + 符号（+ − ~）+ 无障碍文本。状态色只做“语义”，不做装饰。</div>
+        <div class="no"><b>✕ 禁止用法</b>高饱和彩虹色、大面积紫色渐变、霓虹发光、状态色用于普通按钮、删除操作大面积红底。</div>
+        <div><b>◐ 长时间使用</b>大面积用 #F2F4F8 / #0E1116，避免纯黑纯白强对比；小字号文字用 700 阶深色变体，对比度 ≥ 4.5:1。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 字体 ============ -->
+<section class="sec" id="type">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">05 · Typography</div>
+        <h2>字体规范</h2>
+        <p class="lead">英文几何无衬线 + 中文思源黑体，代码与路径使用 JetBrains Mono 并关闭连字。字号以桌面端 13px 正文为基准。</p>
+      </div>
+    </div>
+    <div class="type-grid">
+      <div>
+        <div class="card specimen" style="margin-bottom:14px">
+          <div class="big-en">PairScope</div>
+          <div class="big-cn">对镜</div>
+          <div class="big-mono">C:\projects\pairscope\src\diff-engine.ts:128&nbsp;&nbsp;+12 −3 ~5</div>
+          <hr>
+          <div class="scale-demo">
+            <p style="font-size:24px;font-weight:650;letter-spacing:-0.01em">H1 · 文件与目录对比</p>
+            <p style="font-size:18px;font-weight:600;margin-top:6px">H2 · 差异摘要</p>
+            <p style="font-size:13px;font-weight:450;margin-top:8px;color:var(--ink-2)">Body 13/20 · 左右双栏对齐，差异行容易扫描，信息高密度但保持清晰。</p>
+            <p style="font-size:12px;font-weight:450;margin-top:6px;color:var(--muted)">Secondary 12/18 · 辅助说明与目录树节点</p>
+            <p style="font-size:11px;font-weight:500;margin-top:6px;color:var(--dim);letter-spacing:.01em">CAPTION 11/16 · 状态栏 · 行号提示</p>
+          </div>
+        </div>
+        <div class="font-role">
+          <div><b>Logo 字标</b><span>Inter Display SemiBold</span><small>中文：思源黑体 SC Bold · 可换 Söhne / Neue Haas Grotesk</small></div>
+          <div><b>界面正文</b><span>Inter / SF Pro / Segoe UI Variable</span><small>中文：思源黑体 / 苹方 / 微软雅黑</small></div>
+          <div><b>代码 / 文件路径</b><span>JetBrains Mono</span><small>回退：Cascadia Code / SF Mono / Consolas · 关闭连字</small></div>
+          <div><b>标题</b><span>Inter Display SemiBold</span><small>中文：思源黑体 Bold · 字距 −0.01 ~ −0.02em</small></div>
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table class="type-table">
+          <thead><tr><th>层级</th><th>字号 / 行高</th><th>字重</th><th>字距</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>Display</td><td class="num">32 / 40</td><td class="num">700</td><td class="num">−0.02em</td><td>官网主标题</td></tr>
+            <tr><td>H1</td><td class="num">24 / 32</td><td class="num">650</td><td class="num">−0.01em</td><td>页面 / 对话框标题</td></tr>
+            <tr><td>H2</td><td class="num">18 / 26</td><td class="num">600</td><td class="num">0</td><td>面板标题</td></tr>
+            <tr><td>H3</td><td class="num">15 / 22</td><td class="num">600</td><td class="num">0</td><td>分组标题</td></tr>
+            <tr><td>Body</td><td class="num">13 / 20</td><td class="num">450</td><td class="num">0</td><td>桌面正文（默认密度）</td></tr>
+            <tr><td>Secondary</td><td class="num">12 / 18</td><td class="num">450</td><td class="num">0</td><td>目录树、辅助说明</td></tr>
+            <tr><td>Caption</td><td class="num">11 / 16</td><td class="num">500</td><td class="num">0.01em</td><td>状态栏、徽章、行号</td></tr>
+            <tr><td>Overline</td><td class="num">11 / 16</td><td class="num">600</td><td class="num">0.08em</td><td>官网眉标、分组小标题</td></tr>
+            <tr><td>Code</td><td class="num">13 / 20</td><td class="num">450</td><td class="num">0</td><td>文件内容、路径栏 · 等宽</td></tr>
+            <tr><td>Code-dense</td><td class="num">12.5 / 20</td><td class="num">450</td><td class="num">0</td><td>高密度对比模式</td></tr>
+            <tr><td>Logo EN</td><td class="num">1×H</td><td class="num">600</td><td class="num">−0.02em</td><td>PairScope（一个词）</td></tr>
+            <tr><td>Logo CN</td><td class="num">0.46–0.62×EN</td><td class="num">700 / 500</td><td class="num">0.12–0.18em</td><td>对镜</td></tr>
+          </tbody>
+        </table>
+        <div class="pad" style="border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.8">
+          <b style="color:var(--ink)">排版规则</b>：正文最大行宽 72 字符；中英文混排间隙 0.12em；界面文本不使用斜体；行号、差异计数一律等宽 <span class="tok-pill">tabular-nums</span> 对齐；代码字体连字关闭，避免 <span class="tok-pill">!=</span> <span class="tok-pill">=&gt;</span> 变形干扰判读。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 软件界面 ============ -->
+<section class="sec" id="ui">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">06 · Desktop UI</div>
+        <h2>软件界面视觉规范</h2>
+        <p class="lead">成熟桌面软件的信息架构：顶部菜单与工具栏、左侧目录树、中间左右双栏、右侧差异摘要、底部状态栏。点击任意差异行或工具栏 ‹ › 可跳转当前差异；右上角切换深 / 浅主题。</p>
+      </div>
+      <div class="toolbar-row">
+        <div class="seg" aria-label="界面主题">
+          <button data-mock-theme="dark" class="on">深色主题</button><button data-mock-theme="light">浅色主题</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mock-frame">
+      <div class="app-mock" id="appMock" data-theme="dark">
+        <div class="m-titlebar">
+          <span class="brandmini"><svg viewBox="0 0 256 256"><use href="#icon-a"/></svg>PairScope</span>
+          <span class="m-menu"><span>对比</span><span>文件</span><span>编辑</span><span>视图</span><span>同步</span><span>帮助</span></span>
+          <span class="win-dots">docs ↔ docs-backup<span class="m-winctl"><i>—</i><i>□</i><i>✕</i></span></span>
+        </div>
+        <div class="m-toolbar">
+          <span class="m-btn"><span class="ic">⇄</span>打开左侧</span>
+          <span class="m-btn"><span class="ic">⇄</span>打开右侧</span>
+          <span class="m-sep"></span>
+          <button class="m-btn ghost" type="button" data-diff-jump="prev"><span class="ic">‹</span>上一处</button>
+          <span class="m-count">差异 <b id="mkIndex">1 / 5</b></span>
+          <button class="m-btn ghost" type="button" data-diff-jump="next">下一处<span class="ic">›</span></button>
+          <span class="m-sep"></span>
+          <span class="m-btn"><span class="ic">Aa</span>忽略空白</span>
+          <span class="spacer"></span>
+          <span class="m-btn"><span class="ic">⟳</span>重新扫描</span>
+          <span class="m-btn primary">同步 →</span>
+        </div>
+        <div class="m-body">
+          <aside class="m-tree">
+            <div class="m-panel-title">目录树 <em>pairscope/</em></div>
+            <div class="tree-row"><span class="tw">▾</span><span class="fi dir">▾</span><span class="nm">pairscope</span></div>
+            <div class="tree-row d1"><span class="tw">▾</span><span class="fi dir">▾</span><span class="nm">src</span></div>
+            <div class="tree-row d2 sel"><span class="tw"></span><span class="fi">TS</span><span class="nm">engine.ts</span><span class="bd m">~</span></div>
+            <div class="tree-row d2"><span class="tw"></span><span class="fi">TS</span><span class="nm">align.ts</span><span class="bd a">+</span></div>
+            <div class="tree-row d2"><span class="tw"></span><span class="fi">TS</span><span class="nm">legacy.ts</span><span class="bd d">−</span></div>
+            <div class="tree-row d1"><span class="tw">▸</span><span class="fi dir">▸</span><span class="nm">assets</span></div>
+            <div class="tree-row d1"><span class="tw">▸</span><span class="fi dir">▸</span><span class="nm">docs</span></div>
+            <div class="tree-row d1"><span class="tw"></span><span class="fi">{}</span><span class="nm">package.json</span><span class="bd m">~</span></div>
+            <div class="tree-row d1"><span class="tw"></span><span class="fi">MD</span><span class="nm">README.md</span><span class="bd a">+</span></div>
+            <div class="tree-row d1"><span class="tw"></span><span class="fi">TS</span><span class="nm">tsconfig.json</span><span class="bd m">~</span></div>
+          </aside>
+          <div class="m-diff">
+            <div class="m-tabs">
+              <span class="m-tab on"><span class="mdot"></span>engine.ts</span>
+              <span class="m-tab">align.ts</span>
+              <span class="m-tab">README.md</span>
+              <span class="m-tab">package.json</span>
+            </div>
+            <div class="m-pathbar"><b>src</b> › diff › engine.ts <span class="pill">左：工作区 · 右：备份 2026-12-18</span></div>
+            <div class="m-colheads">
+              <div><span class="tag">左</span>工作区 · engine.ts</div>
+              <div></div>
+              <div><span class="tag">右</span>备份 · engine.ts</div>
+            </div>
+            <div class="m-rows" id="mockRows"></div>
+          </div>
+          <aside class="m-summary">
+            <div class="m-panel-title">差异摘要 <em>5 处</em></div>
+            <div class="sum-cards">
+              <div class="a"><b>+12</b><span>新增</span></div>
+              <div class="d"><b>−3</b><span>删除</span></div>
+              <div class="m"><b>~5</b><span>修改</span></div>
+            </div>
+            <div class="sum-list">
+              <div class="sum-item on"><span class="cb ck">✓</span><span class="fn">src/diff/engine.ts</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+              <div class="sum-item"><span class="cb ck">✓</span><span class="fn">src/diff/align.ts</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+              <div class="sum-item"><span class="cb ck">✓</span><span class="fn">src/diff/legacy.ts</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+              <div class="sum-item"><span class="cb"></span><span class="fn">package.json</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+              <div class="sum-item"><span class="cb"></span><span class="fn">README.md</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+            </div>
+            <div class="sum-sync">
+              <span class="m-btn primary">同步 3 个选中项 →</span>
+              <span class="m-btn">生成差异报告</span>
+            </div>
+          </aside>
+        </div>
+        <div class="m-status">
+          <span>差异 5 项</span>
+          <span class="st-a">+ 新增 12</span>
+          <span class="st-d">− 删除 3</span>
+          <span class="st-m">~ 修改 5</span>
+          <span class="r"><span>UTF-8</span><span>LF</span><span>TS</span><span>100%</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="land-grid" style="margin-top:18px">
+      <div class="card land-card">
+        <h4><i>01</i>整体布局（默认 1440×900 · 最小 1180×720）</h4>
+        <ul>
+          <li>标题栏 / 菜单栏 <b>36px</b>，工具栏 <b>44px</b>，标签页 <b>34px</b>，状态栏 <b>26px</b>。</li>
+          <li>左侧目录树 <b>240–280px</b>（可折叠）；中间左右双栏严格等宽 1:1，行高一致（22px 高密度 / 24px 舒适）；差异连廊 <b>36px</b>；右侧差异摘要 <b>280px</b>。</li>
+          <li>左右行数不等时用“空白占位行”填充并画点状连接线；连廊每条差异画水平线，当前差异为实心靛蓝菱形游标。</li>
+          <li>面板折叠动效 160ms ease-out；差异跳转定位闪烁 1 次（200ms）；禁用循环动画。</li>
+        </ul>
+      </div>
+      <div class="card table-wrap">
+        <table class="type-table">
+          <thead><tr><th>差异状态</th><th>颜色</th><th>符号</th><th>色条</th><th>行底色（浅 / 深）</th><th>连廊</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tok-pill" style="color:var(--teal-700);border-color:var(--teal-500)">新增</span></td><td>Teal 500</td><td class="num">+</td><td>3px</td><td class="num">#ECFAF7 / #12332F</td><td>青绿细线 →</td></tr>
+            <tr><td><span class="tok-pill" style="color:var(--coral-700);border-color:var(--coral-500)">删除</span></td><td>Coral 500</td><td class="num">−</td><td>3px</td><td class="num">#FDF0F0 / #3A2022</td><td>珊瑚细线 ←</td></tr>
+            <tr><td><span class="tok-pill" style="color:var(--amber-700);border-color:var(--amber-500)">修改</span></td><td>Amber 500</td><td class="num">~</td><td>3px</td><td class="num">#FEF5E7 / #3A2B16</td><td>暖橙细线 ↔</td></tr>
+            <tr><td>相同</td><td>中性灰</td><td class="num">—</td><td>无</td><td>透明</td><td>无</td></tr>
+            <tr><td><b>当前选中</b></td><td>Indigo 600</td><td class="num">◆</td><td>3px</td><td class="num">#E3E9FA / #1F2B57</td><td>实心靛蓝菱形</td></tr>
+          </tbody>
+        </table>
+        <div class="pad" style="border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.8">
+          行内字符级差异在行底色上再叠一层深一档同色；行号列宽按最大行号位数固定并右对齐；<b style="color:var(--ink)">任何差异不得只靠颜色区分</b>，必须色条 + 底色 + 符号 + 文本四重编码。
+        </div>
+      </div>
+    </div>
+
+    <div class="card table-wrap" style="margin-top:14px">
+      <table class="type-table">
+        <thead><tr><th>控件</th><th>规格</th><th>控件</th><th>规格</th></tr></thead>
+        <tbody>
+          <tr><td>圆角</td><td>输入框 / 按钮 6px · 卡片 8px · 标签 4px · 对话框 10px</td><td>高度</td><td>按钮 28px（小 24 / 大 32）· 输入框 28px · 工具栏图标按钮 32×32</td></tr>
+          <tr><td>边框</td><td>1px <span class="tok-pill">border.default</span>；差异块靠色条与底色区分</td><td>阴影</td><td>浅色仅浮层：<span class="tok-pill">0 1px 2px rgba(14,17,22,.06), 0 8px 24px rgba(14,17,22,.08)</span>；深色一律用边框</td></tr>
+          <tr><td>间距</td><td>4pt 栅格：4 / 8 / 12 / 16 / 24；面板内边距 12；控件间距 8</td><td>按钮</td><td>主：Indigo 600 实底白字；次：透明底 + 1px 边框；危险：透明底 + Coral 600 文字与描边</td></tr>
+          <tr><td>输入框 / 下拉</td><td>底 <span class="tok-pill">bg.surface</span>，1px 边框；聚焦 2px <span class="tok-pill">focus.ring</span></td><td>标签页</td><td>高 34px；激活项底部 2px Indigo 600 指示条 + 主文字色</td></tr>
+          <tr><td>滚动条</td><td>宽 10px，滑块 6px 圆角（Ink 300 / 深色 Ink 700），无箭头</td><td>分割线</td><td>1px <span class="tok-pill">border.subtle</span>；可拖拽热区 6px，悬停 Indigo 500</td></tr>
+          <tr><td>徽章</td><td><span class="tok-pill">+12</span> Teal · <span class="tok-pill">−3</span> Coral · <span class="tok-pill">~5</span> Amber，11/16 等宽数字</td><td>动效</td><td>120–160ms ease-out；仅面板折叠、定位闪烁、同步进度</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 官网主视觉 ============ -->
+<section class="sec" id="hero">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">07 · Hero Key Visual</div>
+        <h2>官网首屏主视觉方案（16:9）</h2>
+        <p class="lead">左侧 42% 文案安全区，右侧 58% 双栏差异窗口带镜面倒影；Indigo 900 背景 + 48px 细网格 + 一条垂直扫描线。无人物、无复杂场景、无乱码文字。</p>
+      </div>
+      <div class="toolbar-row">
+        <button class="btn primary" data-copy-from="p-hero">复制主视觉提示词</button>
+      </div>
+    </div>
+
+    <div class="hero-banner" role="img" aria-label="官网首屏主视觉示意：左侧文案，右侧为带镜面倒影的双栏差异对比窗口">
+      <div class="hb-left">
+        <span class="hb-kicker">PAIRSCOPE · 对镜</span>
+        <h3>两面镜子，<br>照见每一处差异。</h3>
+        <p>文件与目录对比 · 差异高亮 · 一键同步。为开发者与技术文档核对者打造的双栏检视工具。</p>
+        <div class="hb-btns"><span>下载 Windows 版</span><span>查看功能 →</span></div>
+      </div>
+      <div class="hb-right">
+        <div class="hb-win">
+          <div class="w-bar"><b>PairScope</b>&nbsp;— docs/ 对比 docs-backup/</div>
+          <div class="w-body">
+            <div class="w-pane">
+              <div class="w-line"><i>10</i><b style="width:58%"></b></div>
+              <div class="w-line"><i>11</i><b style="width:44%"></b></div>
+              <div class="w-line mod"><i>12</i><b style="width:70%"></b></div>
+              <div class="w-line"><i>13</i><b style="width:52%"></b></div>
+              <div class="w-line"></div>
+              <div class="w-line"><i>14</i><b style="width:48%"></b></div>
+              <div class="w-line del"><i>15</i><b style="width:66%"></b></div>
+              <div class="w-line mod"><i>16</i><b style="width:56%"></b></div>
+              <div class="w-line"><i>17</i><b style="width:30%"></b></div>
+            </div>
+            <div class="w-gut"><i></i></div>
+            <div class="w-pane">
+              <div class="w-line"><i>10</i><b style="width:58%"></b></div>
+              <div class="w-line"><i>11</i><b style="width:44%"></b></div>
+              <div class="w-line mod"><i>12</i><b style="width:76%"></b></div>
+              <div class="w-line"><i>13</i><b style="width:52%"></b></div>
+              <div class="w-line add"><i>14</i><b style="width:68%"></b></div>
+              <div class="w-line"><i>15</i><b style="width:48%"></b></div>
+              <div class="w-line"></div>
+              <div class="w-line mod"><i>17</i><b style="width:60%"></b></div>
+              <div class="w-line"><i>18</i><b style="width:30%"></b></div>
+            </div>
+          </div>
+        </div>
+        <div class="hb-refl"></div>
+      </div>
+      <div class="hb-scan"></div>
+    </div>
+
+    <div class="rule-notes" style="margin-top:16px">
+      <div><b>构图</b>2560×1440 主稿（同时导出 1920×1080、1440×810、OG 1200×630）。左侧文案区保持干净、稍暗，标题字号 56/64（Inter Display 700 + 思源黑体 Bold）。</div>
+      <div><b>窗口与背景</b>窗口用第 06 节深色主题真实界面，圆角 12px、1px 边框 #2D3646、投影 0 24px 80px rgba(0,0,0,.45)，轻微 6° 透视；窗口下方镜面倒影淡出；网格 48px，扫描线透明度 ≤ 0.25。</div>
+      <div class="no"><b>禁止</b>人物、3D 场景、乱码文字、浏览器地址栏、手机壳 mockup、霓虹发光、紫色渐变。文案：眉标 PairScope · 对镜 / 主标题“两面镜子，照见每一处差异”/ 主按钮“下载 Windows 版”。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 提示词 ============ -->
+<section class="sec" id="prompts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">08 · AI Prompts</div>
+        <h2>可直接复制的 AI 生成提示词合集</h2>
+        <p class="lead">图像模型对文字（尤其中文）容易拼错：生成图标与 Logo 时优先只要图形，文字在 Figma / Illustrator 里排版；若让模型出字，务必写清拼写并人工校对。所有生成均附加 9.5 的负向提示词。</p>
+      </div>
+      <button class="btn" data-copy-from="p-neg">复制负向提示词</button>
+    </div>
+
+    <h3 style="font-size:15px;margin:4px 0 10px;color:var(--muted)">8.1 图标提示词</h3>
+    <div class="prompt-grid">
+      <div class="card prompt-card">
+        <div class="prompt-head"><span class="code-id">P-A</span><b>图标 A · 双栏镜窗</b><button class="btn copy" data-copy-from="p-icon-a">复制</button></div>
+        <pre><code id="p-icon-a">Flat vector app icon, 1:1 square with 22% rounded corners. Background: deep indigo rounded square, very subtle vertical gradient from #22347F to #2C44A8. Centered symbol: two mirrored vertical rounded panels in off-white, side by side, each holding three short horizontal bars; the right panel's bars are shifted down to suggest a difference, one bar in warm amber #F0A63A and one in teal #12A594. A thin off-white vertical scan line runs down the exact center with a small amber diamond at the midpoint. Symmetrical, geometric, crisp, flat, generous 14% safe margin, clean solid background, high contrast, legible at 32px. No text, no letters, no numbers, no shadow, no glow, no 3D, no cartoon.</code></pre>
+      </div>
+      <div class="card prompt-card">
+        <div class="prompt-head"><span class="code-id">P-B</span><b>图标 B · 镜菱裂隙</b><button class="btn copy" data-copy-from="p-icon-b">复制</button></div>
+        <pre><code id="p-icon-b">Flat vector app icon, 1:1 square with 22% rounded corners. Background: deep indigo rounded square, subtle vertical gradient #22347F to #2C44A8. Centered symbol: one tall vertical rhombus (diamond) split into two halves by a thin off-white vertical gap: left half solid off-white, right half drawn as a thick off-white outline only. A small warm amber #F0A63A diamond sits on the center gap; a short teal #12A594 dash inside the right half suggests a changed line. Minimal, symmetrical, precise geometry, flat vector, 14% safe margin, clean solid background, high contrast, legible at 32px. No text, no letters, no gradient mesh, no shadows, no glow, no 3D.</code></pre>
+      </div>
+      <div class="card prompt-card">
+        <div class="prompt-head"><span class="code-id">P-C</span><b>图标 C · 双树对镜</b><button class="btn copy" data-copy-from="p-icon-c">复制</button></div>
+        <pre><code id="p-icon-c">Flat vector app icon, 1:1 square with 22% rounded corners. Background: deep indigo rounded square. Centered symbol: two facing directory trees drawn in off-white rounded nodes and thin connectors; left tree has one hollow coral-red #D95757 leaf, right tree has one solid teal #12A594 leaf and one amber #E08A12 outlined node; a thin off-white vertical line divides the two trees. Node shapes simplified for tiny sizes, 14% safe margin, clean solid background, flat vector, crisp edges, high contrast, readable at 32px. No text, no letters, no icons of people, no shadows, no glow, no 3D.</code></pre>
+      </div>
+      <div class="card prompt-card">
+        <div class="prompt-head"><span class="code-id">NEG</span><b>通用负向提示词（全部附加）</b><button class="btn copy" data-copy-from="p-neg">复制</button></div>
+        <pre><code id="p-neg">text errors, misspelled words, "Pair Scope" with a space, "Scopee", "Scop", "Pairscop", garbled Chinese characters, wrong Chinese characters, watermark, signature, photo, realistic 3D render, glossy plastic, neon glow, lens flare, heavy rainbow gradient, purple gradient, cartoon mascot, clutter, extra logos, browser chrome, human figure, low contrast, blurry edges</code></pre>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;margin:26px 0 10px;color:var(--muted)">8.2 横版 Logo 提示词</h3>
+    <div class="prompt-grid">
+      <div class="card prompt-card">
+        <div class="prompt-head"><span class="code-id">P-LA</span><b>Logo A · 镜窗横版</b><button class="btn copy" data-copy-from="p-logo-a">复制</button></div>
+        <pre><code id="p-logo-a">Horizontal software logo on a clean solid white background. Left: a compact symbol of two mirrored vertical rounded panels outlined in indigo #2C44A8, each with one short horizontal line inside, a thin indigo vertical scan line between them and a small amber #F0A63A diamond at the center. Right: wordmark "PairScope" (exact spelling, one word, capital P and capital S, no space) in Inter Display SemiBold, ink black #0E1116, tight tracking; beneath it, smaller Chinese characters "对镜" in bold sans-serif, gray #5B6678, wide letter spacing. Vector, flat, balanced spacing, logo lockup grid, no tagline, no extra words, no misspellings, no 3D, no shadows, no texture.</code></pre>
+      </div>
+      <div class="card prompt-card">
+        <div class="prompt-head"><span class="code-id">P-LB</span><b>Logo B · 单行并排横版</b><button class="btn copy" data-copy-from="p-logo-b">复制</button></div>
+        <pre><code id="p-logo-b">Single-line horizontal software logo on a clean solid white background. Left: a tall vertical rhombus symbol split by a thin center gap, left half solid indigo #22347F, right half outlined indigo #2C44A8. Followed by wordmark "PairScope" (exact spelling, one word, capital P and S, no space) in Inter Display SemiBold ink black #0E1116, then a thin 1px vertical divider, then smaller Chinese characters "对镜" in medium sans-serif gray #3D4859 with wide tracking, all on one baseline. Vector, flat, minimal, generous clear space, designed for a website navbar. No extra text, no tagline, no misspellings, no icons, no 3D, no shadows.</code></pre>
+      </div>
+      <div class="card prompt-card wide">
+        <div class="prompt-head"><span class="code-id">P-LC</span><b>Logo C · 标签横版 / 竖版</b><button class="btn copy" data-copy-from="p-logo-c">复制</button></div>
+        <pre><code id="p-logo-c">Software logo lockup on a clean solid white background. Symbol: two simplified facing directory-node columns in indigo line style, with one hollow coral #D95757 node on the left and one solid teal #12A594 node on the right, separated by a thin indigo vertical line. Wordmark "PairScope" (exact spelling, one word, capital P and S, no space) in Inter Display SemiBold ink black, followed by the Chinese characters "对镜" inside a small rounded rectangular outlined tag with pale indigo fill #E3E9FA and indigo text #2C44A8. Vector, flat, technical, precise, generous clear space. No extra words, no tagline, no misspellings, no 3D, no shadows, no gradients.</code></pre>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;margin:26px 0 10px;color:var(--muted)">8.3 软件界面提示词</h3>
+    <div class="prompt-grid">
+      <div class="card prompt-card wide">
+        <div class="prompt-head"><span class="code-id">P-UI</span><b>桌面软件 UI 概念图</b><button class="btn copy" data-copy-from="p-ui">复制</button></div>
+        <pre><code id="p-ui">Realistic desktop software UI screenshot of a mature native file-diff tool, not a website and not a marketing poster. 16:10 desktop application window, dark theme. Title bar shows "PairScope". Layout: top menu bar (File, Edit, View, Compare, Sync, Help) and a toolbar with 32px icon buttons; left 260px directory tree panel with folder/file rows and small plus/minus/tilde badges; center: two strictly equal side-by-side text panes with line-number gutters and aligned rows, monospace JetBrains Mono text representing generic code, diff rows highlighted with subtle teal-tinted, coral-tinted and amber-tinted backgrounds plus a 3px colored bar on the left edge and +, -, ~ gutter markers, a 36px center gutter with thin connector lines and one indigo diamond marker for the current change; right 280px panel titled "Changes" with summary counts and sync buttons; bottom 26px status bar with diff counts and encoding. Colors: canvas #0E1116, panels #151A22, surfaces #1E2530, borders #2D3646, primary text #E4E8EF, accent indigo #3D5BD0, added teal #12A594, deleted coral #D95757, modified amber #E08A12. Dense but clean information hierarchy, 1px borders, 6px control radius, flat professional developer-tool aesthetic. No people, no photos, no browser chrome, no wallpaper, no neon glow, no glassmorphism, no purple gradients, no watermarks. All visible English labels spelled correctly.</code></pre>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;margin:26px 0 10px;color:var(--muted)">8.4 官网主视觉提示词</h3>
+    <div class="prompt-grid">
+      <div class="card prompt-card wide">
+        <div class="prompt-head"><span class="code-id">P-H</span><b>官网首屏主视觉（16:9）</b><button class="btn copy" data-copy-from="p-hero">复制</button></div>
+        <pre><code id="p-hero">16:9 website hero banner for a professional developer tool, 2560x1440. Background: deep indigo #101B45 with a faint 1px grid at 48px spacing and one subtle vertical scan line slightly lighter than the background running through the center. The left 42 percent is clean empty copy space, darker and uncluttered. The right 58 percent shows a floating dark-theme desktop diff application window (rounded corners 12px, 1px border #2D3646, soft deep shadow) with two equal side-by-side text panes, line numbers, teal, coral and amber diff highlights and a thin center gutter; a soft mirror-like reflection fades out beneath the window on dark glass. Restrained, premium, modern developer-tool aesthetic, flat surfaces, no glow. No people, no characters, no complex scene, only the single word "PairScope" in the window title bar spelled exactly, no other text, no garbled letters, no browser frame, no phone mockup, no neon, no purple gradient, no watermark.</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 落地 ============ -->
+<section class="sec" id="landing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">09 · Delivery</div>
+        <h2>后续落地建议与质量检查</h2>
+      </div>
+    </div>
+    <div class="land-grid">
+      <div class="card land-card">
+        <h4><i>01</i>SVG 导出</h4>
+        <ul>
+          <li>统一 <code>viewBox</code>：图标 <code>0 0 256 256</code>；Logo 按实际比例（A 约 <code>0 0 860 220</code>、B <code>0 0 1040 200</code>、C <code>0 0 780 220</code>）。</li>
+          <li>路径闭合；<code>stroke-linecap="round"</code> 统一；颜色输出 CSS 变量版 + 单色 <code>currentColor</code> 版。</li>
+          <li>Logo 交付两份：<code>outlined</code>（文字转曲，用于任何环境）与 <code>live-text</code>（保留文本，用于网页，字体文件随包）。</li>
+        </ul>
+      </div>
+      <div class="card land-card">
+        <h4><i>02</i>多尺寸图标</h4>
+        <ul>
+          <li>导出 16 / 20 / 24 / 32 / 40 / 48 / 64 / 128 / 256 / 512 / 1024 PNG。</li>
+          <li>Windows：<code>.ico</code> 内含 16 / 24 / 32 / 48 / 64 / 128 / 256；macOS：<code>.icns</code> 16–1024 @1x/@2x；Linux：512 + 256。</li>
+          <li>16px 专门绘制“像素对齐”版本（禁用 256 直接缩放）；32px 按第 02 节规则简化；托盘图标用纯图形单色版适配浅 / 深任务栏。</li>
+        </ul>
+      </div>
+      <div class="card land-card">
+        <h4><i>03</i>深浅色版本</h4>
+        <ul>
+          <li>Logo 四套：<code>light</code> / <code>dark</code> / <code>mono-black</code> / <code>mono-white</code>，各含横版 A/B/C 与竖版 C。</li>
+          <li>全部配色同步导出 <code>tokens.json</code> 与 <code>tokens.css</code>（第 04 节语义 Token 直接复制即用）。</li>
+          <li>深色主题图标底色保持 <code>Indigo 800→600</code> 极轻纵向变化，禁止高饱和渐变与发光。</li>
+        </ul>
+      </div>
+      <div class="card land-card">
+        <h4><i>04</i>商标与域名检查</h4>
+        <ul>
+          <li>中国商标：第 9 类（可下载软件）、第 42 类（软件设计开发）；检索“对镜”“PairScope”及图形近似。</li>
+          <li>海外：USPTO（Class 9/42）、EUIPO、WIPO；重点确认 “PairScope” 未被同名软件占用。</li>
+          <li>域名：pairscope.com / .cn / .app / .dev / .io、duijing.com；社交账号：GitHub org、X、微信公众号“对镜 PairScope”，头像统一用方案 A。</li>
+          <li>竞品避让：与 Beyond Compare 橙色圆形双箭头、WinMerge、Meld、KDiff3 并排比对，确保主色与形态不趋同。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;padding:18px 20px">
+      <h4 style="font-size:14px;margin-bottom:10px">05 · 品牌资产目录结构</h4>
+      <div class="tree">pairscope-brand/
+├─ 00-readme.md                  <span class="c"># 版本、负责人、变更记录</span>
+├─ 01-strategy/                  <span class="c"># positioning.md · voice-tone.md · 竞品避让</span>
+├─ 02-logo/
+│  ├─ horizontal/                <span class="c"># logo-a / logo-b / logo-c（light · dark · mono）</span>
+│  ├─ stacked/                   <span class="c"># 竖版 C</span>
+│  └─ source/                    <span class="c"># .ai / .fig 源文件</span>
+├─ 03-icon/
+│  ├─ app/                       <span class="c"># icon-a / icon-b / icon-c：svg + 16…1024 png + pixel-hinted</span>
+│  ├─ platform/                  <span class="c"># app.ico · app.icns · linux-512.png</span>
+│  ├─ tray/                      <span class="c"># 单色 16 / 22 / 32</span>
+│  └─ file-assoc/                <span class="c"># 文件关联图标</span>
+├─ 04-color/                     <span class="c"># palette.ase · tokens.json · tokens.css</span>
+├─ 05-type/                      <span class="c"># specimens / licenses</span>
+├─ 06-ui-kit/                    <span class="c"># ui-preview.html · ui-dark / ui-light.png（1440×900 + @2x）</span>
+├─ 07-web/
+│  ├─ hero/                      <span class="c"># hero-16x9.html · 2560×1440 · 1920×1080 · 1440×810</span>
+│  ├─ og/                        <span class="c"># og-card.html · 1200×630</span>
+│  └─ favicon/                   <span class="c"># 已实际位于 03-icon/favicon/：svg · ico · 16/32 · apple-touch 180</span>
+├─ 08-prompts/                   <span class="c"># prompts.md（第 08 节全部提示词）</span>
+└─ 09-legal/                     <span class="c"># trademark-search.md · domains.md · license-fonts.md</span></div>
+      <p class="muted" style="font-size:12px;margin-top:10px">命名规范：<code>pairscope-{asset}-{variant}-{theme}-{size}.{ext}</code>，例：<code>pairscope-icon-a-app-light-256.png</code>、<code>pairscope-logo-b-horizontal-dark.svg</code>。</p>
+    </div>
+
+    <div class="card table-wrap" style="margin-top:14px">
+      <table class="check-table">
+        <tbody>
+          <tr><td>英文名始终为 PairScope（一个词，P / S 大写）</td><td><span class="yes">✓</span>全文、全部提示词均写作 PairScope，并明确禁用 Pair Scope / Scopee / Scop</td></tr>
+          <tr><td>中文名始终为“对镜”</td><td><span class="yes">✓</span>未出现对境、对镜儿等错误写法</td></tr>
+          <tr><td>图形能表达文件 / 目录差异对比</td><td><span class="yes">✓</span>A 双栏文件行、C 双树目录、B 左实右虚 + 三色状态点</td></tr>
+          <tr><td>图标在小尺寸下可识别</td><td><span class="yes">✓</span>每个方案给出 64 / 32px 删减规则，16px 单独像素对齐</td></tr>
+          <tr><td>配色适合长时间使用</td><td><span class="yes">✓</span>深靛蓝主色 + 低饱和状态色；深色大面积使用 #0E1116 / #151A22 而非纯黑</td></tr>
+          <tr><td>状态色符合用户直觉</td><td><span class="yes">✓</span>新增 = 青绿、删除 = 珊瑚红、修改 = 暖橙、相同 = 灰、选中 = 靛蓝；固定 + − ~ 符号与色条</td></tr>
+          <tr><td>避免与 Beyond Compare 等过度相似</td><td><span class="yes">✓</span>不用橙色为主色、不用圆形箭头；主形态为竖向双栏 + 中线 + 菱形</td></tr>
+          <tr><td>避免直接复制现有品牌 Logo</td><td><span class="yes">✓</span>图形由“双栏 / 镜菱 / 双树”自创几何；落地前按 09-04 做商标近似检索</td></tr>
+          <tr><td>AI 提示词要求矢量、干净背景、无乱码、无拼写错误</td><td><span class="yes">✓</span>每条含 flat vector / clean solid background，并配负向词与拼写约束</td></tr>
+          <tr><td>给出可落地规范而非泛泛风格描述</td><td><span class="yes">✓</span>语义 Token、HEX / RGB、字号字重、控件尺寸、目录结构与导出规格齐全</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 应用场景规范 ============ -->
+<section class="sec" id="applications">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">10 · Applications</div>
+        <h2>图标与 Logo 的应用场景规范</h2>
+        <p class="lead">不同载体有不同约束：先选对版本（light / dark / mono），再保证最小尺寸与安全空白。以下场景均为按规范制作的示意。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:0 0 12px">10.1 图标应用场景</h3>
+    <div class="scene-grid">
+      <div class="card scene">
+        <div class="scene-stage st-wall">
+          <div class="sc-shortcut">
+            <svg class="ic" width="56" height="56" viewBox="0 0 256 256"><use href="#icon-a"/></svg>
+            <span class="sc-arrow">↗</span>
+            <span class="sc-name">PairScope</span>
+          </div>
+        </div>
+        <div class="scene-cap"><b>Windows 桌面快捷方式</b><span>图标 48–64px；快捷方式箭头叠加在左下角，不遮挡主体；名称只写 PairScope。</span></div>
+      </div>
+      <div class="card scene">
+        <div class="scene-stage st-wall2">
+          <div class="win-taskbar">
+            <span class="wstart">⊞</span>
+            <span class="wtask active"><svg width="24" height="24" viewBox="0 0 256 256"><use href="#icon-a"/></svg><i></i></span>
+            <span class="wtask"><span class="wfolder">▤</span></span>
+            <span class="wclock">14:32</span>
+          </div>
+        </div>
+        <div class="scene-cap"><b>Windows 任务栏 / 开始菜单</b><span>任务栏 24–32px，运行态以 2px 青绿短条指示；开始菜单磁贴保持 1:1 原形。</span></div>
+      </div>
+      <div class="card scene">
+        <div class="scene-stage st-dock-bg">
+          <div class="mac-dock">
+            <span class="dock-ic"></span>
+            <svg class="ic" width="52" height="52" viewBox="0 0 256 256"><use href="#icon-a"/></svg>
+            <span class="dock-ic"></span>
+          </div>
+        </div>
+        <div class="scene-cap"><b>macOS Dock</b><span>按系统圆角网格投放，主图标 52–64px；不放文字，不自行加底板。</span></div>
+      </div>
+      <div class="card scene">
+        <div class="scene-stage st-panel">
+          <div class="about-mock">
+            <svg width="46" height="46" viewBox="0 0 256 256"><use href="#icon-a"/></svg>
+            <div class="about-t"><b>PairScope<span>对镜</span></b><em>版本 1.0.0 · 文件与目录差异对比</em></div>
+          </div>
+        </div>
+        <div class="scene-cap"><b>软件关于页</b><span>图标 44–48px 配标题 PairScope / 对镜 与版本号；背景用面板色，不加发光。</span></div>
+      </div>
+      <div class="card scene">
+        <div class="scene-stage st-splash">
+          <div class="splash-in">
+            <svg width="64" height="64" viewBox="0 0 256 256"><use href="#icon-a"/></svg>
+            <b>PairScope</b>
+            <span>对 镜</span>
+            <div class="splash-bar"><i></i></div>
+          </div>
+        </div>
+        <div class="scene-cap"><b>启动画面 Splash</b><span>深靛蓝 #101B45 满版，图标 64px 居中；仅在下方显示品牌名与进度条。</span></div>
+      </div>
+      <div class="card scene">
+        <div class="scene-stage st-panel">
+          <div class="browser-tab">
+            <svg width="16" height="16" viewBox="0 0 256 256"><use href="#icon-a"/></svg>
+            <span>PairScope 对镜 — 文件与目录对比</span>
+            <i>✕</i>
+          </div>
+        </div>
+        <div class="scene-cap"><b>浏览器标签 Favicon</b><span>16–32px 使用简化版（favicon.svg / favicon.ico）；标签页底色为白或浅灰，不反色、不加描边。</span></div>
+      </div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:26px 0 12px">10.2 Logo 应用场景</h3>
+    <div class="scene-grid">
+      <div class="card scene">
+        <div class="scene-stage st-navlight">
+          <div class="nav-mock">
+            <div class="logo logo-b"><svg class="mark" viewBox="0 0 64 104"><use href="#mark-b"/></svg><span class="en">PairScope</span><span class="divider"></span><span class="cn">对镜</span></div>
+            <span class="nav-links"><b>功能</b><span>下载</span><span>文档</span><span>更新日志</span></span>
+            <span class="nav-btn">下载</span>
+          </div>
+        </div>
+        <div class="scene-cap"><b>官网导航栏（浅底）</b><span>Logo B 单行并排 · 浅底版，高度 24–28px；右侧主按钮用 Indigo 600。</span></div>
+      </div>
+      <div class="card scene">
+        <div class="scene-stage st-navdark">
+          <div class="nav-mock-dark nav-dark on-dark">
+            <div class="logo logo-b"><svg class="mark" viewBox="0 0 64 104"><use href="#mark-b"/></svg><span class="en">PairScope</span><span class="divider"></span><span class="cn">对镜</span></div>
+            <span class="nav-links"><b>功能</b><span>下载</span><span>文档</span><span>更新日志</span></span>
+            <span class="nav-btn">下载</span>
+          </div>
+        </div>
+        <div class="scene-cap"><b>深色官网导航 / 页脚</b><span>切换 dark 版：英文 #F2F4F8、中文 #A7B0BF、分隔线 #2A3342。</span></div>
+      </div>
+      <div class="card scene">
+        <div class="scene-stage st-doc">
+          <div class="doc-paper">
+            <div class="doc-top">
+              <div class="logo logo-c"><svg class="mark" viewBox="0 0 64 100"><use href="#mark-c"/></svg><span class="en">PairScope</span><span class="tag">对镜</span></div>
+              <em>PAIRSCOPE 用户手册 · v1.0</em>
+            </div>
+            <div class="doc-lines"><i style="width:88%"></i><i style="width:72%"></i><i style="width:80%"></i></div>
+          </div>
+        </div>
+        <div class="scene-cap"><b>文档页眉</b><span>Logo C 标签横版 · 浅底版；与正文之间留 1px 细线，页眉高度 ≥ 44px。</span></div>
+      </div>
+      <div class="card scene">
+        <div class="scene-stage st-install">
+          <div class="install-win">
+            <div class="install-top">
+              <svg width="32" height="32" viewBox="0 0 256 256"><use href="#icon-a"/></svg>
+              <div><b>安装 PairScope 1.0.0</b><em>文件与目录差异对比工具</em></div>
+            </div>
+            <div class="install-body">
+              <span></span>
+              <div class="install-prog"><i></i></div>
+              <span style="width:46%"></span>
+            </div>
+          </div>
+        </div>
+        <div class="scene-cap"><b>安装包 / 更新向导</b><span>左上角用图标 + 文字标题；窗口内不放大型 Logo 插画，进度条用 Indigo 600。</span></div>
+      </div>
+      <div class="card scene">
+        <div class="scene-stage st-splash">
+          <div class="on-dark">
+            <div class="logo-stacked">
+              <svg class="mark" viewBox="0 0 64 100"><use href="#mark-c"/></svg>
+              <span class="en">PairScope</span>
+              <div class="cn-row"><i></i><span>对镜</span><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="scene-cap"><b>启动画面 / 封面（竖版）</b><span>Logo C 竖版 · 深底版：符号在上、英文居中、“对镜”两侧细线；适合启动屏与文档封面。</span></div>
+      </div>
+      <div class="card scene">
+        <div class="scene-stage st-social">
+          <div class="social-card">
+            <svg width="46" height="46" viewBox="0 0 256 256"><use href="#icon-a"/></svg>
+            <div><b>PairScope<span>对镜</span></b><em>@pairscope · 文件与目录对比</em></div>
+          </div>
+        </div>
+        <div class="scene-cap"><b>社交头像 / 账号署名</b><span>头像用应用图标 A（圆角方形原形），不裁成圆形、不改色；账号名写作 PairScope。</span></div>
+      </div>
+    </div>
+
+    <div class="land-grid" style="margin-top:18px">
+      <div class="card table-wrap">
+        <table class="type-table">
+          <thead><tr><th>资产</th><th>数字端最小</th><th>印刷最小</th><th>安全空白</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>应用图标 A（桌面 / 安装包）</td><td class="num">32px</td><td class="num">—</td><td class="num">自含 14%</td><td>任务栏 24px；16px 须用专用简化版</td></tr>
+            <tr><td>图标 A（favicon / 托盘）</td><td class="num">16px</td><td class="num">—</td><td class="num">—</td><td>favicon.svg 或 a-16 像素对齐版；单色托盘可反白</td></tr>
+            <tr><td>图形符号 B（单独使用）</td><td class="num">20px 宽</td><td class="num">6mm 宽</td><td class="num">0.4H</td><td>只放图形不放字时使用</td></tr>
+            <tr><td>Logo A 镜窗横版</td><td class="num">112px 宽</td><td class="num">24mm 宽</td><td class="num">0.5H</td><td>关于页、启动画面、文档封面</td></tr>
+            <tr><td>Logo B 单行并排</td><td class="num">96px 宽</td><td class="num">20mm 宽</td><td class="num">0.5H</td><td>导航条高度 24–32px</td></tr>
+            <tr><td>Logo C 标签横版</td><td class="num">110px 宽</td><td class="num">24mm 宽</td><td class="num">0.5H</td><td>文档页眉、卡片、更新日志</td></tr>
+            <tr><td>Logo C 竖版</td><td class="num">96px 宽</td><td class="num">22mm 宽</td><td class="num">0.5H</td><td>启动屏、封面、社交署名</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card pad">
+        <h4 style="font-size:14px;font-weight:700;margin-bottom:10px">背景 → 版本选择</h4>
+        <ul class="spec-list" style="margin-top:0">
+          <li><b>白 / 浅灰</b><span>使用 <code>-light</code> 版本；英文 #0E1116，中文 #5B6678。</span></li>
+          <li><b>深靛蓝 / 深灰</b><span>使用 <code>-dark</code> 版本；英文 #F2F4F8，中文 #A7B0BF。</span></li>
+          <li><b>单色印刷</b><span>浅底用 <code>-mono-ink</code>，深底用 <code>-mono-white</code>；左右半与节点靠实心 / 空心区分。</span></li>
+          <li><b>图片 / 杂乱背景</b><span>先加纯色安全容器（Indigo 600 圆角块或白色安全区），再放反白版，禁止直接压图。</span></li>
+          <li><b>状态色</b><span>只用于差异语义（新增青绿 · 删除珊瑚 · 修改暖橙），不进入 Logo 装饰。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:700;margin:26px 0 12px">禁止用法</h3>
+    <div class="dont-grid">
+      <div class="dont-item"><b>不变形</b>：不拉伸、压扁、旋转或倾斜，始终等比缩放。</div>
+      <div class="dont-item"><b>不改拼写</b>：只写 PairScope 与 对镜，禁止 Pair Scope / Scopee / Scop / 对境。</div>
+      <div class="dont-item"><b>不换字体</b>：直接使用已转曲 SVG，不替换字标、不手动改字距。</div>
+      <div class="dont-item"><b>不裁安全区</b>：图文间距与四周 0.5H 安全空白不可裁切或压缩。</div>
+      <div class="dont-item"><b>不加特效</b>：不给图标或 Logo 加投影、发光、外描边、立体化或额外渐变。</div>
+      <div class="dont-item"><b>不混用状态色</b>：三色语义固定（+ 青绿 / − 珊瑚 / ~ 暖橙），不改色、不互换。</div>
+      <div class="dont-item"><b>不压杂乱背景</b>：低对比或高饱和背景须加纯色容器，禁止直接叠放。</div>
+      <div class="dont-item"><b>不放大位图</b>：优先用 SVG / 平台图标；图标保持 1:1 圆角方形原形。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 品牌资产与版本 ============ -->
+<section class="sec" id="assets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">11 · Brand Assets</div>
+        <h2>品牌资产清单与版本记录</h2>
+        <p class="lead">所有已导出的矢量、位图与令牌文件均位于 <span class="path-pill">brand/</span> 下；Logo 字标已全部转为路径，可在任意环境使用。</p>
+      </div>
+    </div>
+    <div class="card table-wrap">
+      <table class="type-table">
+        <thead><tr><th>资产</th><th>路径</th><th>规格</th><th>数量</th></tr></thead>
+        <tbody>
+          <tr><td>横版 Logo A / B / C</td><td><span class="path-pill">02-logo/horizontal/</span></td><td>浅底 · 深底 · 单色墨黑 · 单色纯白；文字已转曲</td><td class="num">12 SVG</td></tr>
+          <tr><td>竖版 Logo C</td><td><span class="path-pill">02-logo/stacked/</span></td><td>同上 4 个配色版本；文字已转曲</td><td class="num">4 SVG</td></tr>
+          <tr><td>应用图标 SVG</td><td><span class="path-pill">03-icon/app/</span></td><td>A / B / C 应用图标 + A-16 / A-32 / B-32 / C-32 简化版</td><td class="num">7 SVG</td></tr>
+          <tr><td>图标 PNG 多尺寸</td><td><span class="path-pill">03-icon/app/png/</span></td><td>16 / 20 / 24 / 32 / 40 / 48 / 64 / 128 / 256 / 512 / 1024</td><td class="num">11 PNG</td></tr>
+          <tr><td>Windows 图标</td><td><span class="path-pill">03-icon/platform/pairscope.ico</span></td><td>16 / 24 / 32 / 48 / 64 / 128 / 256（PNG 压缩帧）</td><td class="num">7 帧</td></tr>
+          <tr><td>macOS 图标</td><td><span class="path-pill">03-icon/platform/pairscope.icns</span></td><td>icp4–icp6、ic07–ic10、ic11–ic14（16 → 1024，含 @2x）</td><td class="num">11 块</td></tr>
+          <tr><td>Favicon</td><td><span class="path-pill">03-icon/favicon/</span></td><td>favicon.svg · favicon.ico（16/32/48）· favicon-16/32.png · apple-touch-icon.png（180）</td><td class="num">6 文件</td></tr>
+          <tr><td>设计令牌</td><td><span class="path-pill">04-color/tokens.json</span></td><td>色板 · 语义 Token（light/dark）· 字体 · 圆角 · 间距 · 布局 · 动效 · 资产索引</td><td class="num">1 JSON</td></tr>
+          <tr><td>设计令牌 CSS</td><td><span class="path-pill">04-color/tokens.css</span></td><td>浅色 / 深色 CSS 变量（data-theme 显式切换 + prefers-color-scheme 跟随系统）</td><td class="num">1 CSS</td></tr>
+          <tr><td>托盘图标</td><td><span class="path-pill">03-icon/tray/</span></td><td>pairscope-tray.svg + tray-on-dark / tray-on-light（16 / 22 / 32 / 44 PNG）</td><td class="num">9 文件</td></tr>
+          <tr><td>官网主视觉</td><td><span class="path-pill">07-web/hero/</span></td><td>2560×1440 · 1920×1080 · 1440×810 PNG + 16:9 HTML 源稿</td><td class="num">4 文件</td></tr>
+          <tr><td>社交分享图</td><td><span class="path-pill">07-web/og/</span></td><td>1200×630 PNG + HTML 源稿</td><td class="num">2 文件</td></tr>
+          <tr><td>UI 界面预览</td><td><span class="path-pill">06-ui-kit/</span></td><td>pairscope-ui-dark / light.png（1440×900）+ @2x（2880×1800）+ ui-preview.html 源稿</td><td class="num">5 文件</td></tr>
+          <tr><td>品牌手册</td><td><span class="path-pill">pairscope-brand-book.html</span></td><td>单文件可交互手册（CSS / JS / 图形内联）</td><td class="num">1 HTML</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="asset-snippets">
+      <div class="card prompt-card">
+        <div class="prompt-head"><span class="code-id">HTML</span><b>Favicon 引入</b><button class="btn copy" data-copy-from="snip-favicon">复制</button></div>
+        <pre><code id="snip-favicon">&lt;link rel="icon" href="/favicon.ico" sizes="any"&gt;
+&lt;link rel="icon" href="/favicon.svg" type="image/svg+xml"&gt;
+&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;</code></pre>
+      </div>
+      <div class="card prompt-card">
+        <div class="prompt-head"><span class="code-id">HTML</span><b>Logo 引用（按背景切换版本）</b><button class="btn copy" data-copy-from="snip-logo">复制</button></div>
+        <pre><code id="snip-logo">&lt;!-- 浅色背景 --&gt;
+&lt;img src="brand/02-logo/horizontal/pairscope-logo-b-horizontal-light.svg"
+     alt="PairScope 对镜" height="28"&gt;
+&lt;!-- 深色背景 --&gt;
+&lt;img src="brand/02-logo/horizontal/pairscope-logo-b-horizontal-dark.svg"
+     alt="PairScope 对镜" height="28"&gt;</code></pre>
+      </div>
+      <div class="card prompt-card" style="grid-column:1/-1">
+        <div class="prompt-head"><span class="code-id">CSS</span><b>设计令牌变量（示例，完整取值见 tokens.json）</b><button class="btn copy" data-copy-from="snip-css">复制</button></div>
+        <pre style="max-height:340px"><code id="snip-css">:root {
+  --ps-indigo-600: #2C44A8;      /* 主色 */
+  --ps-teal-500: #12A594;        /* 新增 / 同步 */
+  --ps-amber-500: #E08A12;       /* 修改 / 待处理 */
+  --ps-coral-500: #D95757;       /* 删除 */
+  --ps-bg-canvas: #F2F4F8;       /* 浅色主题画布 */
+  --ps-bg-panel: #FFFFFF;
+  --ps-text-primary: #151A22;
+  --ps-diff-add-bar: #12A594;
+  --ps-diff-del-bar: #D95757;
+  --ps-diff-mod-bar: #E08A12;
+  --ps-radius-sm: 6px;
+  --ps-space-3: 12px;
+  --ps-font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ps-bg-canvas: #0E1116;
+    --ps-bg-panel: #151A22;
+    --ps-text-primary: #E4E8EF;
+    --ps-diff-add-bar: #2BBFAD;
+    --ps-diff-del-bar: #E67C7C;
+    --ps-diff-mod-bar: #F0A63A;
+  }
+}</code></pre>
+      </div>
+    </div>
+
+    <div class="card table-wrap" style="margin-top:14px">
+      <table class="type-table version-table">
+        <thead><tr><th>版本</th><th>日期</th><th>变更内容</th></tr></thead>
+        <tbody>
+          <tr><td>v1.0</td><td class="num">2026-12-25</td><td>品牌定位与关键词、图标 A/B/C、横版与竖版 Logo A/B/C、完整配色、字体规范、桌面 UI 规范、官网主视觉、AI 提示词合集、落地建议与质检清单。</td></tr>
+          <tr><td>v1.1</td><td class="num">2026-12-25</td><td>新增第 10 章「应用场景规范」与第 11 章「品牌资产清单与版本记录」；Logo 全部转曲为纯路径；导出 favicon.svg、tokens.json、pairscope.ico、pairscope.icns、PNG 多尺寸与 16px 像素对齐图标。</td></tr>
+          <tr><td>v1.2</td><td class="num">2026-12-25</td><td>新增 <span class="path-pill">04-color/tokens.css</span>、<span class="path-pill">03-icon/tray/</span> 托盘图标、<span class="path-pill">07-web/hero/</span> 官网主视觉（3 尺寸 PNG + 16:9 源稿）与 <span class="path-pill">07-web/og/</span> 社交分享图；资产清单同步更新。</td></tr>
+          <tr><td>v1.3</td><td class="num">2026-12-25</td><td>新增 <span class="path-pill">06-ui-kit/</span> 深 / 浅两套 UI 界面预览图（1440×900 与 @2x）及 <span class="path-pill">ui-preview.html</span> 源稿；修复语法关键字 <code>.kw</code> 与定位卡片类名冲突，手册内 UI 示意同步修正。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand"><svg viewBox="0 0 256 256"><use href="#icon-a"/></svg>PairScope 对镜 · 品牌视觉手册 v1.3</div>
+    <div>PairScope 一个词，不写作 Pair Scope · 对镜，不写作对境</div>
+  </div>
+</footer>
+<div class="toast" id="toast"><i></i><span id="toastMsg">已复制</span></div>
+<script>
+/* PairScope / 对镜 — 品牌手册交互 */
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  /* ---------- Toast & copy ---------- */
+  let toastTimer;
+  function toast(msg) {
+    const t = $('#toast');
+    $('#toastMsg').textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  function copyText(text, okMsg) {
+    const done = () => toast(okMsg || '已复制到剪贴板');
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else fallbackCopy(text, done);
+  }
+  function fallbackCopy(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败，请手动选择文本'); }
+    document.body.removeChild(ta);
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    const val = btn.getAttribute('data-copy');
+    const src = btn.getAttribute('data-copy-from');
+    if (src) {
+      const el = document.getElementById(src);
+      if (!el) return;
+      copyText(el.textContent.trim(), btn.getAttribute('data-copy-msg') || '提示词已复制');
+      const old = btn.textContent; btn.textContent = '已复制 ✓';
+      setTimeout(() => { btn.textContent = old; }, 1400);
+      return;
+    }
+    copyText(val, btn.getAttribute('data-copy-msg') || ('已复制 ' + val));
+    if (btn.classList.contains('swatch')) {
+      btn.classList.add('copied');
+      setTimeout(() => btn.classList.remove('copied'), 1100);
+    }
+  });
+
+  /* ---------- Whole-page theme ---------- */
+  const root = document.documentElement;
+  const saved = (function () { try { return localStorage.getItem('ps-theme'); } catch (e) { return null; } })();
+  if (saved) root.setAttribute('data-theme', saved);
+  function syncThemeBtn() {
+    const b = $('#themeToggle');
+    if (!b) return;
+    const dark = root.getAttribute('data-theme') === 'dark';
+    b.textContent = dark ? '☀' : '☾';
+    b.setAttribute('aria-label', dark ? '切换到浅色' : '切换到深色');
+    b.title = dark ? '浅色模式' : '深色模式';
+  }
+  syncThemeBtn();
+  const tt = $('#themeToggle');
+  if (tt) tt.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ps-theme', next); } catch (e) {}
+    syncThemeBtn();
+  });
+
+  /* ---------- Generic tabs ---------- */
+  $$('[data-tabgroup]').forEach((group) => {
+    const tabs = $$('[data-tab]', group);
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-tab');
+        tabs.forEach((b) => b.classList.toggle('on', b === btn));
+        $$('[data-panel]', group).forEach((p) => p.classList.toggle('on', p.getAttribute('data-panel') === key));
+      });
+    });
+  });
+
+  /* ---------- Icon previews ---------- */
+  $$('[data-icon-panel]').forEach((panel) => {
+    const stage = $('.icon-stage', panel);
+    const svg = $('.icon-preview', panel);
+    const tag = $('.size-tag', panel);
+    const sizes = panel.getAttribute('data-sizes-default') || '128';
+    const setSize = (n) => {
+      const px = parseInt(n, 10);
+      svg.style.width = px + 'px'; svg.style.height = px + 'px';
+      svg.style.borderRadius = Math.round(px * 0.22) + 'px';
+      tag.textContent = px + ' × ' + px;
+      $$('[data-size]', panel).forEach((b) => b.classList.toggle('on', b.getAttribute('data-size') === n));
+    };
+    setSize(sizes);
+    $$('[data-size]', panel).forEach((b) => b.addEventListener('click', () => setSize(b.getAttribute('data-size'))));
+    const setBg = (bg) => {
+      stage.setAttribute('data-bg', bg);
+      $$('[data-bg-btn]', panel).forEach((b) => b.classList.toggle('on', b.getAttribute('data-bg-btn') === bg));
+    };
+    $$('[data-bg-btn]', panel).forEach((b) => b.addEventListener('click', () => setBg(b.getAttribute('data-bg-btn'))));
+  });
+
+  /* ---------- Logo mode switches ---------- */
+  $$('.logo-card').forEach((card) => {
+    const stages = $$('.logo-stage', card);
+    $$('[data-logo-mode]', card).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-logo-mode');
+        $$('[data-logo-mode]', card).forEach((b) => b.classList.toggle('on', b === btn));
+        stages.forEach((s) => s.setAttribute('data-mode', mode));
+      });
+    });
+  });
+
+  /* ---------- Palette ---------- */
+  const PALETTE = [
+    { title: '主色 · 深靛蓝 Indigo', note: '品牌 · 选中 · 主按钮 · 链接', items: [
+      ['Indigo 950', '#0A1233', '深色官网背景最底层'], ['Indigo 900', '#101B45', '官网首屏背景、启动画面'],
+      ['Indigo 800', '#18265C', '深色强调面、图标底色上沿'], ['Indigo 700', '#22347F', '图标底色、深色主按钮'],
+      ['Indigo 600', '#2C44A8', '主按钮、选中态、Logo 描边、链接', true], ['Indigo 500', '#3D5BD0', '悬停、焦点环、深色链接'],
+      ['Indigo 200', '#B9C6F0', '深色选中底、图表次序列'], ['Indigo 100', '#E3E9FA', '选中行底色、浅色标签底'],
+      ['Indigo 50', '#F1F4FD', '悬停底、信息提示条']
+    ]},
+    { title: '辅助色 · 青绿 Teal', note: '新增 · 成功 · 同步 · 完成', items: [
+      ['Teal 700', '#0B7468', '浅底小字号文字（对比度安全）'], ['Teal 600', '#0E8F7E', '新增图标、同步成功、按钮描边', true],
+      ['Teal 500', '#12A594', '新增行左侧色条、图标主色'], ['Teal 400', '#2BBFAD', '深色新增文字/图标'],
+      ['Teal 100', '#D5F2EC', '新增行/块底色（浅色）'], ['Teal 50', '#ECFAF7', '新增行悬停底']
+    ]},
+    { title: '警示色 · 暖橙 Amber', note: '修改 · 待处理 · 待同步', items: [
+      ['Amber 700', '#9A5A08', '浅底小字号文字'], ['Amber 600', '#C2700A', '修改态按钮描边、图标描边'],
+      ['Amber 500', '#E08A12', '修改行左侧色条、待同步角标', true], ['Amber 400', '#F0A63A', '图标中心菱形、深色修改文字'],
+      ['Amber 100', '#FBE9CC', '修改行/块底色（浅色）'], ['Amber 50', '#FEF5E7', '修改行悬停底']
+    ]},
+    { title: '删除色 · 珊瑚红 Coral', note: '删除 · 缺失 · 冲突（克制不刺眼）', items: [
+      ['Coral 700', '#A63C3C', '浅底小字号文字'], ['Coral 600', '#C24A4A', '删除图标、危险操作文字'],
+      ['Coral 500', '#D95757', '删除行左侧色条、缺失标记', true], ['Coral 400', '#E67C7C', '深色删除文字/图标'],
+      ['Coral 100', '#F9DCDC', '删除行/块底色（浅色）'], ['Coral 50', '#FDF0F0', '删除行悬停底']
+    ]},
+    { title: '中性色 · Ink', note: '文字 · 边框 · 背景', items: [
+      ['Ink 950', '#0E1116', '标题、主文字、Logo 英文'], ['Ink 900', '#151A22', '正文、代码默认前景、深色面板'],
+      ['Ink 800', '#1E2530', '深色浮层、输入框底'], ['Ink 700', '#2A3342', '深色边框强、深色图标'],
+      ['Ink 600', '#3D4859', '次级文字、表头'], ['Ink 500', '#5B6678', '辅助说明、Placeholder'],
+      ['Ink 400', '#7C8799', '行号默认、禁用文字'], ['Ink 300', '#A7B0BF', '深色次级文字、描边弱'],
+      ['Ink 200', '#CDD4DF', '分割线、输入框边框'], ['Ink 100', '#E4E8EF', '卡片边框、表格线'],
+      ['Ink 50', '#F2F4F8', '页面底色（浅色）、工具栏底'], ['White', '#FFFFFF', '面板底、反白文字']
+    ]}
+  ];
+  const SEMANTIC = [
+    ['bg.canvas', '#F2F4F8', '#0E1116', '应用窗口底'], ['bg.panel', '#FFFFFF', '#151A22', '树/面板/编辑器底'],
+    ['bg.surface', '#FFFFFF', '#1E2530', '浮层、菜单、输入框'], ['bg.hover', '#F1F4FD', '#222B3A', '悬停行'],
+    ['border.subtle', '#E4E8EF', '#232B38', '行分隔'], ['border.default', '#CDD4DF', '#2D3646', '面板边框、输入框'],
+    ['text.primary', '#151A22', '#E4E8EF', '主文字'], ['text.secondary', '#5B6678', '#A7B0BF', '辅助文字'],
+    ['text.tertiary', '#7C8799', '#7C8799', '行号、占位'], ['diff.add.fg', '#0B7468', '#5CD6C4', '新增前景/符号'],
+    ['diff.add.bg', '#ECFAF7', '#12332F', '新增行底'], ['diff.add.bar', '#12A594', '#2BBFAD', '新增行左侧色条'],
+    ['diff.del.fg', '#A63C3C', '#F08C8C', '删除前景/符号'], ['diff.del.bg', '#FDF0F0', '#3A2022', '删除行底'],
+    ['diff.del.bar', '#D95757', '#E67C7C', '删除行左侧色条'], ['diff.mod.fg', '#9A5A08', '#F2B45A', '修改前景/符号'],
+    ['diff.mod.bg', '#FEF5E7', '#3A2B16', '修改行底'], ['diff.mod.bar', '#E08A12', '#F0A63A', '修改行左侧色条'],
+    ['diff.same.fg', '#5B6678', '#A7B0BF', '相同行文字'], ['selection.bg', '#E3E9FA', '#1F2B57', '当前选中行'],
+    ['selection.bar', '#2C44A8', '#5C7BFF', '当前选中色条'], ['focus.ring', '#3D5BD0', '#5C7BFF', '2px 焦点环']
+  ];
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    const n = parseInt(h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function luminance(hex) {
+    const c = hexToRgb(hex).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function renderPalette() {
+    const host = $('#paletteHost');
+    if (!host) return;
+    host.innerHTML = PALETTE.map((g) => {
+      const sw = g.items.map(([name, hex, use, main]) => {
+        const rgb = hexToRgb(hex).join(', ');
+        const dark = luminance(hex) < 0.42;
+        return '<button class="swatch" data-copy="' + hex + '" data-copy-msg="已复制 ' + name + ' ' + hex + '">' +
+          '<div class="chip" style="background:' + hex + ';color:' + (dark ? '#FFFFFF' : '#0E1116') + '">' +
+          '<span class="main">' + hex + '</span>' + (main ? '<span>★</span>' : '') + '</div>' +
+          '<div class="meta"><b>' + name + (main ? ' · 主色' : '') + '</b><span>' + use + '</span>' +
+          '<span class="rgb">RGB ' + rgb + '</span></div></button>';
+      }).join('');
+      return '<div class="pal-group"><div class="pal-head"><h4>' + g.title + '</h4><span>' + g.note + '</span></div><div class="swatches">' + sw + '</div></div>';
+    }).join('');
+    const sem = $('#semanticHost');
+    if (sem) {
+      sem.innerHTML = SEMANTIC.map(([tok, l, d, use]) => {
+        return '<button class="sem" data-copy="--' + tok.replace(/\./g, '-') + ': ' + l + ';" data-copy-msg="已复制 Token：' + tok + '（' + l + '）" title="' + use + '">' +
+          '<span class="duo"><i style="background:' + l + '"></i><i style="background:' + d + '"></i></span>' +
+          '<span><span class="tok">' + tok + '</span><div class="vals">' + l + ' / ' + d + '</div></span></button>';
+      }).join('');
+    }
+  }
+  renderPalette();
+
+  /* ---------- App mock: diff rows ---------- */
+  const mockRows = $('#mockRows');
+  if (mockRows) {
+    const K = (s) => '<span class="kw">' + s + '</span>';
+    const ROWS = [
+      { t: 'same', l: [10, K('export function') + ' compare(a: Row[], b: Row[]) {'], r: [10, K('export function') + ' compare(a: Row[], b: Row[]) {'] },
+      { t: 'same', l: [11, '  ' + K('const') + ' out: DiffRow[] = [];'], r: [11, '  ' + K('const') + ' out: DiffRow[] = [];'] },
+      { t: 'mod', cur: true, l: [12, '  ' + K('const') + ' limit = <span class="hl-mod">32</span>;'], r: [12, '  ' + K('const') + ' limit = <span class="hl-mod">64</span>;'] },
+      { t: 'same', l: [13, '  ' + K('for') + ' (' + K('let') + ' i = 0; i &lt; a.length; i++) {'], r: [13, '  ' + K('for') + ' (' + K('let') + ' i = 0; i &lt; a.length; i++) {'] },
+      { t: 'add', l: null, r: [14, '    ' + K('if') + ' (b[i]?.hash === a[i].hash) <span class="hl-add">continue</span>;'] },
+      { t: 'same', l: [14, '    out.push(diffRow(a[i], b[i]));'], r: [15, '    out.push(diffRow(a[i], b[i]));'] },
+      { t: 'del', l: [15, '    <span class="hl-del">logLegacy(a[i]);</span>'], r: null },
+      { t: 'mod', l: [16, "    emit(out.at(-1), <span class=\"hl-mod\">'changed'</span>);"], r: [17, "    emit(out.at(-1), <span class=\"hl-mod\">'modified'</span>);"] },
+      { t: 'same', l: [17, '  }'], r: [18, '  }'] },
+      { t: 'add', l: null, r: [19, '  metrics.<span class="hl-add">track</span>(out.length);'] },
+      { t: 'same', l: [18, '  ' + K('return') + ' out;'], r: [20, '  ' + K('return') + ' out;'] },
+      { t: 'same', l: [19, '}'], r: [21, '}'] }
+    ];
+    const cell = (cls, d, mk) => d
+      ? '<div class="side ' + cls + '"><span class="ln">' + d[0] + '</span><span class="mk">' + mk + '</span><code>' + d[1] + '</code></div>'
+      : '<div class="side ' + cls + ' empty"></div>';
+    mockRows.innerHTML = ROWS.map((r) => {
+      const diff = r.t !== 'same';
+      const mk = r.t === 'add' ? '+' : r.t === 'del' ? '−' : r.t === 'mod' ? '~' : '';
+      return '<div class="drow ' + r.t + (diff ? ' diff' : '') + (r.cur ? ' current' : '') + '">' +
+        cell('left', r.l, r.t === 'add' ? '' : mk) + '<div class="gut"><i></i></div>' +
+        cell('right', r.r, r.t === 'del' ? '' : mk) + '</div>';
+    }).join('');
+  }
+
+  /* ---------- App mock ---------- */
+  const mock = $('#appMock');
+  if (mock) {
+    $$('[data-mock-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-mock-theme');
+        mock.setAttribute('data-theme', t);
+        $$('[data-mock-theme]').forEach((b) => b.classList.toggle('on', b === btn));
+      });
+    });
+    const diffRows = $$('.drow.diff', mock);
+    let idx = Math.max(0, diffRows.findIndex((r) => r.classList.contains('current')));
+    const idxEl = $('#mkIndex');
+    function setCurrent(i) {
+      idx = (i + diffRows.length) % diffRows.length;
+      diffRows.forEach((r) => r.classList.remove('current', 'flash'));
+      const row = diffRows[idx];
+      row.classList.add('current', 'flash');
+      if (idxEl) idxEl.textContent = (idx + 1) + ' / ' + diffRows.length;
+      setTimeout(() => row.classList.remove('flash'), 520);
+    }
+    if (idxEl) idxEl.textContent = (idx + 1) + ' / ' + diffRows.length;
+    $$('[data-diff-jump]', mock).forEach((b) => b.addEventListener('click', () => {
+      const dir = b.getAttribute('data-diff-jump') === 'prev' ? -1 : 1;
+      setCurrent(idx + dir);
+    }));
+    $$('.drow.diff', mock).forEach((row) => row.addEventListener('click', () => setCurrent(diffRows.indexOf(row))));
+  }
+
+  /* ---------- Scrollspy ---------- */
+  const navLinks = $$('.tb-nav a');
+  const secs = navLinks.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    secs.forEach((s) => obs.observe(s));
+  }
+})();
+
+</script>
+</body>
+</html>
+

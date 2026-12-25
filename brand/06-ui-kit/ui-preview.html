@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>PairScope 对镜 — UI 界面预览（1440×900）</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* 固定 1440×900 桌面窗口画布，用于导出深 / 浅两套预览图 */
+  html, body { margin: 0; padding: 0; width: 1440px; height: 900px; overflow: hidden; background: #0E1116; }
+  body { font-family: var(--font-sans); }
+  .app-mock { width: 1440px; height: 900px; display: flex; flex-direction: column; user-select: none; }
+  .app-mock .m-titlebar { height: 36px; padding: 0 14px; }
+  .app-mock .m-toolbar { height: 41px; flex: none; padding: 0 12px; }
+  .app-mock .m-body { flex: 1; min-height: 0; grid-template-columns: 248px 1fr 292px; }
+  .app-mock .m-rows { flex: 1; overflow: hidden; }
+  .app-mock .m-status { height: 26px; flex: none; padding: 0 14px; }
+  .app-mock .m-tree { padding: 10px 8px; }
+  .app-mock .m-tree .tree-row { font-size: 12px; padding-top: 5px; padding-bottom: 5px; }
+  .app-mock .tree-row.d3 { padding-left: 44px; }
+  .app-mock .m-summary { padding: 14px 14px 16px; }
+  .app-mock .m-panel-title { font-size: 10.5px; padding: 2px 4px 8px; }
+  .app-mock .sum-cards { gap: 7px; margin-bottom: 14px; }
+  .app-mock .sum-cards div { padding: 9px 9px 8px; border-radius: 8px; }
+  .app-mock .sum-cards b { font-size: 19px; }
+  .app-mock .sum-cards span { font-size: 10.5px; }
+  .app-mock .sum-item { padding: 6px 7px; font-size: 12px; border-radius: 6px; }
+  .app-mock .sum-item .fn { font-size: 11.5px; }
+  .app-mock .sum-item .acts i { width: 18px; height: 18px; font-size: 10px; }
+  .app-mock .sum-sync { margin-top: 14px; gap: 7px; }
+  .app-mock .sum-sync .m-btn { height: 30px; font-size: 12px; }
+  .pv-label { font-size: 10px; font-weight: 650; letter-spacing: .08em; color: var(--m-dim); text-transform: uppercase; padding: 0 4px 6px; }
+  .pv-block { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--m-border); }
+  .pv-check { display: flex; align-items: center; gap: 8px; padding: 5px 4px; font-size: 12px; color: var(--m-text); }
+  .pv-check i { width: 14px; height: 14px; border-radius: 3.5px; border: 1px solid var(--m-border); background: var(--m-surface); display: grid; place-items: center; font-style: normal; font-size: 9px; color: transparent; flex: none; }
+  .pv-check i.on { background: #2C44A8; border-color: #2C44A8; color: #FFFFFF; }
+  .pv-check span { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--m-dim); }
+  .pv-note { margin-top: 10px; padding: 9px 10px; border-radius: 8px; border: 1px dashed var(--m-border); font-size: 11px; line-height: 1.6; color: var(--m-muted); }
+  .pv-note b { color: var(--m-text); font-weight: 600; }
+  .app-mock .m-toolbar .spacer { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- 图标符号（与品牌手册一致） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22347F"/><stop offset="1" stop-color="#2C44A8"/></linearGradient>
+  </defs>
+  <symbol id="icon-a" viewBox="0 0 256 256">
+    <rect width="256" height="256" rx="56" fill="url(#ga)"/>
+    <rect x="44" y="58" width="72" height="140" rx="14" fill="#F7F9FE"/>
+    <rect x="140" y="58" width="72" height="140" rx="14" fill="#F7F9FE"/>
+    <rect x="55" y="82" width="50" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="55" y="106" width="38" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="55" y="130" width="50" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="55" y="154" width="32" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="151" y="70" width="50" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="151" y="94" width="50" height="8" rx="4" fill="#E08A12"/>
+    <rect x="151" y="118" width="38" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="151" y="142" width="50" height="8" rx="4" fill="#2A3F99"/>
+    <rect x="151" y="166" width="44" height="8" rx="4" fill="#12A594"/>
+    <rect x="126.5" y="36" width="3" height="184" rx="1.5" fill="#FFFFFF" opacity=".92"/>
+    <rect x="120.5" y="120.5" width="15" height="15" rx="2.5" fill="#F0A63A" transform="rotate(45 128 128)"/>
+  </symbol>
+</svg>
+
+<div class="app-mock" id="appMock" data-theme="dark">
+  <!-- 标题栏 -->
+  <div class="m-titlebar">
+    <span class="brandmini"><svg viewBox="0 0 256 256"><use href="#icon-a"/></svg>PairScope</span>
+    <span class="m-menu"><span>对比</span><span>文件</span><span>编辑</span><span>视图</span><span>同步</span><span>帮助</span></span>
+    <span class="win-dots">docs ↔ docs-backup<span class="m-winctl"><i>—</i><i>□</i><i>✕</i></span></span>
+  </div>
+
+  <!-- 工具栏 -->
+  <div class="m-toolbar">
+    <span class="m-btn"><span class="ic">⇄</span>打开左侧</span>
+    <span class="m-btn"><span class="ic">⇄</span>打开右侧</span>
+    <span class="m-sep"></span>
+    <span class="m-btn ghost"><span class="ic">‹</span>上一处</span>
+    <span class="m-count">差异 <b>1 / 6</b></span>
+    <span class="m-btn ghost">下一处<span class="ic">›</span></span>
+    <span class="m-sep"></span>
+    <span class="m-btn"><span class="ic">Aa</span>忽略空白</span>
+    <span class="m-btn"><span class="ic">¶</span>忽略换行</span>
+    <span class="m-btn"><span class="ic">⌕</span>查找</span>
+    <span class="spacer"></span>
+    <span class="m-btn"><span class="ic">⟳</span>重新扫描</span>
+    <span class="m-btn"><span class="ic">⤓</span>差异报告</span>
+    <span class="m-btn primary">同步 →</span>
+  </div>
+
+  <div class="m-body">
+    <!-- 目录树 -->
+    <aside class="m-tree">
+      <div class="m-panel-title">目录树 <em>pairscope/</em></div>
+      <div class="tree-row"><span class="tw">▾</span><span class="fi dir">▾</span><span class="nm">pairscope</span></div>
+      <div class="tree-row d1"><span class="tw">▾</span><span class="fi dir">▾</span><span class="nm">src</span></div>
+      <div class="tree-row d2"><span class="tw">▾</span><span class="fi dir">▾</span><span class="nm">diff</span></div>
+      <div class="tree-row d3 sel"><span class="tw"></span><span class="fi">TS</span><span class="nm">engine.ts</span><span class="bd m">~</span></div>
+      <div class="tree-row d3"><span class="tw"></span><span class="fi">TS</span><span class="nm">align.ts</span><span class="bd a">+</span></div>
+      <div class="tree-row d3"><span class="tw"></span><span class="fi">TS</span><span class="nm">legacy.ts</span><span class="bd d">−</span></div>
+      <div class="tree-row d3"><span class="tw"></span><span class="fi">TS</span><span class="nm">hash.ts</span><span class="bd m">~</span></div>
+      <div class="tree-row d2"><span class="tw">▾</span><span class="fi dir">▾</span><span class="nm">render</span></div>
+      <div class="tree-row d3"><span class="tw"></span><span class="fi">TS</span><span class="nm">diff-view.ts</span><span class="bd m">~</span></div>
+      <div class="tree-row d3"><span class="tw"></span><span class="fi">TS</span><span class="nm">tree-view.ts</span></div>
+      <div class="tree-row d2"><span class="tw">▸</span><span class="fi dir">▸</span><span class="nm">utils</span></div>
+      <div class="tree-row d1"><span class="tw">▸</span><span class="fi dir">▸</span><span class="nm">assets</span></div>
+      <div class="tree-row d1"><span class="tw">▾</span><span class="fi dir">▾</span><span class="nm">docs</span></div>
+      <div class="tree-row d2"><span class="tw"></span><span class="fi">MD</span><span class="nm">sync.md</span><span class="bd a">+</span></div>
+      <div class="tree-row d2"><span class="tw"></span><span class="fi">MD</span><span class="nm">usage.md</span></div>
+      <div class="tree-row d1"><span class="tw">▸</span><span class="fi dir">▸</span><span class="nm">tests</span></div>
+      <div class="tree-row d1"><span class="tw"></span><span class="fi">{}</span><span class="nm">package.json</span><span class="bd m">~</span></div>
+      <div class="tree-row d1"><span class="tw"></span><span class="fi">MD</span><span class="nm">README.md</span><span class="bd a">+</span></div>
+      <div class="tree-row d1"><span class="tw"></span><span class="fi">TS</span><span class="nm">tsconfig.json</span></div>
+    </aside>
+
+    <!-- 双栏对比区 -->
+    <div class="m-diff">
+      <div class="m-tabs">
+        <span class="m-tab on"><span class="mdot"></span>engine.ts</span>
+        <span class="m-tab">align.ts</span>
+        <span class="m-tab">legacy.ts</span>
+        <span class="m-tab">hash.ts</span>
+        <span class="m-tab">diff-view.ts</span>
+        <span class="m-tab">package.json</span>
+      </div>
+      <div class="m-pathbar"><b>src</b> › diff › engine.ts <span class="pill">左：工作区 · 右：备份 2026-12-18</span></div>
+      <div class="m-colheads">
+        <div><span class="tag">左</span>工作区 · engine.ts</div>
+        <div></div>
+        <div><span class="tag">右</span>备份 · engine.ts</div>
+      </div>
+      <div class="m-rows" id="mockRows"></div>
+    </div>
+
+    <!-- 差异摘要 / 同步 -->
+    <aside class="m-summary">
+      <div class="m-panel-title">差异摘要 <em>8 个文件</em></div>
+      <div class="sum-cards">
+        <div class="a"><b>+18</b><span>新增</span></div>
+        <div class="d"><b>−5</b><span>删除</span></div>
+        <div class="m"><b>~6</b><span>修改</span></div>
+      </div>
+      <div class="pv-label">按文件</div>
+      <div class="sum-list">
+        <div class="sum-item on"><span class="cb ck">✓</span><span class="fn">src/diff/engine.ts</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+        <div class="sum-item"><span class="cb ck">✓</span><span class="fn">src/diff/align.ts</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+        <div class="sum-item"><span class="cb ck">✓</span><span class="fn">src/diff/legacy.ts</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+        <div class="sum-item"><span class="cb"></span><span class="fn">src/diff/hash.ts</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+        <div class="sum-item"><span class="cb"></span><span class="fn">src/render/diff-view.ts</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+        <div class="sum-item"><span class="cb"></span><span class="fn">docs/sync.md</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+        <div class="sum-item"><span class="cb"></span><span class="fn">package.json</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+        <div class="sum-item"><span class="cb"></span><span class="fn">README.md</span><span class="acts"><i class="y">→</i><i class="n">←</i></span></div>
+      </div>
+      <div class="sum-sync">
+        <span class="m-btn primary">同步 3 个选中项 →</span>
+        <span class="m-btn">生成差异报告</span>
+      </div>
+      <div class="pv-block">
+        <div class="pv-label">扫描规则</div>
+        <div class="pv-check"><i class="on">✓</i>忽略行尾空白<span>on</span></div>
+        <div class="pv-check"><i class="on">✓</i>忽略换行符差异<span>CRLF / LF</span></div>
+        <div class="pv-check"><i></i>忽略大小写<span>off</span></div>
+      </div>
+      <div class="pv-note"><b>同步方向：左 → 右</b><br>将把左侧 3 个选中文件写入右侧备份目录，操作前自动创建快照。</div>
+    </aside>
+  </div>
+
+  <!-- 状态栏 -->
+  <div class="m-status">
+    <span>差异 29 项</span>
+    <span class="st-a">+ 新增 18</span>
+    <span class="st-d">− 删除 5</span>
+    <span class="st-m">~ 修改 6</span>
+    <span class="m-sep"></span>
+    <span>已忽略空白</span>
+    <span class="r"><span>UTF-8</span><span>LF</span><span>TypeScript</span><span>Ln 22, Col 14</span><span>100%</span></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var K = function (s) { return '<span class="kw">' + s + '</span>'; };
+  var HL = function (cls, s) { return '<span class="' + cls + '">' + s + '</span>'; };
+  var same = function (s) { return s; };
+
+  var ROWS = [
+    { t: 'same', l: K('export function') + ' compare(a: Row[], b: Row[]) {', r: K('export function') + ' compare(a: Row[], b: Row[]) {' },
+    { t: 'same', l: '  ' + K('const') + ' out: DiffRow[] = [];', r: '  ' + K('const') + ' out: DiffRow[] = [];' },
+    { t: 'same', l: '  ' + K('let') + ' cursor = 0;', r: '  ' + K('let') + ' cursor = 0;' },
+    { t: 'same', l: '  ' + K('if') + ' (!a.length || !b.length) ' + K('return') + ' out;', r: '  ' + K('if') + ' (!a.length || !b.length) ' + K('return') + ' out;' },
+    { t: 'same', l: '', r: '' },
+    { t: 'mod', cur: true, l: '  ' + K('const') + ' limit = ' + HL('hl-mod', '32') + ';', r: '  ' + K('const') + ' limit = ' + HL('hl-mod', '64') + ';' },
+    { t: 'same', l: '  ' + K('const') + ' hashA = ' + K('new') + ' Map&lt;string, number&gt;();', r: '  ' + K('const') + ' hashA = ' + K('new') + ' Map&lt;string, number&gt;();' },
+    { t: 'same', l: '', r: '' },
+    { t: 'same', l: '  ' + K('for') + ' (' + K('let') + ' i = 0; i &lt; a.length; i++) {', r: '  ' + K('for') + ' (' + K('let') + ' i = 0; i &lt; a.length; i++) {' },
+    { t: 'add', l: null, r: '    ' + K('if') + ' (b[i]?.hash === a[i].hash) ' + HL('hl-add', 'continue') + ';' },
+    { t: 'same', l: '    ' + K('const') + ' left = a[i];', r: '    ' + K('const') + ' left = a[i];' },
+    { t: 'same', l: '    ' + K('const') + ' right = b[i] ?? ' + K('null') + ';', r: '    ' + K('const') + ' right = b[i] ?? ' + K('null') + ';' },
+    { t: 'same', l: '', r: '' },
+    { t: 'mod', l: '    ' + K('const') + ' kind = classify(left, right, ' + HL('hl-mod', '32') + ');', r: '    ' + K('const') + ' kind = classify(left, right, ' + HL('hl-mod', 'limit') + ');' },
+    { t: 'same', l: '    ' + K('if') + " (kind === 'same') {", r: '    ' + K('if') + " (kind === 'same') {" },
+    { t: 'same', l: '      out.push(row(left, right));', r: '      out.push(row(left, right));' },
+    { t: 'same', l: '      ' + K('continue') + ';', r: '      ' + K('continue') + ';' },
+    { t: 'same', l: '    }', r: '    }' },
+    { t: 'del', l: '    ' + HL('hl-del', 'logLegacy(left);'), r: null },
+    { t: 'same', l: '    cursor += 1;', r: '    cursor += 1;' },
+    { t: 'same', l: '    out.push(diffRow(left, right, kind));', r: '    out.push(diffRow(left, right, kind));' },
+    { t: 'same', l: '  }', r: '  }' },
+    { t: 'same', l: '', r: '' },
+    { t: 'mod', l: "  emit(out.at(-1), " + HL('hl-mod', "'changed'") + ');', r: "  emit(out.at(-1), " + HL('hl-mod', "'modified'") + ');' },
+    { t: 'same', l: '  ' + K('if') + ' (cursor &gt; limit) {', r: '  ' + K('if') + ' (cursor &gt; limit) {' },
+    { t: 'same', l: "    summary.warn('row-limit', cursor);", r: "    summary.warn('row-limit', cursor);" },
+    { t: 'add', l: null, r: "    metrics.track('truncated', cursor);" },
+    { t: 'same', l: '  }', r: '  }' },
+    { t: 'same', l: '  metrics.flush();', r: '  metrics.flush();' },
+    { t: 'same', l: '  ' + K('return') + ' out;', r: '  ' + K('return') + ' out;' },
+    { t: 'same', l: '}', r: '}' }
+  ];
+
+  var lno = 10, rno = 10;
+  var cell = function (cls, d, ln, mk) {
+    if (d === null || d === undefined) return '<div class="side ' + cls + ' empty"></div>';
+    return '<div class="side ' + cls + '"><span class="ln">' + ln + '</span><span class="mk">' + mk + '</span><code>' + d + '</code></div>';
+  };
+  document.getElementById('mockRows').innerHTML = ROWS.map(function (r) {
+    var diff = r.t !== 'same';
+    var mk = r.t === 'add' ? '+' : r.t === 'del' ? '−' : r.t === 'mod' ? '~' : '';
+    var hasL = r.l !== null && r.l !== undefined;
+    var hasR = r.r !== null && r.r !== undefined;
+    var lnum = hasL ? lno++ : '';
+    var rnum = hasR ? rno++ : '';
+    return '<div class="drow ' + r.t + (diff ? ' diff' : '') + (r.cur ? ' current' : '') + '">' +
+      cell('left', r.l, lnum, hasL ? mk : '') + '<div class="gut"><i></i></div>' +
+      cell('right', r.r, rnum, hasR ? mk : '') + '</div>';
+  }).join('');
+
+  /* 主题：?theme=light|dark，默认 dark */
+  var q = new URLSearchParams(location.search);
+  var theme = q.get('theme') === 'light' ? 'light' : 'dark';
+  document.getElementById('appMock').setAttribute('data-theme', theme);
+  document.documentElement.style.background = theme === 'dark' ? '#0E1116' : '#F2F4F8';
+})();
+</script>
+</body>
+</html>

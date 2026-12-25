@@ -1,0 +1,16 @@
+[package]
+name = "ps-sync"
+description = "PairScope 同步核心：计划（dry-run）、快照先行执行、校验与撤销"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+ps-fs = { path = "../ps-fs" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@import "../brand/04-color/tokens.css";
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ps-bg-canvas);
+  color: var(--ps-text-primary);
+  font-family: var(--ps-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- M0 开始页骨架（设计令牌全部来自 tokens.css） ---------- */
+.ps-start {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ps-top {
+  height: 56px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ps-border-subtle);
+  background: var(--ps-bg-panel);
+}
+
+.ps-top img {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+
+.ps-version {
+  font-family: var(--ps-font-mono);
+  font-size: 11px;
+  color: var(--ps-text-secondary);
+  border: 1px solid var(--ps-border-default);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.ps-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px 56px;
+  gap: 30px;
+}
+
+.ps-kicker {
+  font-family: var(--ps-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ps-teal-700);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ps-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ps-teal-500);
+}
+
+.ps-title {
+  margin: 12px 0 0;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--ps-text-primary);
+}
+
+.ps-sub {
+  margin: 12px 0 0;
+  max-width: 560px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ps-text-secondary);
+}
+
+.ps-pair {
+  width: min(880px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 36px 1fr;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.ps-gutter {
+  display: grid;
+  place-items: center;
+  color: var(--ps-text-tertiary);
+}
+
+.ps-pane {
+  border: 1.5px dashed var(--ps-border-default);
+  border-radius: 12px;
+  background: var(--ps-bg-panel);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 168px;
+  transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.ps-pane:hover {
+  border-color: var(--ps-indigo-500);
+  box-shadow: 0 8px 24px rgba(44, 68, 168, 0.08);
+}
+
+.ps-pane-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--ps-text-secondary);
+  text-transform: uppercase;
+}
+
+.ps-pane-label span {
+  font-family: var(--ps-font-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--ps-indigo-50);
+  color: var(--ps-indigo-600);
+}
+
+.ps-pane h2 {
+  margin: 6px 0 0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.ps-pane p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ps-text-secondary);
+  flex: 1;
+}
+
+.ps-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ps-btn {
+  height: 30px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--ps-radius-sm);
+  border: 1px solid var(--ps-border-default);
+  background: var(--ps-bg-surface);
+  color: var(--ps-text-primary);
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.ps-btn:hover {
+  border-color: var(--ps-indigo-500);
+  color: var(--ps-indigo-600);
+}
+
+.ps-btn-primary {
+  background: var(--ps-indigo-600);
+  border-color: var(--ps-indigo-600);
+  color: #fff;
+}
+
+.ps-btn-primary:hover {
+  background: var(--ps-indigo-500);
+  border-color: var(--ps-indigo-500);
+  color: #fff;
+}
+
+.ps-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: var(--ps-bg-panel);
+  border: 1px solid var(--ps-border-subtle);
+  font-size: 12px;
+  color: var(--ps-text-secondary);
+}
+
+.ps-status b {
+  font-weight: 600;
+  color: var(--ps-text-primary);
+}
+
+.ps-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ps-amber-500);
+}
+
+.ps-foot {
+  padding: 14px 24px;
+  border-top: 1px solid var(--ps-border-subtle);
+  background: var(--ps-bg-panel);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ps-text-tertiary);
+}
+
+@media (max-width: 760px) {
+  .ps-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .ps-gutter {
+    display: none;
+  }
+}

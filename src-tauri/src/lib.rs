@@ -12,6 +12,7 @@ use ps_core::{
     split_lines, DecodedText, DiffOptions, DiffRow, DiffStats, FoldSpan, Hunk, RowKind, ViewItem,
     FOLD_SAME_THRESHOLD,
 };
+use ps_fs::{scan_tree, DirScanResult, ScanCache};
 use serde::Serialize;
 use tauri::{Manager, State};
 
@@ -61,6 +62,8 @@ struct DiffStore {
 
 struct AppState {
     diffs: Mutex<DiffStore>,
+    /// 目录扫描的哈希缓存（路径 + 大小 + mtime 未变时复用）。
+    dir_cache: Mutex<ScanCache>,
 }
 
 #[derive(Serialize)]
@@ -408,11 +411,42 @@ fn toggle_fold(
     })
 }
 
+/// 扫描两侧目录并构建镜像差异树（目录 + 文件节点、四态、忽略计数、权限告警）。
+#[tauri::command]
+async fn scan_directory(
+    left_path: String,
+    right_path: String,
+    use_ignore: Option<bool>,
+    state: State<'_, AppState>,
+) -> Result<DirScanResult, String> {
+    let ignored_owned: Vec<String> = if use_ignore.unwrap_or(true) {
+        ps_fs::DEFAULT_IGNORED
+            .iter()
+            .map(|s| (*s).to_string())
+            .collect()
+    } else {
+        Vec::new()
+    };
+    let ignored_refs: Vec<&str> = ignored_owned.iter().map(|s| s.as_str()).collect();
+    let mut cache = state
+        .dir_cache
+        .lock()
+        .map_err(|_| "内部状态不可用，请重试".to_string())?;
+    scan_tree(
+        Path::new(&left_path),
+        Path::new(&right_path),
+        &ignored_refs,
+        &mut cache,
+    )
+    .map_err(|e| e.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .manage(AppState {
             diffs: Mutex::new(DiffStore::default()),
+            dir_cache: Mutex::new(ScanCache::new()),
         })
         .plugin(
             tauri_plugin_log::Builder::new()
@@ -431,7 +465,8 @@ pub fn run() {
             open_target,
             compare_files,
             get_diff_page,
-            toggle_fold
+            toggle_fold,
+            scan_directory
         ])
         .run(tauri::generate_context!())
         .expect("error while running PairScope");

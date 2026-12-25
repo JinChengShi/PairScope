@@ -77,3 +77,34 @@ export interface FoldToggleResult {
   totalRows: number;
   hunks: Hunk[];
 }
+
+export type DirEntryStatus = "same" | "left_only" | "right_only" | "modified";
+export type DirNodeKind = "directory" | "file" | "symlink";
+
+export interface DirNode {
+  relPath: string;
+  name: string;
+  parent: string;
+  kind: DirNodeKind;
+  status: DirEntryStatus;
+  leftSize: number | null;
+  rightSize: number | null;
+  leftMtimeSecs: number | null;
+  rightMtimeSecs: number | null;
+  caseConflict: boolean;
+}
+
+export interface DirStats {
+  added: number;
+  deleted: number;
+  modified: number;
+  same: number;
+  total: number;
+  ignored: number;
+}
+
+export interface DirScanResult {
+  entries: DirNode[];
+  stats: DirStats;
+  warnings: string[];
+}

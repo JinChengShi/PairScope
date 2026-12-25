@@ -1,25 +1,50 @@
 import { create } from "zustand";
-import { compareFiles, inspectTarget, isTauri, pickFile, toggleFold as toggleFoldApi } from "../lib/backend";
-import { DEMO_LEFT_PATH, DEMO_RIGHT_PATH } from "../lib/demo";
-import type { CompareSummary } from "../lib/types";
+import {
+  compareFiles,
+  inspectTarget,
+  isTauri,
+  pickDirectory,
+  pickFile,
+  scanDirectory,
+  toggleFold as toggleFoldApi,
+} from "../lib/backend";
+import { DEMO_DIR_LEFT_PATH, DEMO_DIR_RIGHT_PATH, DEMO_LEFT_PATH, DEMO_RIGHT_PATH } from "../lib/demo";
+import type { CompareSummary, DirNode, DirScanResult } from "../lib/types";
 
 export type Side = "left" | "right";
 export type Phase = "idle" | "loading" | "ready" | "error";
 export type Theme = "light" | "dark";
+export type TargetKind = "file" | "directory";
+export type CompareMode = "file" | "dir" | null;
+export type DirFilter = "all" | "added" | "deleted" | "modified" | "same";
+export type DirViewMode = "tree" | "list";
+export type DirSortBy = "path" | "status" | "size";
 
 interface CompareState {
   phase: Phase;
+  mode: CompareMode;
   leftPath: string;
   rightPath: string;
+  leftKind: TargetKind | null;
+  rightKind: TargetKind | null;
   summary: CompareSummary | null;
   error: string | null;
   currentHunk: number;
   ignoreWhitespace: boolean;
   viewVersion: number;
+  dirResult: DirScanResult | null;
+  dirFilter: DirFilter;
+  dirShowDiffOnly: boolean;
+  dirView: DirViewMode;
+  dirExpanded: Set<string>;
+  dirSelected: string | null;
+  dirSortBy: DirSortBy;
+  dirSortAsc: boolean;
   theme: Theme;
-  pick: (side: Side) => Promise<void>;
+  pick: (side: Side, kind?: TargetKind) => Promise<void>;
   dropPaths: (paths: string[], sideHint: Side | null) => Promise<void>;
   loadDemo: () => Promise<void>;
+  loadDemoDir: () => Promise<void>;
   swap: () => Promise<void>;
   reset: () => void;
   retry: () => Promise<void>;
@@ -28,6 +53,17 @@ interface CompareState {
   prevHunk: () => void;
   setIgnoreWhitespace: (value: boolean) => Promise<void>;
   toggleFold: (foldId: number, expanded: boolean) => Promise<void>;
+  rescanDirectory: () => Promise<void>;
+  toggleDirExpand: (relPath: string) => void;
+  expandAllDirs: () => void;
+  collapseAllDirs: () => void;
+  setDirFilter: (filter: DirFilter) => void;
+  setDirShowDiffOnly: (value: boolean) => void;
+  setDirView: (view: DirViewMode) => void;
+  setDirSort: (by: DirSortBy) => void;
+  selectDirEntry: (relPath: string | null) => void;
+  openDirEntry: (node: DirNode) => Promise<void>;
+  backToDir: () => void;
   initTheme: () => void;
   toggleTheme: () => void;
 }
@@ -49,55 +85,165 @@ function applyTheme(theme: Theme) {
   document.documentElement.style.colorScheme = theme;
 }
 
-type Setter = (partial: Partial<CompareState>) => void;
+function joinPath(root: string, rel: string): string {
+  const sep = root.includes("\\") ? "\\" : "/";
+  const trimmed = root.replace(/[\\/]+$/, "");
+  return `${trimmed}${sep}${rel.split("/").join(sep)}`;
+}
 
-async function runCompare(
+type Setter = (partial: Partial<CompareState> | ((state: CompareState) => Partial<CompareState>)) => void;
+
+async function runFileCompare(
   leftPath: string,
   rightPath: string,
   ignoreWhitespace: boolean,
   set: Setter,
+  keepDirResult = false,
 ): Promise<void> {
   try {
     const summary = await compareFiles(leftPath, rightPath, { ignoreWhitespace });
-    set({
+    set(() => ({
       phase: "ready",
+      mode: "file",
       summary,
       currentHunk: summary.hunks.length > 0 ? 0 : -1,
       error: null,
       viewVersion: 0,
+      ...(keepDirResult ? {} : { dirResult: null, dirSelected: null }),
+    }));
+  } catch (err) {
+    set((state) => {
+      if (keepDirResult && state.dirResult) {
+        return { phase: "ready", mode: "dir", summary: null, error: normalizeError(err), currentHunk: -1 };
+      }
+      return { phase: "error", mode: null, summary: null, error: normalizeError(err), currentHunk: -1 };
+    });
+  }
+}
+
+async function runDirScan(leftPath: string, rightPath: string, set: Setter): Promise<void> {
+  try {
+    const result = await scanDirectory(leftPath, rightPath);
+    set((state) => {
+      const hadResult = state.dirResult !== null;
+      const dirPaths = result.entries.filter((e) => e.kind === "directory").map((e) => e.relPath);
+      let dirExpanded: Set<string>;
+      if (!hadResult) {
+        dirExpanded = new Set(dirPaths);
+      } else {
+        const valid = new Set(dirPaths);
+        dirExpanded = new Set([...state.dirExpanded].filter((p) => valid.has(p)));
+      }
+      const selected =
+        state.dirSelected && result.entries.some((e) => e.relPath === state.dirSelected)
+          ? state.dirSelected
+          : null;
+      return {
+        phase: "ready",
+        mode: "dir",
+        dirResult: result,
+        dirExpanded,
+        dirSelected: selected,
+        error: null,
+        summary: null,
+        currentHunk: -1,
+        viewVersion: 0,
+      };
     });
   } catch (err) {
-    set({ phase: "error", summary: null, error: normalizeError(err), currentHunk: -1 });
+    set((state) => {
+      if (state.dirResult && state.mode === "dir") {
+        return { phase: "ready", error: normalizeError(err) };
+      }
+      return { phase: "error", mode: null, dirResult: null, summary: null, error: normalizeError(err) };
+    });
   }
+}
+
+async function startForSelection(
+  leftPath: string,
+  rightPath: string,
+  leftKind: TargetKind | null,
+  rightKind: TargetKind | null,
+  ignoreWhitespace: boolean,
+  set: Setter,
+): Promise<void> {
+  if (!leftPath || !rightPath) return;
+  if (leftKind === "directory" && rightKind === "directory") {
+    await runDirScan(leftPath, rightPath, set);
+    return;
+  }
+  if (leftKind === "file" && rightKind === "file") {
+    await runFileCompare(leftPath, rightPath, ignoreWhitespace, set);
+    return;
+  }
+  set({
+    phase: "error",
+    mode: null,
+    summary: null,
+    dirResult: null,
+    error: "两侧类型需一致：文件和文件夹无法直接对比，请选择两个文件或两个文件夹",
+  });
 }
 
 export const useCompareStore = create<CompareState>((set, get) => ({
   phase: "idle",
+  mode: null,
   leftPath: "",
   rightPath: "",
+  leftKind: null,
+  rightKind: null,
   summary: null,
   error: null,
   currentHunk: -1,
   ignoreWhitespace: false,
   viewVersion: 0,
+  dirResult: null,
+  dirFilter: "all",
+  dirShowDiffOnly: true,
+  dirView: "tree",
+  dirExpanded: new Set<string>(),
+  dirSelected: null,
+  dirSortBy: "path",
+  dirSortAsc: true,
   theme: "light",
 
-  pick: async (side) => {
+  pick: async (side, kind = "file") => {
     if (!isTauri()) {
-      // 浏览器预览：直接载入示例文件
-      await get().loadDemo();
+      if (kind === "directory") await get().loadDemoDir();
+      else await get().loadDemo();
       return;
     }
     try {
-      const path = await pickFile(side === "left" ? "选择左侧文件" : "选择右侧文件");
+      const title = side === "left" ? "左侧" : "右侧";
+      const path =
+        kind === "directory"
+          ? await pickDirectory(`选择${title}文件夹`)
+          : await pickFile(`选择${title}文件`);
       if (!path) return;
       const state = get();
       const leftPath = side === "left" ? path : state.leftPath;
       const rightPath = side === "right" ? path : state.rightPath;
-      set({ leftPath, rightPath, error: null, summary: null, phase: leftPath && rightPath ? "loading" : "idle" });
-      if (leftPath && rightPath) await runCompare(leftPath, rightPath, state.ignoreWhitespace, set);
+      const leftKind = side === "left" ? kind : state.leftKind;
+      const rightKind = side === "right" ? kind : state.rightKind;
+      set({
+        leftPath,
+        rightPath,
+        leftKind,
+        rightKind,
+        error: null,
+        summary: null,
+        dirResult: null,
+        mode: null,
+        currentHunk: -1,
+        viewVersion: 0,
+        phase: leftPath && rightPath ? "loading" : "idle",
+      });
+      if (leftPath && rightPath) {
+        await startForSelection(leftPath, rightPath, leftKind, rightKind, state.ignoreWhitespace, set);
+      }
     } catch (err) {
-      set({ phase: "error", summary: null, error: normalizeError(err) });
+      set({ phase: "error", mode: null, summary: null, error: normalizeError(err) });
     }
   },
 
@@ -105,74 +251,162 @@ export const useCompareStore = create<CompareState>((set, get) => ({
     const picked = paths.slice(0, 2);
     if (picked.length === 0) return;
 
+    const items: Array<{ path: string; kind: TargetKind }> = [];
     if (isTauri()) {
       for (const path of picked) {
         try {
           const info = await inspectTarget("拖入的文件", path);
-          if (info.kind !== "file") {
-            set({ phase: "error", summary: null, error: `「${info.name}」是文件夹，目录对比将在 M2 支持` });
-            return;
-          }
+          items.push({ path, kind: info.kind === "directory" ? "directory" : "file" });
         } catch (err) {
-          set({ phase: "error", summary: null, error: normalizeError(err) });
+          set({ phase: "error", mode: null, summary: null, dirResult: null, error: normalizeError(err) });
           return;
         }
       }
+    } else {
+      for (const path of picked) items.push({ path, kind: "file" });
     }
 
     const state = get();
-    let leftPath = state.leftPath;
-    let rightPath = state.rightPath;
-    if (picked.length >= 2) {
-      leftPath = picked[0];
-      rightPath = picked[1];
-    } else if (sideHint) {
-      if (sideHint === "left") leftPath = picked[0];
-      else rightPath = picked[0];
-    } else if (!leftPath) {
-      leftPath = picked[0];
+    let left = { path: state.leftPath, kind: state.leftKind };
+    let right = { path: state.rightPath, kind: state.rightKind };
+    if (items.length >= 2) {
+      left = items[0];
+      right = items[1];
+    } else if (sideHint === "left") {
+      left = items[0];
+    } else if (sideHint === "right") {
+      right = items[0];
+    } else if (!left.path) {
+      left = items[0];
     } else {
-      rightPath = picked[0];
+      right = items[0];
     }
 
-    if (leftPath && rightPath) {
-      set({ leftPath, rightPath, error: null, phase: "loading" });
-      await runCompare(leftPath, rightPath, state.ignoreWhitespace, set);
+    if (left.path && right.path) {
+      set({
+        leftPath: left.path,
+        rightPath: right.path,
+        leftKind: left.kind,
+        rightKind: right.kind,
+        error: null,
+        phase: "loading",
+      });
+      await startForSelection(left.path, right.path, left.kind, right.kind, state.ignoreWhitespace, set);
     } else {
-      set({ leftPath, rightPath, error: null, phase: "idle", summary: null, currentHunk: -1 });
+      set({
+        leftPath: left.path,
+        rightPath: right.path,
+        leftKind: left.kind,
+        rightKind: right.kind,
+        error: null,
+        phase: "idle",
+        summary: null,
+        dirResult: null,
+        mode: null,
+        currentHunk: -1,
+        viewVersion: 0,
+      });
     }
   },
 
   loadDemo: async () => {
     const { ignoreWhitespace } = get();
-    set({ leftPath: DEMO_LEFT_PATH, rightPath: DEMO_RIGHT_PATH, phase: "loading", error: null, summary: null });
-    await runCompare(DEMO_LEFT_PATH, DEMO_RIGHT_PATH, ignoreWhitespace, set);
+    set({
+      leftPath: DEMO_LEFT_PATH,
+      rightPath: DEMO_RIGHT_PATH,
+      leftKind: "file",
+      rightKind: "file",
+      phase: "loading",
+      error: null,
+      summary: null,
+      dirResult: null,
+      mode: null,
+    });
+    await runFileCompare(DEMO_LEFT_PATH, DEMO_RIGHT_PATH, ignoreWhitespace, set);
+  },
+
+  loadDemoDir: async () => {
+    set({
+      leftPath: DEMO_DIR_LEFT_PATH,
+      rightPath: DEMO_DIR_RIGHT_PATH,
+      leftKind: "directory",
+      rightKind: "directory",
+      phase: "loading",
+      mode: "dir",
+      error: null,
+      summary: null,
+      dirResult: null,
+      dirExpanded: new Set<string>(),
+      dirSelected: null,
+      dirFilter: "all",
+      dirShowDiffOnly: true,
+      dirView: "tree",
+    });
+    await runDirScan(DEMO_DIR_LEFT_PATH, DEMO_DIR_RIGHT_PATH, set);
   },
 
   swap: async () => {
-    const { leftPath, rightPath, summary, ignoreWhitespace } = get();
+    const state = get();
+    const { leftPath, rightPath, leftKind, rightKind, summary, dirResult, ignoreWhitespace } = state;
+    const inDirFileContext = state.mode === "file" && Boolean(dirResult) && Boolean(summary);
+    if (inDirFileContext && summary) {
+      set({ phase: "loading", error: null });
+      await runFileCompare(summary.right.path, summary.left.path, ignoreWhitespace, set, true);
+      return;
+    }
     if (!leftPath || !rightPath) return;
-    set({ leftPath: rightPath, rightPath: leftPath, phase: "loading", error: null });
-    if (!summary) return;
-    await runCompare(rightPath, leftPath, ignoreWhitespace, set);
+    set({
+      leftPath: rightPath,
+      rightPath: leftPath,
+      leftKind: rightKind,
+      rightKind: leftKind,
+      phase: "loading",
+      error: null,
+    });
+    if (leftKind === "directory" && rightKind === "directory") {
+      await runDirScan(rightPath, leftPath, set);
+    } else if (leftKind === "file" && rightKind === "file") {
+      await runFileCompare(rightPath, leftPath, ignoreWhitespace, set);
+    } else {
+      set({ phase: "idle" });
+    }
   },
 
   reset: () =>
     set({
       phase: "idle",
+      mode: null,
       leftPath: "",
       rightPath: "",
+      leftKind: null,
+      rightKind: null,
       summary: null,
       error: null,
       currentHunk: -1,
       viewVersion: 0,
+      dirResult: null,
+      dirFilter: "all",
+      dirShowDiffOnly: true,
+      dirView: "tree",
+      dirExpanded: new Set<string>(),
+      dirSelected: null,
+      dirSortBy: "path",
+      dirSortAsc: true,
     }),
 
   retry: async () => {
-    const { leftPath, rightPath, ignoreWhitespace } = get();
-    if (!leftPath || !rightPath) return;
+    const state = get();
+    const { leftPath, rightPath, leftKind, rightKind, summary, ignoreWhitespace, mode } = state;
     set({ phase: "loading", error: null });
-    await runCompare(leftPath, rightPath, ignoreWhitespace, set);
+    if (mode === "file" && summary) {
+      await runFileCompare(summary.left.path, summary.right.path, ignoreWhitespace, set, Boolean(state.dirResult));
+      return;
+    }
+    if (!leftPath || !rightPath) {
+      set({ phase: "idle" });
+      return;
+    }
+    await startForSelection(leftPath, rightPath, leftKind, rightKind, ignoreWhitespace, set);
   },
 
   setHunk: (index) => {
@@ -200,10 +434,10 @@ export const useCompareStore = create<CompareState>((set, get) => ({
 
   setIgnoreWhitespace: async (value) => {
     set({ ignoreWhitespace: value });
-    const { leftPath, rightPath, summary } = get();
-    if (!summary || !leftPath || !rightPath) return;
+    const { summary, dirResult } = get();
+    if (!summary) return;
     set({ phase: "loading", error: null });
-    await runCompare(leftPath, rightPath, value, set);
+    await runFileCompare(summary.left.path, summary.right.path, value, set, Boolean(dirResult));
   },
 
   toggleFold: async (foldId, expanded) => {
@@ -221,6 +455,81 @@ export const useCompareStore = create<CompareState>((set, get) => ({
     } catch (err) {
       console.error("toggleFold failed", err);
     }
+  },
+
+  rescanDirectory: async () => {
+    const { leftPath, rightPath, mode, dirResult } = get();
+    if (!leftPath || !rightPath || mode !== "dir" || !dirResult) return;
+    set({ phase: "loading", error: null });
+    await runDirScan(leftPath, rightPath, set);
+  },
+
+  toggleDirExpand: (relPath) =>
+    set((state) => {
+      const next = new Set(state.dirExpanded);
+      if (next.has(relPath)) next.delete(relPath);
+      else next.add(relPath);
+      return { dirExpanded: next };
+    }),
+
+  expandAllDirs: () =>
+    set((state) => ({
+      dirExpanded: new Set(
+        (state.dirResult?.entries ?? []).filter((e) => e.kind === "directory").map((e) => e.relPath),
+      ),
+    })),
+
+  collapseAllDirs: () => set({ dirExpanded: new Set<string>() }),
+
+  setDirFilter: (filter) => set({ dirFilter: filter }),
+
+  setDirShowDiffOnly: (value) => set({ dirShowDiffOnly: value }),
+
+  setDirView: (view) => set({ dirView: view }),
+
+  setDirSort: (by) =>
+    set((state) => ({
+      dirSortBy: by,
+      dirSortAsc: state.dirSortBy === by ? !state.dirSortAsc : true,
+    })),
+
+  selectDirEntry: (relPath) => set({ dirSelected: relPath }),
+
+  openDirEntry: async (node) => {
+    const state = get();
+    set({ dirSelected: node.relPath });
+    if (node.kind === "directory") return;
+    if (node.status === "left_only" || node.status === "right_only") return;
+    const { leftPath, rightPath, ignoreWhitespace } = state;
+    if (!leftPath || !rightPath) return;
+    const leftAbs = joinPath(leftPath, node.relPath);
+    const rightAbs = joinPath(rightPath, node.relPath);
+    set({ phase: "loading", error: null });
+    try {
+      const summary = await compareFiles(leftAbs, rightAbs, { ignoreWhitespace });
+      set({
+        phase: "ready",
+        mode: "file",
+        summary,
+        currentHunk: summary.hunks.length > 0 ? 0 : -1,
+        error: null,
+        viewVersion: 0,
+      });
+    } catch (err) {
+      set({ phase: "ready", mode: "dir", summary: null, error: normalizeError(err) });
+    }
+  },
+
+  backToDir: () => {
+    if (!get().dirResult) return;
+    set({
+      phase: "ready",
+      mode: "dir",
+      summary: null,
+      error: null,
+      currentHunk: -1,
+      viewVersion: 0,
+    });
   },
 
   initTheme: () => {

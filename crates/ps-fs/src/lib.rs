@@ -9,7 +9,10 @@ pub mod snapshot;
 pub use atomic::{atomic_write, set_mtime, unix_now};
 pub use hash::{hash_bytes, hash_file};
 pub use ignore::{is_ignored, DEFAULT_IGNORED};
-pub use scan::{scan_pair, DirEntryDiff, EntryStatus, ScanCache};
+pub use scan::{
+    scan_pair, scan_tree, DirEntryDiff, DirNode, DirScanResult, DirStats, EntryStatus, NodeKind,
+    ScanCache,
+};
 pub use snapshot::{
     backup_path_for, backup_target_file, create_snapshot, read_manifest, snapshot_dir,
     write_manifest, SnapshotItem, SnapshotManifest, FILES_DIR, MANIFEST_FILE,

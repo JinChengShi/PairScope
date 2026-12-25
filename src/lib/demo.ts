@@ -1,8 +1,20 @@
-import type { CompareSummary, DiffPage, DiffRow, DiffStats, FoldToggleResult, Hunk } from "./types";
+import type {
+  CompareSummary,
+  DiffPage,
+  DiffRow,
+  DiffStats,
+  DirNode,
+  DirScanResult,
+  DirStats,
+  FoldToggleResult,
+  Hunk,
+} from "./types";
 
 export const DEMO_LEFT_PATH = "示例/compare.config.ts（基准）";
 export const DEMO_RIGHT_PATH = "示例/compare.config.ts（修改后）";
 export const DEMO_DIFF_ID = "demo-config";
+export const DEMO_DIR_LEFT_PATH = "示例/pairscope-v1";
+export const DEMO_DIR_RIGHT_PATH = "示例/pairscope-v2";
 
 const LEFT_TEXT = `import { defineConfig } from "pairscope/config";
 import { theme } from "./theme";
@@ -338,4 +350,73 @@ export async function toggleDemoFold(
     totalRows: displayRows.length,
     hunks: remapHunks(base.baseHunks, origToView),
   };
+}
+
+type DemoDirSpec = [
+  relPath: string,
+  kind: DirNode["kind"],
+  status: DirNode["status"],
+  leftSize?: number | null,
+  rightSize?: number | null,
+];
+
+const DEMO_DIR_SPECS: DemoDirSpec[] = [
+  [".github", "directory", "modified"],
+  [".github/workflows", "directory", "modified"],
+  [".github/workflows/ci.yml", "file", "modified", 1840, 1902],
+  [".gitignore", "file", "same", 82, 82],
+  ["LICENSE", "file", "same", 1071, 1071],
+  ["README.md", "file", "modified", 2480, 2715],
+  ["archive", "directory", "left_only"],
+  ["brand", "directory", "same"],
+  ["brand/04-color", "directory", "same"],
+  ["brand/04-color/tokens.css", "file", "same", 4210, 4210],
+  ["docs", "directory", "modified"],
+  ["docs/prd-mvp.md", "file", "modified", 16532, 17410],
+  ["docs/tech-selection.md", "file", "same", 9310, 9310],
+  ["package.json", "file", "modified", 742, 768],
+  ["scripts", "directory", "left_only"],
+  ["scripts/legacy.mjs", "file", "left_only", 612, null],
+  ["src", "directory", "modified"],
+  ["src/App.tsx", "file", "modified", 620, 704],
+  ["src/components", "directory", "modified"],
+  ["src/components/DiffGrid.tsx", "file", "modified", 7420, 7688],
+  ["src/components/DirCompareView.tsx", "file", "right_only", null, 9120],
+  ["src/components/LegacyTable.tsx", "file", "left_only", 3180, null],
+  ["src/lib", "directory", "modified"],
+  ["src/lib/backend.ts", "file", "modified", 1640, 2018],
+  ["src/lib/demo.ts", "file", "modified", 4820, 5940],
+  ["src/lib/types.ts", "file", "modified", 1010, 1420],
+  ["src/main.tsx", "file", "same", 310, 310],
+  ["src/store", "directory", "modified"],
+  ["src/store/compare.ts", "file", "modified", 5120, 6890],
+  ["tests", "directory", "right_only"],
+  ["tests/tree.spec.ts", "file", "right_only", null, 2210],
+];
+
+/** 浏览器预览用的示例目录对比结果（31 个节点，内置忽略 5 项）。 */
+export function scanDemoDirectory(): DirScanResult {
+  const entries: DirNode[] = DEMO_DIR_SPECS.map(([relPath, kind, status, leftSize, rightSize]) => {
+    const idx = relPath.lastIndexOf("/");
+    return {
+      relPath,
+      name: idx >= 0 ? relPath.slice(idx + 1) : relPath,
+      parent: idx >= 0 ? relPath.slice(0, idx) : "",
+      kind,
+      status,
+      leftSize: status === "right_only" ? null : (leftSize ?? null),
+      rightSize: status === "left_only" ? null : (rightSize ?? null),
+      leftMtimeSecs: status === "right_only" ? null : 1766520000,
+      rightMtimeSecs: status === "left_only" ? null : 1766606400,
+      caseConflict: false,
+    };
+  });
+  const stats: DirStats = { added: 0, deleted: 0, modified: 0, same: 0, total: entries.length, ignored: 5 };
+  for (const node of entries) {
+    if (node.status === "right_only") stats.added++;
+    else if (node.status === "left_only") stats.deleted++;
+    else if (node.status === "modified") stats.modified++;
+    else stats.same++;
+  }
+  return { entries, stats, warnings: [] };
 }

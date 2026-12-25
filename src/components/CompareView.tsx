@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowLeftRight, CheckCircle2, ChevronDown, ChevronUp, FileText, FileWarning, X } from "lucide-react";
+import { ArrowLeftRight, CheckCircle2, ChevronDown, ChevronUp, FileText, FileWarning, FolderOpen, X } from "lucide-react";
 import logoLight from "../../brand/02-logo/horizontal/pairscope-logo-a-horizontal-light.svg";
 import logoDark from "../../brand/02-logo/horizontal/pairscope-logo-a-horizontal-dark.svg";
 import { useFileDrop } from "../hooks/useFileDrop";
@@ -93,6 +93,8 @@ export function CompareView() {
   const toggleFold = useCompareStore((s) => s.toggleFold);
   const viewVersion = useCompareStore((s) => s.viewVersion);
   const dropPaths = useCompareStore((s) => s.dropPaths);
+  const dirResult = useCompareStore((s) => s.dirResult);
+  const backToDir = useCompareStore((s) => s.backToDir);
   const { isDragging, hoverSide } = useFileDrop((paths, side) => void dropPaths(paths, side));
 
   useEffect(() => {
@@ -123,6 +125,11 @@ export function CompareView() {
           {phase === "loading" && <span className="cmp-loading">对比中…</span>}
         </div>
         <div className="cmp-actions">
+          {dirResult && (
+            <button type="button" className="ps-btn ps-btn-sm ps-btn-back" onClick={backToDir} title="返回目录对比">
+              <FolderOpen size={13} /> 返回目录
+            </button>
+          )}
           <ThemeToggle />
           <button type="button" className="ps-btn ps-btn-sm" onClick={() => void swap()} title="交换左右两侧并重新对比">
             <ArrowLeftRight size={13} /> 交换左右

@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
-import type { CompareSummary, DiffPage, FoldToggleResult } from "./types";
+import type { CompareSummary, DiffPage, FoldToggleResult, TargetInfo } from "./types";
 import { compareDemo, getDemoPage, toggleDemoFold } from "./demo";
 
 export interface CompareOptions {
@@ -16,6 +16,26 @@ export async function pickFile(title: string): Promise<string | null> {
   if (!isTauri()) return null;
   const selected = await open({ multiple: false, directory: false, title });
   return typeof selected === "string" ? selected : null;
+}
+
+/** 读取单个路径的基础信息，用于拖拽时校验是文件还是目录。 */
+export async function inspectTarget(side: string, path: string): Promise<TargetInfo> {
+  if (!isTauri()) {
+    return {
+      side,
+      path,
+      name: path.split(/[\\/]/).pop() || path,
+      kind: "file",
+      size: null,
+      modifiedUnix: null,
+      encoding: "UTF-8",
+      newline: "LF",
+      isBinary: false,
+      hadErrors: false,
+      lineCount: 0,
+    };
+  }
+  return invoke<TargetInfo>("open_target", { side, path });
 }
 
 export async function compareFiles(

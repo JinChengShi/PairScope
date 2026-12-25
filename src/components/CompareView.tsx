@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { ArrowLeftRight, CheckCircle2, ChevronDown, ChevronUp, FileText, FileWarning, X } from "lucide-react";
 import logoLight from "../../brand/02-logo/horizontal/pairscope-logo-a-horizontal-light.svg";
 import logoDark from "../../brand/02-logo/horizontal/pairscope-logo-a-horizontal-dark.svg";
+import { useFileDrop } from "../hooks/useFileDrop";
 import type { CompareSummary, FileMeta } from "../lib/types";
 import { useCompareStore } from "../store/compare";
 import { DiffGrid } from "./DiffGrid";
@@ -91,6 +92,8 @@ export function CompareView() {
   const setIgnoreWhitespace = useCompareStore((s) => s.setIgnoreWhitespace);
   const toggleFold = useCompareStore((s) => s.toggleFold);
   const viewVersion = useCompareStore((s) => s.viewVersion);
+  const dropPaths = useCompareStore((s) => s.dropPaths);
+  const { isDragging, hoverSide } = useFileDrop((paths, side) => void dropPaths(paths, side));
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -227,9 +230,22 @@ export function CompareView() {
         <span>
           {binary
             ? "二进制文件仅显示元信息"
-            : `共 ${totalRows} 行${ignoreWhitespace ? " · 忽略空白：开" : ""} · F7 / Shift+F7 跳转差异`}
+            : `共 ${totalRows} 行${ignoreWhitespace ? " · 忽略空白：开" : ""} · F7 / Shift+F7 跳转差异 · 可拖入文件替换`}
         </span>
       </footer>
+
+      {isDragging && (
+        <div className="ps-drop-overlay">
+          <div className={`ps-drop-zone${hoverSide === "left" ? " is-hover" : ""}`} data-drop-side="left">
+            <strong>{hoverSide === "left" ? "释放以替换左侧文件" : "拖到左侧替换文件"}</strong>
+            <span>同时拖入 2 个文件将替换左右两侧</span>
+          </div>
+          <div className={`ps-drop-zone${hoverSide === "right" ? " is-hover" : ""}`} data-drop-side="right">
+            <strong>{hoverSide === "right" ? "释放以替换右侧文件" : "拖到右侧替换文件"}</strong>
+            <span>同时拖入 2 个文件将替换左右两侧</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

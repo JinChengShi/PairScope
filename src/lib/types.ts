@@ -39,6 +39,21 @@ export interface FileMeta {
   lineCount: number;
 }
 
+/** 单个路径的基础信息（用于拖拽校验文件/目录）。 */
+export interface TargetInfo {
+  side: string;
+  path: string;
+  name: string;
+  kind: "file" | "directory";
+  size: number | null;
+  modifiedUnix: number | null;
+  encoding: string | null;
+  newline: string | null;
+  isBinary: boolean;
+  hadErrors: boolean;
+  lineCount: number;
+}
+
 export interface CompareSummary {
   diffId: string;
   left: FileMeta;

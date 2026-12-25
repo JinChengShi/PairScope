@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { compareFiles, isTauri, pickFile, toggleFold as toggleFoldApi } from "../lib/backend";
+import { compareFiles, inspectTarget, isTauri, pickFile, toggleFold as toggleFoldApi } from "../lib/backend";
 import { DEMO_LEFT_PATH, DEMO_RIGHT_PATH } from "../lib/demo";
 import type { CompareSummary } from "../lib/types";
 
@@ -18,6 +18,7 @@ interface CompareState {
   viewVersion: number;
   theme: Theme;
   pick: (side: Side) => Promise<void>;
+  dropPaths: (paths: string[], sideHint: Side | null) => Promise<void>;
   loadDemo: () => Promise<void>;
   swap: () => Promise<void>;
   reset: () => void;
@@ -97,6 +98,48 @@ export const useCompareStore = create<CompareState>((set, get) => ({
       if (leftPath && rightPath) await runCompare(leftPath, rightPath, state.ignoreWhitespace, set);
     } catch (err) {
       set({ phase: "error", summary: null, error: normalizeError(err) });
+    }
+  },
+
+  dropPaths: async (paths, sideHint) => {
+    const picked = paths.slice(0, 2);
+    if (picked.length === 0) return;
+
+    if (isTauri()) {
+      for (const path of picked) {
+        try {
+          const info = await inspectTarget("拖入的文件", path);
+          if (info.kind !== "file") {
+            set({ phase: "error", summary: null, error: `「${info.name}」是文件夹，目录对比将在 M2 支持` });
+            return;
+          }
+        } catch (err) {
+          set({ phase: "error", summary: null, error: normalizeError(err) });
+          return;
+        }
+      }
+    }
+
+    const state = get();
+    let leftPath = state.leftPath;
+    let rightPath = state.rightPath;
+    if (picked.length >= 2) {
+      leftPath = picked[0];
+      rightPath = picked[1];
+    } else if (sideHint) {
+      if (sideHint === "left") leftPath = picked[0];
+      else rightPath = picked[0];
+    } else if (!leftPath) {
+      leftPath = picked[0];
+    } else {
+      rightPath = picked[0];
+    }
+
+    if (leftPath && rightPath) {
+      set({ leftPath, rightPath, error: null, phase: "loading" });
+      await runCompare(leftPath, rightPath, state.ignoreWhitespace, set);
+    } else {
+      set({ leftPath, rightPath, error: null, phase: "idle", summary: null, currentHunk: -1 });
     }
   },
 

@@ -1022,6 +1022,80 @@ button:focus-visible {
   white-space: nowrap;
 }
 
+/* ============================ 拖拽打开文件 ============================ */
+.ps-drop-banner {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--ps-indigo-600);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 550;
+  box-shadow: var(--ps-shadow-float);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.ps-pane.is-drop-active {
+  border-style: solid;
+  border-color: var(--ps-selection-bar);
+  background: var(--ps-selection-bg);
+  box-shadow: var(--ps-shadow-float);
+}
+
+.ps-pane.is-drop-active .ps-pane-label {
+  color: var(--ps-selection-bar);
+}
+
+.ps-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 18px;
+  background: color-mix(in srgb, var(--ps-bg-canvas) 74%, transparent);
+}
+
+.ps-drop-zone {
+  border: 2px dashed var(--ps-border-default);
+  border-radius: 12px;
+  background: var(--ps-bg-panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  color: var(--ps-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color var(--ps-motion-base) var(--ps-motion-easing),
+    background var(--ps-motion-base) var(--ps-motion-easing);
+}
+
+.ps-drop-zone span {
+  font-size: 11.5px;
+  font-weight: 450;
+  color: var(--ps-text-tertiary);
+}
+
+.ps-drop-zone.is-hover {
+  border-color: var(--ps-selection-bar);
+  background: var(--ps-selection-bg);
+  color: var(--ps-selection-bar);
+}
+
+.ps-drop-zone.is-hover span {
+  color: var(--ps-text-secondary);
+}
+
 /* ============================ 响应式 ============================ */
 @media (max-width: 760px) {
   .ps-pair {
@@ -1030,6 +1104,11 @@ button:focus-visible {
 
   .ps-gutter {
     display: none;
+  }
+
+  .ps-drop-overlay {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
   }
 
   .cmp-binary-grid {
